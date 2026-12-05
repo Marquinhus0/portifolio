@@ -812,7 +812,7 @@ export default function SupplyHubWorkspace() {
                       ⌕
                     </div>
                     <strong className="text-xs text-[#15201c] block">Encontrar produtos</strong>
-                    <p className="text-[10px] text-[#71807a]">Pesquise entre milhares de itens.</p>
+                    <p className="text-[10px] text-[#71807a]">Pesquise itens cadastrados por código ou descrição.</p>
                   </div>
 
                   <div
@@ -1448,7 +1448,7 @@ export default function SupplyHubWorkspace() {
 
                 <div className="space-y-4 text-xs">
                   <div className="space-y-1.5">
-                    <label className="font-bold text-[#15201c]">Alçada 1 — Comprador (Liberação Direta)</label>
+                    <label className="font-bold text-[#15201c]">Alçada 1: Comprador (Liberação Direta)</label>
                     <input
                       type="text"
                       defaultValue="Até R$ 5.000,00"
@@ -1457,7 +1457,7 @@ export default function SupplyHubWorkspace() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="font-bold text-[#15201c]">Alçada 2 — Gerência de Operações</label>
+                    <label className="font-bold text-[#15201c]">Alçada 2: Gerência de Operações</label>
                     <input
                       type="text"
                       defaultValue="De R$ 5.000,01 até R$ 25.000,00"
@@ -1466,7 +1466,7 @@ export default function SupplyHubWorkspace() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="font-bold text-[#15201c]">Alçada 3 — Diretoria Executiva / CFO</label>
+                    <label className="font-bold text-[#15201c]">Alçada 3: Diretoria Executiva / CFO</label>
                     <input
                       type="text"
                       defaultValue="Acima de R$ 25.000,00"

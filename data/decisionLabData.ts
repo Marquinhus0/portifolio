@@ -27,37 +27,37 @@ export interface DecisionScenarioPreview {
 
 export const DECISION_LAB_COPY = {
   pt: {
-    eyebrow: "[UX Decision Lab • Simulador Interativo em 8 Etapas]",
-    pageTitle: "Simulador interativo de decisões em ERP, Estoque e CRM.",
+    eyebrow: "[UX Decision Lab • Simulador Prático em 8 Etapas]",
+    pageTitle: "Simule decisões reais de produto em ERP, Estoque e CRM.",
     pageSubtitle:
-      "Conduza uma simulação prática em 8 etapas: investigue sintomas operacionais, priorize problemas em matriz explicável, decida soluções, analise trade-offs e monte a proposta de cobertura QA.",
+      "Cenários didáticos e autorais para praticar na pele: entenda o problema, escolha o que resolver primeiro, compare soluções, veja o antes e depois do fluxo e defina os testes de qualidade (QA).",
     ndaNotice:
-      "Simulação autoral determinística executada no navegador: cenários didáticos de sistemas corporativos para demonstrar raciocínio de produto, sem expor dados ou telas de clientes.",
+      "Exercício autoral e didático: todos os cenários foram criados para demonstrar como penso decisões de produto, sem usar dados ou telas de clientes.",
     preview: {
-      eyebrow: "[UX Decision Lab • Simulador Interativo]",
-      title: "Tome decisões de produto e veja os trade-offs ao vivo.",
+      eyebrow: "[UX Decision Lab • Simulador Prático]",
+      title: "Tome decisões de produto e veja o impacto na hora.",
       subtitle:
-        "Em sistemas corporativos, cada escolha altera a velocidade do operador, a integridade dos dados e o esforço técnico. Experimente o simulador em 8 etapas com 3 cenários B2B.",
-      cta: "Iniciar Simulador em 8 Etapas",
-      promptLabel: "Escolha um cenário da simulação:",
-      recommendedNote: "Simulação interativa • 8 etapas",
+        "Cenários didáticos e autorais em 8 etapas onde cada escolha muda a velocidade de uso, a segurança dos dados e o esforço do time.",
+      cta: "Iniciar Simulador",
+      promptLabel: "Escolha um cenário:",
+      recommendedNote: "Prático • 8 etapas",
     },
   },
   en: {
-    eyebrow: "[UX Decision Lab • Interactive 8-Step Simulator]",
-    pageTitle: "Interactive product decision simulator across POS, Inventory & CRM.",
+    eyebrow: "[UX Decision Lab • Practical 8-Step Simulator]",
+    pageTitle: "Simulate real product decisions across POS, Inventory & CRM.",
     pageSubtitle:
-      "Run an end-to-end 8-step product thinking simulation: investigate friction, prioritize via an explainable matrix, pick solutions, analyze trade-offs, and build a QA test coverage proposal.",
+      "Didactic, authorial scenarios to practice step by step: understand the problem, set priorities, compare solutions, see the before/after flow, and define quality checks (QA).",
     ndaNotice:
-      "Deterministic browser-side authorial simulation: didactic B2B scenarios illustrating Product Design reasoning without exposing proprietary client screens or real data.",
+      "Authorial, didactic exercise: all scenarios were created to show how I approach product decisions without exposing client screens or data.",
     preview: {
-      eyebrow: "[UX Decision Lab • Interactive Simulator]",
-      title: "Make product decisions and inspect trade-offs live.",
+      eyebrow: "[UX Decision Lab • Practical Simulator]",
+      title: "Make product decisions and see the impact right away.",
       subtitle:
-        "In enterprise software, every UX choice shifts frontline speed, data integrity, and engineering effort. Run the 8-step interactive simulator across 3 B2B scenarios.",
-      cta: "Launch 8-Step Simulator",
-      promptLabel: "Pick a simulation scenario:",
-      recommendedNote: "Interactive simulation • 8 steps",
+        "Didactic, authorial 8-step scenarios where every choice affects user speed, data safety, and team effort.",
+      cta: "Start Simulator",
+      promptLabel: "Choose a scenario:",
+      recommendedNote: "Hands-on • 8 steps",
     },
   },
 } as const;

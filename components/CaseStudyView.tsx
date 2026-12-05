@@ -1,19 +1,20 @@
 import dynamic from "next/dynamic";
 import { CaseStudy } from "@/types";
+import AuthorialCaseExecutiveDossier from "./AuthorialCaseExecutiveDossier";
 
 function CaseStudyLoadingSkeleton() {
   return (
     <div
-      className="min-h-screen bg-[#080808] border-b border-surface-borderSubtle animate-pulse"
+      className="min-h-screen bg-[#F6F9F7] border-b border-[#D8E3DD] animate-pulse"
       aria-busy="true"
       aria-label="Carregando estudo de caso"
     >
-      <div className="border-b border-surface-borderSubtle h-12" />
+      <div className="border-b border-[#D8E3DD] bg-white h-12" />
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 pb-20 space-y-6">
-        <div className="h-4 w-48 bg-neutral-900 rounded-sm" />
-        <div className="h-12 w-3/4 bg-neutral-900 rounded-sm" />
-        <div className="h-6 w-2/3 bg-neutral-900 rounded-sm" />
-        <div className="mt-14 h-[420px] w-full bg-neutral-900/70 border border-neutral-800 rounded-sm" />
+        <div className="h-4 w-48 bg-[#E3EDE8] rounded-sm" />
+        <div className="h-12 w-3/4 bg-[#E3EDE8] rounded-sm" />
+        <div className="h-6 w-2/3 bg-[#E3EDE8] rounded-sm" />
+        <div className="mt-14 h-[420px] w-full bg-white border border-[#D8E3DD] rounded-sm" />
       </div>
     </div>
   );
@@ -64,11 +65,18 @@ export default function CaseStudyView({
       );
     case "flow-crm-b2b":
       return (
-        <FlowInternalCrmCaseStudy
-          caseStudy={caseStudy}
-          nextCase={nextCase}
-          prevCase={prevCase}
-        />
+        <div>
+          <AuthorialCaseExecutiveDossier
+            caseStudy={caseStudy}
+            nextCase={nextCase}
+            prevCase={prevCase}
+          />
+          <FlowInternalCrmCaseStudy
+            caseStudy={caseStudy}
+            nextCase={nextCase}
+            prevCase={prevCase}
+          />
+        </div>
       );
     case "frame-interactive-video":
       return (
@@ -80,11 +88,18 @@ export default function CaseStudyView({
       );
     case "supplyhub-procurement-b2b":
       return (
-        <SupplyHubCaseStudy
-          caseStudy={caseStudy}
-          nextCase={nextCase}
-          prevCase={prevCase}
-        />
+        <div>
+          <AuthorialCaseExecutiveDossier
+            caseStudy={caseStudy}
+            nextCase={nextCase}
+            prevCase={prevCase}
+          />
+          <SupplyHubCaseStudy
+            caseStudy={caseStudy}
+            nextCase={nextCase}
+            prevCase={prevCase}
+          />
+        </div>
       );
     default:
       return (

@@ -84,7 +84,7 @@ export default function StepSolutionAndTradeOffs({
             </h2>
             <p className="text-sm text-neutral-300 leading-relaxed">
               {isEn
-                ? "No option is universally superior—inspect benefits, limitations, operational impact, dependencies, and risks before committing."
+                ? "No option is universally superior. Inspect benefits, limitations, operational impact, dependencies, and risks before committing."
                 : "Nenhuma opção é universalmente perfeita: avalie benefícios, limitações, impacto operacional, dependências e riscos antes de decidir."}
             </p>
           </div>
@@ -224,8 +224,8 @@ export default function StepSolutionAndTradeOffs({
               <Cpu className="w-4 h-4 shrink-0" />
               <span>
                 {isEn
-                  ? `Operational Consequence Analysis — Alternative ${chosenAlt.label}`
-                  : `Consequência & Trade-offs no Cenário — Alternativa ${chosenAlt.label}`}
+                  ? `Operational Consequence Analysis: Alternative ${chosenAlt.label}`
+                  : `Consequência & Trade-offs no Cenário: Alternativa ${chosenAlt.label}`}
               </span>
             </div>
             <p className="text-sm text-white leading-relaxed">{chosenAlt.consequenceAnalysis}</p>
@@ -278,6 +278,82 @@ export default function StepSolutionAndTradeOffs({
 
       {/* 1. Interactive Visual As-Is -> To-Be Diagram & State Transitions */}
       <AsIsToBeVisualFlow locale={locale} config={scenario.asIsToBe} />
+
+      {/* 1b. Unified Decisions Breakdown: Considered Alternatives, Benefits, Limitations, Complexity & Consequences */}
+      <div className="space-y-4 pt-4 border-t border-surface-borderSubtle">
+        <div className="space-y-1">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] block">
+            {isEn
+              ? "Considered Alternatives, Benefits, Limitations, Complexity & Consequences"
+              : "Alternativas Consideradas, Benefícios, Limitações, Complexidade & Consequências"}
+          </span>
+          <p className="text-xs text-neutral-400">
+            {isEn
+              ? "Consolidated view of your selected solution vs. discarded options for each prioritized problem."
+              : "Visão consolidada da alternativa escolhida versus alternativas consideradas para cada problema priorizado."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4">
+          {decisions.map(({ problem, priorityOrder, chosenAlternative, discardedAlternatives }) => (
+            <div
+              key={problem.id}
+              className="p-5 border border-surface-border bg-[#080808] space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-3 text-xs font-mono">
+                <span className="text-white font-semibold">
+                  #{priorityOrder} • {problem.code}: {problem.title}
+                </span>
+                <span className="px-2 py-0.5 bg-[#13E1BC]/15 border border-[#13E1BC]/40 text-[#13E1BC]">
+                  {isEn ? "Complexity:" : "Complexidade:"} {chosenAlternative.estimatedComplexity}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div className="p-3 bg-neutral-950 border border-neutral-800 space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-[#13E1BC] block">
+                    {isEn ? "Chosen & Considered Alternatives" : "Alternativas Consideradas"}
+                  </span>
+                  <p className="text-white font-medium">
+                    ✓ [{chosenAlternative.label}] {chosenAlternative.title}
+                  </p>
+                  <p className="text-[11px] text-neutral-400 pt-1">
+                    {isEn ? "Also evaluated:" : "Também avaliadas:"}{" "}
+                    {discardedAlternatives.map((d) => `[${d.label}] ${d.title}`).join(" • ")}
+                  </p>
+                </div>
+
+                <div className="p-3 bg-neutral-950 border border-neutral-800 space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-[#13E1BC] block">
+                    {isEn ? "Benefits" : "Benefícios"}
+                  </span>
+                  <p className="text-neutral-200 leading-relaxed">
+                    {chosenAlternative.expectedBenefit}
+                  </p>
+                </div>
+
+                <div className="p-3 bg-neutral-950 border border-neutral-800 space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-amber-400 block">
+                    {isEn ? "Limitations & Complexity" : "Limitações & Complexidade"}
+                  </span>
+                  <p className="text-neutral-300 leading-relaxed">
+                    {chosenAlternative.limitation}
+                  </p>
+                </div>
+
+                <div className="p-3 bg-neutral-950 border border-neutral-800 space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-neutral-300 block">
+                    {isEn ? "Consequences" : "Consequências"}
+                  </span>
+                  <p className="text-neutral-300 leading-relaxed">
+                    {chosenAlternative.consequenceAnalysis}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* 2. Dynamic Trade-off Conflict Spectrum */}
       <div className="space-y-4 pt-4 border-t border-surface-borderSubtle">

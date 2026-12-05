@@ -282,10 +282,23 @@ export function useDecisionSimulator(locale: Locale) {
 
   const evaluationReport = buildEvaluationReport(currentScenario, state, locale);
 
+  const completedSteps: boolean[] = [
+    state.maxReachedStepIndex >= 1,
+    state.contextAcknowledged,
+    state.inspectedProblemIds.length >= 2,
+    state.prioritizedProblemIds.length >= 2,
+    state.prioritizedProblemIds.length >= 2 &&
+      state.prioritizedProblemIds.every((id) => Boolean(state.selectedSolutionsByProblem[id])),
+    state.tradeOffAcknowledged,
+    state.selectedQaIds.length >= 2,
+    false, // Stage 08 is the final review view and is not auto-marked completed merely by viewing
+  ];
+
   return {
     scenarios,
     steps,
     state,
+    completedSteps,
     currentScenario,
     currentStep: steps[state.currentStepIndex],
     evaluationReport,

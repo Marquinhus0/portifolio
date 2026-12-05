@@ -9,6 +9,7 @@ interface LabStepperHeaderProps {
   steps: StepDefinition[];
   currentStepIndex: number;
   maxReachedStepIndex: number;
+  completedSteps?: boolean[];
   scenario: DecisionScenarioConfig;
   onGoToStep: (idx: number) => void;
   onRestart: () => void;
@@ -19,12 +20,17 @@ export default function LabStepperHeader({
   steps,
   currentStepIndex,
   maxReachedStepIndex,
+  completedSteps = [],
   scenario,
   onGoToStep,
   onRestart,
 }: LabStepperHeaderProps) {
   const isEn = locale === "en";
-  const progressPercent = Math.round(((currentStepIndex + 1) / steps.length) * 100);
+  const completedCount = steps.reduce((acc, _, idx) => {
+    const done = Boolean(completedSteps[idx]) && idx !== currentStepIndex;
+    return acc + (done ? 1 : 0);
+  }, 0);
+  const progressPercent = Math.round((completedCount / steps.length) * 100);
 
   return (
     <div className="border border-surface-border bg-neutral-950 p-5 sm:p-6 space-y-5">
@@ -41,15 +47,17 @@ export default function LabStepperHeader({
           </div>
           <p className="text-xs font-mono text-neutral-400">
             {isEn
-              ? `Step ${currentStepIndex + 1} of ${steps.length} — ${steps[currentStepIndex].title}`
-              : `Etapa ${currentStepIndex + 1} de ${steps.length} — ${steps[currentStepIndex].title}`}
+              ? `Step ${currentStepIndex + 1} of ${steps.length}: ${steps[currentStepIndex].title}`
+              : `Etapa ${currentStepIndex + 1} de ${steps.length}: ${steps[currentStepIndex].title}`}
           </p>
         </div>
 
         <div className="flex items-center gap-4 shrink-0">
           <div className="text-right font-mono">
             <span className="text-[10px] uppercase tracking-wider text-neutral-400 block">
-              {isEn ? "Simulation Progress" : "Progresso Geral"}
+              {isEn
+                ? `Completed Steps (${completedCount}/${steps.length})`
+                : `Etapas Concluídas (${completedCount}/${steps.length})`}
             </span>
             <span className="text-sm font-bold text-[#13E1BC]">{progressPercent}%</span>
           </div>
@@ -86,7 +94,7 @@ export default function LabStepperHeader({
         <ol className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
           {steps.map((step, idx) => {
             const isCurrent = idx === currentStepIndex;
-            const isCompleted = idx < currentStepIndex || (idx <= maxReachedStepIndex && idx !== currentStepIndex);
+            const isCompleted = Boolean(completedSteps[idx]) && !isCurrent;
             const isUnlocked = idx <= maxReachedStepIndex;
 
             return (
@@ -99,6 +107,8 @@ export default function LabStepperHeader({
                   className={`w-full text-left p-2.5 border transition-colors text-[11px] font-mono flex flex-col justify-between gap-1 h-full ${
                     isCurrent
                       ? "border-[#13E1BC] bg-[#13E1BC]/10 text-white font-semibold"
+                      : isCompleted
+                      ? "border-[#13E1BC]/40 bg-[#080808] text-neutral-200 hover:border-[#13E1BC] cursor-pointer"
                       : isUnlocked
                       ? "border-neutral-800 bg-[#080808] text-neutral-300 hover:border-neutral-600 hover:text-white cursor-pointer"
                       : "border-neutral-900 bg-[#080808]/60 text-neutral-600 cursor-not-allowed"
@@ -108,9 +118,13 @@ export default function LabStepperHeader({
                     <span className={isCurrent ? "text-[#13E1BC]" : "text-neutral-500"}>
                       {step.number}
                     </span>
-                    {isCompleted && (
+                    {isCurrent ? (
+                      <span className="text-[9px] uppercase px-1 py-0.2 bg-[#13E1BC] text-[#080808] font-bold rounded-sm">
+                        {isEn ? "Current" : "Atual"}
+                      </span>
+                    ) : isCompleted ? (
                       <CheckCircle2 className="w-3 h-3 text-[#13E1BC] shrink-0" aria-hidden="true" />
-                    )}
+                    ) : null}
                   </div>
                   <span className="truncate block w-full">{step.shortTitle}</span>
                 </button>

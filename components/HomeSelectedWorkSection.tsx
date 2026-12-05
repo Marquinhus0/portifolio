@@ -1,234 +1,296 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Layers, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import CaseCard from "@/components/CaseCard";
 import CaseCardVisual from "@/components/CaseCardVisual";
 import { casesData } from "@/data/cases";
 import { useLanguage } from "@/context/LanguageContext";
-import { HOME_TRANSLATIONS } from "@/data/translations";
 
 export default function HomeSelectedWorkSection() {
   const { locale } = useLanguage();
   const isEn = locale === "en";
-  const t = HOME_TRANSLATIONS[locale];
 
-  const featuredRealCase =
-    casesData.find((c) => c.category === "real_product") || casesData[0];
-  const authorialCases = casesData.filter((c) => c.id !== featuredRealCase.id);
+  const alfaErpCase =
+    casesData.find((c) => c.slug === "erp-enterprise-redesign") || casesData[0];
+  const supplyHubCase = casesData.find(
+    (c) => c.slug === "supplyhub-procurement-b2b"
+  );
+  const flowCrmCase = casesData.find((c) => c.slug === "flow-crm-b2b");
+  const complementaryCases = casesData.filter(
+    (c) =>
+      c.slug === "frame-interactive-video" || c.slug === "pulse-social-network"
+  );
 
-  const featuredMeta = isEn
+  const primaryB2BCases = [supplyHubCase, flowCrmCase].filter(
+    Boolean
+  ) as typeof casesData;
+
+  const featuredAlfa = isEn
     ? {
-        context: "ALFA Software • Production Track Record (2020 — Present)",
-        role: "Product Designer (2023–Present) & Former ERP Business Analyst (2020–2023)",
-        domains: "Purchasing • Point of Sale (POS) • Inventory • Billing",
+        eyebrow: "01 // Featured Projects",
+        heading: "Projects that simplify complex workflows",
+        sub: "Highlighting my real-world ERP case at ALFA Software, followed by B2B studies (SUPPLYHUB and FLOW CRM) and complementary explorations (FRAME and PULSE).",
+        allLink: "See all projects",
+        badge: "01 • REAL CASE • ALFA SOFTWARE (NDA-SAFE)",
+        name: "ALFA ERP: Management System Evolution for Auto Parts",
+        category: "ERP & B2B Systems • Sales, Order Closing & Purchasing",
+        context:
+          "Enterprise ERP specialized in the auto parts sector at ALFA Software. I worked on organizing features, simplifying user flows, designing interfaces, and validating solutions.",
+        role: "Product Designer (Requirements, Flows, Wireframes, Figma, Client Validation, QA & Dev Follow-up)",
         problem:
-          "How to simplify high-density ERP screens—fragmented search, overloaded closing modals, and stock restocking—without breaking strict fiscal and multi-branch business rules.",
-        deliverables: [
-          "15+ full-cycle ERP rollouts observed and supported from requirements to go-live",
-          "Internal user feedback triage method adopted as company standard",
-          "Figma component library, functional acceptance criteria, and QA checks prior to release",
+          "How to make three daily routines (Sales Counter, Order Closing, and Purchase Suggestions) faster and clearer without losing essential tax and business rules.",
+        highlights: [
+          "3 practical fronts: Sales Counter, Order Closing, and Purchase Suggestions",
+          "Interactive Before vs. After comparison showing real usability improvements",
+          "Safe, anonymized demonstration respecting company confidentiality (NDA)",
         ],
-        cta: "Explore Full Case & Anonymized Before/After",
-        privacyNote:
-          "Confidentiality Guarantee (NDA): screens reconstructed structurally using sanitized synthetic data.",
+        cta: "Read ALFA ERP Case Study",
       }
     : {
-        context: "ALFA Software • Atuação Profissional em Produção (2020 — Presente)",
-        role: "Product Designer (2023–Presente) & Ex-Analista de Negócios ERP (2020–2023)",
-        domains: "Compras • Balcão de Vendas • Estoque • Faturamento",
+        eyebrow: "01 // Projetos em Destaque",
+        heading: "Projetos focados em clareza e eficiência",
+        sub: "Começando pelo meu projeto profissional real na ALFA Software (ERP para autopeças), seguido pelos estudos B2B (SUPPLYHUB e FLOW CRM) e explorações complementares (FRAME e PULSE).",
+        allLink: "Ver todos os projetos",
+        badge: "01 • CASE REAL • ALFA SOFTWARE (NDA-SAFE)",
+        name: "ALFA ERP: Evolução de um sistema de gestão para autopeças",
+        category: "ERP & SaaS B2B • Vendas, Fechamento de Pedidos e Compras",
+        context:
+          "Sistema de gestão especializado no setor de autopeças na ALFA Software. Participei da organização de funcionalidades, fluxos, desenho de telas e validação com clientes.",
+        role: "Product Designer (Requisitos, Fluxos, Wireframes, Figma, Validação, QA e Acompanhamento com Devs)",
         problem:
-          "Como simplificar fluxos densos de ERP — filtros fragmentados, fechamento de pedido sobrecarregado e sugestão de compra — preservando regras fiscais rígidas e reduzindo a curva de aprendizado.",
-        deliverables: [
-          "15+ implantações completas de ERP acompanhadas do levantamento ao go-live",
-          "Método próprio de coleta e estruturação de feedbacks adotado como padrão da empresa",
-          "Padronização de componentes no Figma, critérios de aceite e validação funcional QA",
+          "Deixar três rotinas pesadas (Balcão de Vendas, Fechamento de Pedidos e Sugestão de Compras) mais simples e rápidas no dia a dia.",
+        highlights: [
+          "3 frentes práticas: Balcão de vendas, Fechamento de pedidos e Sugestão de compras",
+          "Comparador interativo mostrando o Antes e o Depois de cada tela",
+          "Dados ilustrativos respeitando o sigilo da empresa (NDA)",
         ],
-        cta: "Explorar Case Completo & Comparador Antes/Depois",
-        privacyNote:
-          "Sigilo Comercial (NDA): reconstrução arquitetural com dados sintéticos sanitizados.",
+        cta: "Abrir Case do ALFA ERP",
       };
 
   return (
     <section
-      id="selected-work"
-      className="scroll-mt-20 py-20 md:py-24 border-b border-surface-borderSubtle bg-background"
+      id="projetos"
+      className="scroll-mt-20 py-20 md:py-28 border-b border-[#D8E3DD] bg-[#F6F9F7]"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-14">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-surface-borderSubtle">
-          <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#13E1BC]" />
-              <span>{t.workEyebrow}</span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D8E3DD]">
+          <div className="space-y-3 max-w-3xl">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+              <span>{featuredAlfa.eyebrow}</span>
             </span>
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white">
-              {t.workTitle}
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111A16]">
+              {featuredAlfa.heading}
             </h2>
+            <p className="text-sm sm:text-base text-[#2B3933] leading-relaxed">
+              {featuredAlfa.sub}
+            </p>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-xs font-mono text-neutral-400">
-            <span>{t.workCountNote}</span>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 text-white hover:text-[#13E1BC] transition-colors uppercase tracking-wider shrink-0"
-            >
-              <span>{t.workAllLink}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-semibold hover:text-[#086350] transition-colors shrink-0"
+          >
+            <span>{featuredAlfa.allLink}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* 1. DEDICATED FEATURED REAL CASE SHOWCASE (ERP CORPORATIVO — NDA-SAFE) */}
-        <article className="group relative border border-[#13E1BC]/35 bg-neutral-950/95 hover:border-[#13E1BC]/70 focus-within:ring-2 focus-within:ring-[#13E1BC] transition-all duration-200 overflow-hidden">
-          <div className="h-[2px] w-full bg-gradient-to-r from-[#13E1BC] via-[#13E1BC]/50 to-transparent" />
+        {/* 1. ALFA ERP — FEATURED REAL CASE */}
+        <article className="group relative rounded-sm border-2 border-[#0A7B64] bg-white shadow-[0_16px_48px_rgb(10,123,100,0.08)] overflow-hidden transition-all duration-200">
+          <div className="bg-[#0A7B64] text-white px-6 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <span className="inline-flex items-center gap-2 font-semibold uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4" />
+              <span>{featuredAlfa.badge}</span>
+            </span>
+            <span className="text-white/90">
+              {isEn
+                ? "Auto Parts ERP • 15+ Rollouts • 2020 - Present"
+                : "ERP Autopeças • 15+ Implantações • 2020 - Atual"}
+            </span>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Architectural Summary (7 cols) */}
+            {/* Left Content Column (7 cols) */}
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6 flex flex-col justify-between">
               <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-borderSubtle pb-4 text-xs font-mono">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-white font-semibold">[01]</span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] uppercase tracking-widest bg-[#13E1BC]/15 text-[#13E1BC] border border-[#13E1BC]/35 font-semibold rounded-sm">
-                      <ShieldCheck className="w-3 h-3" />
-                      <span>
-                        {isEn
-                          ? "REAL PRODUCTION EXPERIENCE • NDA-SAFE"
-                          : "EXPERIÊNCIA PROFISSIONAL REAL • NDA-SAFE"}
-                      </span>
-                    </span>
-                  </div>
-                  <span className="text-[11px] text-neutral-400 uppercase tracking-wider">
-                    2020 — {isEn ? "Present" : "Presente"}
-                  </span>
-                </div>
-
                 <div className="space-y-2">
-                  <span className="text-xs font-mono text-[#13E1BC] block">
-                    {featuredMeta.context}
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-semibold block">
+                    {featuredAlfa.category}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white group-hover:text-[#13E1BC] transition-colors">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#111A16] group-hover:text-[#0A7B64] transition-colors">
                     <Link
-                      href={`/work/${featuredRealCase.slug}`}
+                      href={`/work/${alfaErpCase.slug}`}
                       className="focus:outline-none after:absolute after:inset-0"
                     >
-                      {isEn
-                        ? "Enterprise B2B ERP — Architecture & Before/After"
-                        : "ERP Corporativo B2B — Arquitetura & Antes/Depois"}
+                      {featuredAlfa.name}
                     </Link>
                   </h3>
                 </div>
 
-                {/* Role & Business Areas Matrix */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 border border-neutral-850 bg-[#080808] text-xs font-mono">
+                {/* Context & Role */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-sm bg-[#F6F9F7] border border-[#D8E3DD] text-xs">
                   <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-wider text-neutral-400 block">
-                      {isEn ? "Role Played" : "Papel Desempenhado"}
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#51635B] font-semibold block">
+                      {isEn ? "Context" : "Contexto"}
                     </span>
-                    <p className="text-neutral-200 leading-snug font-sans">
-                      {featuredMeta.role}
+                    <p className="text-[#2B3933] leading-relaxed">
+                      {featuredAlfa.context}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-wider text-neutral-400 block">
-                      {isEn ? "Modules & Areas" : "Áreas Envolvidas"}
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#51635B] font-semibold block">
+                      {isEn ? "My Role" : "Meu Papel"}
                     </span>
-                    <p className="text-[#13E1BC] leading-snug">{featuredMeta.domains}</p>
+                    <p className="text-[#111A16] font-semibold leading-relaxed">
+                      {featuredAlfa.role}
+                    </p>
                   </div>
                 </div>
 
-                {/* Problem Addressed */}
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
-                    {isEn ? "Core Problem Addressed" : "Problema Abordado"}
+                {/* Problem Solved */}
+                <div className="p-4 rounded-sm bg-[#E3F3EE]/55 border border-[#0A7B64]/25 space-y-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#0A7B64] font-semibold block">
+                    {isEn ? "Main Challenge" : "Desafio Principal"}
                   </span>
-                  <p className="text-sm text-neutral-300 leading-relaxed">
-                    {featuredMeta.problem}
+                  <p className="text-xs sm:text-sm text-[#111A16] leading-relaxed">
+                    {featuredAlfa.problem}
                   </p>
                 </div>
 
-                {/* Verified Deliverables */}
-                <div className="space-y-2 pt-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
-                    {isEn ? "Documented Deliverables" : "Principais Entregas"}
-                  </span>
-                  <ul className="space-y-1.5 text-xs text-neutral-200">
-                    {featuredMeta.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#13E1BC] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {/* Highlights */}
+                <ul className="space-y-2 text-xs text-[#2B3933]">
+                  {featuredAlfa.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#0A7B64] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="pt-5 border-t border-surface-borderSubtle flex flex-wrap items-center justify-between gap-4">
-                <span className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#13E1BC] group-hover:text-white transition-colors">
-                  <span>{featuredMeta.cta}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              <div className="pt-5 border-t border-[#ECF3EF] flex flex-wrap items-center justify-between gap-4">
+                <span className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A7B64] text-white text-xs font-mono font-semibold uppercase tracking-wider rounded-sm group-hover:bg-[#086350] transition-colors">
+                  <span>{featuredAlfa.cta}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </span>
-                <span className="text-[11px] font-mono text-neutral-400 flex items-center gap-1">
-                  <span>NDA-Safe Showcase</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="text-xs font-mono text-[#51635B] inline-flex items-center gap-1">
+                  <span>
+                    {isEn ? "Interactive Before/After" : "Comparador Antes/Depois"}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#0A7B64]" />
                 </span>
               </div>
             </div>
 
-            {/* Right Visual Evidence Column (5 cols) */}
-            <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center gap-4 bg-[#070707] border-t lg:border-t-0 lg:border-l border-surface-borderSubtle">
-              <div className="w-full overflow-hidden border border-neutral-800 group-hover:border-[#13E1BC]/40 rounded-sm transition-colors shadow-xl">
-                <CaseCardVisual
-                  slug={featuredRealCase.slug}
-                  title={featuredRealCase.title}
-                  category={featuredRealCase.category}
-                  coverImage={featuredRealCase.coverImage}
-                />
+            {/* Right Visual Preview Column (5 cols) */}
+            <div className="lg:col-span-5 p-6 sm:p-8 bg-[#ECF3EF]/70 border-t lg:border-t-0 lg:border-l border-[#D8E3DD] flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono text-[#2B3933]">
+                  <span className="font-semibold uppercase tracking-wider">
+                    {isEn ? "Visual Preview" : "Preview da Interface"}
+                  </span>
+                  <span className="px-2 py-0.5 bg-white border border-[#CBD8D1] rounded-sm text-[10px] text-[#0A7B64] font-semibold">
+                    Antes → Depois
+                  </span>
+                </div>
+                <div className="w-full overflow-hidden rounded-sm border border-[#CBD8D1] bg-[#0A0E0D] shadow-md">
+                  <CaseCardVisual
+                    slug={alfaErpCase.slug}
+                    title={featuredAlfa.name}
+                    category={alfaErpCase.category}
+                    coverImage={alfaErpCase.coverImage}
+                  />
+                </div>
               </div>
-              <p className="text-[11px] font-mono text-neutral-400 leading-relaxed flex items-start gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#13E1BC] shrink-0 mt-0.5" />
-                <span>{featuredMeta.privacyNote}</span>
-              </p>
+
+              {/* Mini Before/After Summary */}
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 bg-white border border-[#D8E3DD] rounded-sm space-y-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#B45309] font-semibold block">
+                    {isEn ? "Before" : "Antes"}
+                  </span>
+                  <p className="text-[11px] text-[#2B3933] leading-snug">
+                    {isEn
+                      ? "Too many separate filters, unlabeled icons, and crowded order closing."
+                      : "Muitos filtros espalhados, ícones sem nome e fechamento confuso em uma tela só."}
+                  </p>
+                </div>
+                <div className="p-3 bg-[#E3F3EE]/70 border border-[#0A7B64]/30 rounded-sm space-y-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#0A7B64] font-semibold block">
+                    {isEn ? "After" : "Depois"}
+                  </span>
+                  <p className="text-[11px] text-[#111A16] leading-snug">
+                    {isEn
+                      ? "Single smart search, clear stock status, and step-by-step order closing."
+                      : "Busca única inteligente, estoque fácil de ler e fechamento guiado passo a passo."}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </article>
 
-        {/* 2. AUTHORIAL STUDIES & INTERACTIVE SANDBOXES (COHERENT EDITORIAL GRID) */}
-        <div className="space-y-6 pt-6 border-t border-surface-borderSubtle">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-200">
-              <Layers className="w-4 h-4 text-[#13E1BC]" />
+        {/* 2 & 3. SUPPLYHUB & FLOW CRM */}
+        <div className="space-y-6 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8E3DD] pb-4">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold">
+              <Layers className="w-4 h-4" />
               <span>
                 {isEn
-                  ? "02–05. Authorial Case Studies & Interactive Sandboxes"
-                  : "02–05. Estudos Autorais & Sandboxes Interativos"}
+                  ? "02 & 03 // B2B & CRM Projects (SUPPLYHUB & FLOW CRM)"
+                  : "02 & 03 // Estudos de Produto B2B & CRM (SUPPLYHUB & FLOW CRM)"}
               </span>
-            </span>
-            <span className="text-xs font-mono text-neutral-400">
+            </div>
+            <span className="text-xs font-mono text-[#51635B]">
               {isEn
-                ? "Independent product explorations with synthetic data and conceptual hypotheses"
-                : "Explorações independentes de produto com dados demonstrativos e hipóteses conceituais"}
+                ? "Authorial studies with interactive prototypes"
+                : "Projetos autorais com protótipos navegáveis"}
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {authorialCases.map((cs, idx) => {
-              // Vary editorial proportions intentionally: B2B Sandboxes (6+6), Media & Mobile Craft (7+5)
-              const colSpan =
-                idx < 2
-                  ? "lg:col-span-6"
-                  : idx === 2
-                  ? "lg:col-span-7"
-                  : "lg:col-span-5";
-              return (
-                <CaseCard
-                  key={cs.id}
-                  caseStudy={cs}
-                  priority={idx < 2}
-                  className={colSpan}
-                />
-              );
-            })}
+            {primaryB2BCases.map((cs) => (
+              <CaseCard
+                key={cs.id}
+                caseStudy={cs}
+                priority
+                className="lg:col-span-6"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* 4. OTHER PROJECTS — FRAME & PULSE */}
+        <div className="space-y-6 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8E3DD] pb-4">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#51635B] font-semibold">
+              <Sparkles className="w-4 h-4 text-[#0A7B64]" />
+              <span>
+                {isEn
+                  ? "04 & 05 // Other Explorations (FRAME & PULSE)"
+                  : "04 & 05 // Outros Projetos: Explorações Complementares (FRAME & PULSE)"}
+              </span>
+            </div>
+            <span className="text-xs font-mono text-[#51635B]">
+              {isEn
+                ? "Interactive video & mobile community concepts"
+                : "Estudos em vídeo interativo e aplicativo mobile"}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {complementaryCases.map((cs) => (
+              <CaseCard key={cs.id} caseStudy={cs} compact />
+            ))}
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       overview:
         "A commercial store runs an ERP-integrated POS to scan items, process payments, emit fiscal documents, and deduct inventory. During busy hours, technical latency and rigid synchronous screens disrupt frontline service.",
       operationScale:
-        "Concurrent checkout terminals • Peak window 11am–6pm • Live integration with central inventory and tax gateway",
+        "Concurrent checkout terminals • Peak window 11am to 6pm • Live integration with central inventory and tax gateway",
       stakeholders: [
         "POS Cashier / Operator",
         "Store Supervisor",
@@ -449,7 +449,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-1",
         category: "normal_operation",
-        title: "Normal Operation — Multi-item checkout committed via keyboard",
+        title: "Normal Operation: Multi-item checkout committed via keyboard",
         scenarioDescription:
           "Operator scans in-stock products, picks payment, and commits checkout via shortcut cleanly.",
         expectedUiState: "Receipt prints, stock updates once, lane resets ready for the next customer.",
@@ -459,7 +459,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-2",
         category: "missing_required",
-        title: "Missing Required Data — Incomplete fiscal rule or missing payment selection",
+        title: "Missing Required Data: Incomplete fiscal rule or missing payment selection",
         scenarioDescription:
           "Attempt to sell a product missing tax codes or submit without payment method.",
         expectedUiState: "Explicit pre-payment warning highlights missing item/field before charging.",
@@ -469,7 +469,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-3",
         category: "communication_failure",
-        title: "Communication Failure — Tax gateway timeout at checkout commit",
+        title: "Communication Failure: Tax gateway timeout at checkout commit",
         scenarioDescription:
           "Network drops or external API exceeds timeout right after payment authorization.",
         expectedUiState: "Basket preserved, 'Contingency Active' indicator shown, safe sync queue created.",
@@ -479,7 +479,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-4",
         category: "unauthorized_user",
-        title: "Unauthorized User — Discount or void above operator tier",
+        title: "Unauthorized User: Discount or void above operator tier",
         scenarioDescription:
           "Cashier attempts discount beyond profile limit or receipt cancellation.",
         expectedUiState: "Supervisor credential modal appears while keeping current basket intact.",
@@ -489,7 +489,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-5",
         category: "inconsistent_data",
-        title: "Inconsistent Data — Last unit sold simultaneously by two terminals",
+        title: "Inconsistent Data: Last unit sold simultaneously by two terminals",
         scenarioDescription:
           "Two operators ring up the same SKU with only 1 unit remaining.",
         expectedUiState: "Second lane displays clear reservation conflict before charging.",
@@ -499,7 +499,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-6",
         category: "duplicate_operation",
-        title: "Duplicate Operation — Rapid double-tap on Enter / F12",
+        title: "Duplicate Operation: Rapid double-tap on Enter / F12",
         scenarioDescription:
           "Operator presses commit shortcut twice within 300ms while waiting.",
         expectedUiState: "Processing state locks duplicate click and idempotency returns original commit.",
@@ -924,7 +924,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-1",
         category: "normal_operation",
-        title: "Normal Operation — PO intake reflected cleanly in SKU ledger",
+        title: "Normal Operation: PO intake reflected cleanly in SKU ledger",
         scenarioDescription:
           "Authorized clerk posts incoming invoice and reviews SKU movement timeline.",
         expectedUiState: "Ledger displays readable intake label, positive delta, new balance, and linked invoice.",
@@ -934,7 +934,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-2",
         category: "missing_required",
-        title: "Missing Required Field — Manual write-off without reason code",
+        title: "Missing Required Field: Manual write-off without reason code",
         scenarioDescription:
           "User attempts damage adjustment without picking a categorized reason.",
         expectedUiState: "Form flags required reason dropdown while preserving entered quantities.",
@@ -944,7 +944,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-3",
         category: "communication_failure",
-        title: "Communication Failure — Timeout during inter-branch stock transfer",
+        title: "Communication Failure: Timeout during inter-branch stock transfer",
         scenarioDescription:
           "Network drops while transferring 20 units from Central DC to Store 02.",
         expectedUiState: "Recoverable error preserves transfer list; atomic lock prevents source deduction without destination credit.",
@@ -954,7 +954,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-4",
         category: "unauthorized_user",
-        title: "Unauthorized User — Branch 01 user editing Branch 02 warehouse",
+        title: "Unauthorized User: Branch 01 user editing Branch 02 warehouse",
         scenarioDescription:
           "Operator tries adjusting stock in an unassigned branch or above tier ceiling.",
         expectedUiState: "Blocked cleanly or routed to approval queue explaining permission boundary.",
@@ -964,7 +964,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-5",
         category: "inconsistent_data",
-        title: "Inconsistent Data — Transfer exceeding unreserved free stock",
+        title: "Inconsistent Data: Transfer exceeding unreserved free stock",
         scenarioDescription:
           "Physical stock is 10, 7 reserved in sales orders; clerk requests transferring 6.",
         expectedUiState: "UI reveals breakdown '10 Physical / 7 Reserved = 3 Free' explaining why 6 cannot leave.",
@@ -974,7 +974,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-6",
         category: "duplicate_operation",
-        title: "Duplicate Operation — Re-submitting identical cycle count batch",
+        title: "Duplicate Operation: Re-submitting identical cycle count batch",
         scenarioDescription:
           "Same count sheet submitted twice consecutively.",
         expectedUiState: "Idempotent batch key prevents double variance posting.",
@@ -1007,7 +1007,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
     originTag: "Didactic Scenario • B2B CRM",
     name: "Unfollowed sales opportunities in B2B CRM",
     dilemma:
-      "How to give B2B reps fast daily momentum while ensuring leads have owners, interactions stay recorded, and opportunities maintain next actions without bureaucratic bloat?",
+      "How to give B2B reps fast daily momentum while making sure every lead has an owner, calls stay logged, and deals keep a clear next step without extra paperwork?",
     businessContext: {
       overview:
         "A B2B sales team uses a CRM across Kanban pipelines, inbound leads, and follow-up tasks. Without clear ownership rules and next-step cues, active deals go cold quietly.",
@@ -1105,10 +1105,10 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
         symptom:
           "Deals sit untouched for weeks in Proposal or Negotiation stages with no SLA warning.",
         userImpactDetail:
-          "Silent aged cards blend seamlessly with active deals.",
+          "Silent aged cards look identical to active deals.",
         operationalImpactDetail:
           "Inflates pipeline forecast with dead opportunities.",
-        evidenceCue: "Cards untouched > 5–7 days show identical visual priority to fresh leads.",
+        evidenceCue: "Cards untouched > 5 to 7 days show identical visual priority to fresh leads.",
         scores: {
           userImpact: 4,
           operationalImpact: 5,
@@ -1331,7 +1331,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
             estimatedComplexity: "Medium",
             dependencies: ["Transparent priority sort presets"],
             consequenceAnalysis:
-              "Transparent priority criteria empower reps without creating an opaque black-box score.",
+              "Clear priority criteria guide reps without turning into a black-box score.",
             tradeOffShift: {
               speedVsValidation: 1,
               flexibilityVsControl: 0,
@@ -1402,7 +1402,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-1",
         category: "normal_operation",
-        title: "Normal Operation — Owner assigned, call logged, next action scheduled",
+        title: "Normal Operation: Owner assigned, call logged, next action scheduled",
         scenarioDescription:
           "Rep picks up assigned lead, logs call outcome in 360° drawer, and sets +2d follow-up.",
         expectedUiState: "Timeline updates immediately and Kanban card highlights next action date.",
@@ -1412,7 +1412,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-2",
         category: "missing_required",
-        title: "Missing Required Field — Moving deal to Lost without categorized reason",
+        title: "Missing Required Field: Moving deal to Lost without categorized reason",
         scenarioDescription:
           "Rep moves card to Lost without choosing Price, Competitor, or Timing reason.",
         expectedUiState: "Loss modal blocks submit and returns card cleanly if canceled.",
@@ -1422,7 +1422,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-3",
         category: "communication_failure",
-        title: "Communication Failure — Network timeout while saving meeting notes",
+        title: "Communication Failure: Network timeout while saving meeting notes",
         scenarioDescription:
           "Connection drops as rep saves detailed notes inside Drawer 360°.",
         expectedUiState: "Typed note content remains intact with clear Retry button.",
@@ -1432,7 +1432,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-4",
         category: "unauthorized_user",
-        title: "Unauthorized User — Non-manager reassigning colleague deal",
+        title: "Unauthorized User: Non-manager reassigning colleague deal",
         scenarioDescription:
           "Standard rep attempts deleting timeline entries or transferring colleague opportunities.",
         expectedUiState: "Restricted controls hidden/guarded cleanly preserving audit trail.",
@@ -1442,7 +1442,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-5",
         category: "inconsistent_data",
-        title: "Inconsistent Data — Follow-up scheduled on a past date",
+        title: "Inconsistent Data: Follow-up scheduled on a past date",
         scenarioDescription:
           "User accidentally picks yesterday while scheduling next step.",
         expectedUiState: "Inline validation warns before creating overdue task.",
@@ -1452,7 +1452,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-6",
         category: "duplicate_operation",
-        title: "Duplicate Operation — Creating lead for already-active company",
+        title: "Duplicate Operation: Creating lead for already-active company",
         scenarioDescription:
           "Second inbound submission shares email/Tax ID of an active deal.",
         expectedUiState: "System flags active match and links directly to the ongoing opportunity.",

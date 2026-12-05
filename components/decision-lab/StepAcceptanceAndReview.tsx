@@ -105,8 +105,8 @@ export default function StepAcceptanceAndReview({
           <ClipboardCheck className="w-4 h-4 text-[#13E1BC] shrink-0 mt-0.5" />
           <span>
             {isEn
-              ? "Test Coverage Proposal: selected items form a specification proposal for QA — automated tests are not executed in this browser simulator."
-              : "Proposta de Cobertura de Testes: os itens selecionados compõem uma especificação proposta para QA — testes automatizados não são executados neste simulador."}
+              ? "Test Coverage Proposal: selected items form a specification proposal for QA. Automated tests are not executed in this browser simulator."
+              : "Proposta de Cobertura de Testes: os itens selecionados compõem uma especificação proposta para QA. Testes automatizados não são executados neste simulador."}
           </span>
         </div>
 
@@ -140,7 +140,7 @@ export default function StepAcceptanceAndReview({
                       >
                         {qa.recommendedCriticality === "essential"
                           ? isEn
-                            ? "Essential Risk"
+                            ? "Core Risk"
                             : "Risco Crítico"
                           : isEn
                           ? "Recommended"
@@ -243,7 +243,7 @@ export default function StepAcceptanceAndReview({
                         {priorityOrder}º
                       </span>
                       <span className="text-white font-semibold">
-                        {problem.code} — {problem.title}
+                        {problem.code}: {problem.title}
                       </span>
                     </div>
                     <span className="px-2 py-0.5 border border-[#13E1BC]/40 bg-[#13E1BC]/10 text-[#13E1BC]">

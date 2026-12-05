@@ -1,51 +1,64 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Layers, ShieldCheck, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Layers,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 import DesignSystemShowcase from "@/components/DesignSystemShowcase";
 import PhilosophyBlock from "@/components/PhilosophyBlock";
-import { useLanguage } from "@/context/LanguageContext";
 import { ALFA_NARRATIVE } from "@/data/careerProfile";
+import { useLanguage } from "@/context/LanguageContext";
 
 const TRANSITION_STAGES = {
   pt: [
     {
       period: "2020 (6 meses)",
       org: "ISBET",
-      role: "Auxiliar Administrativo & Suporte a Sistemas",
-      shift: "Disciplina com governança cadastral, sistemas operacionais e rotina de suporte técnico.",
+      role: "Auxiliar Administrativo & Suporte",
+      shift:
+        "Rotina de organização de cadastros no sistema interno, conferência de documentos e suporte técnico aos usuários.",
     },
     {
-      period: "2020 — 2023",
+      period: "2020 - 2023",
       org: "ALFA Software",
       role: "Analista de Negócios ERP",
-      shift: "15+ implantações B2B completas em campo (Compras, Vendas, Financeiro, Estoque), método oficial de feedbacks e documentação ilustrada.",
+      shift:
+        "Mais de 15 implantações de ERP no setor de autopeças (Compras, Vendas, Estoque e Financeiro), treinamentos e criação do modelo oficial de feedbacks da empresa.",
     },
     {
-      period: "2023 — Presente",
+      period: "2023 - Atual",
       org: "ALFA Software",
       role: "Product Designer",
-      shift: "Transição estruturada da análise de regras de negócio para discovery contínuo, UX/IA, padronização Figma, critérios de aceite e QA.",
+      shift:
+        "Pesquisa com clientes, organização de fluxos, desenho de interfaces e Design System no Figma, além de testes funcionais (QA) com o time de desenvolvimento.",
     },
   ],
   en: [
     {
       period: "2020 (6 mos)",
       org: "ISBET",
-      role: "Administrative & Systems Support Assistant",
-      shift: "Discipline in registration data governance, operational routines, and technical support.",
+      role: "Administrative & Support Assistant",
+      shift:
+        "Day-to-day record management in the internal system, document organization, and user tech support.",
     },
     {
-      period: "2020 — 2023",
+      period: "2020 - 2023",
       org: "ALFA Software",
       role: "ERP Business Analyst",
-      shift: "15+ full-cycle B2B ERP implementations (Purchasing, Sales, Finance, Inventory), internal feedback method, and illustrated specs.",
+      shift:
+        "15+ ERP implementations in the auto parts sector (Purchasing, Sales, Inventory, Finance), client training, and creating the company's official feedback method.",
     },
     {
-      period: "2023 — Present",
+      period: "2023 - Present",
       org: "ALFA Software",
       role: "Product Designer",
-      shift: "Structured transition from ERP business rules into ongoing user discovery, UX/IA, Figma component systems, acceptance criteria, and QA.",
+      shift:
+        "Customer research, workflow organization, UI design and Figma Design Systems, plus functional QA testing alongside developers.",
     },
   ],
 };
@@ -53,37 +66,37 @@ const TRANSITION_STAGES = {
 const COLLABORATION_PRACTICES = {
   pt: [
     {
-      code: "DISCOVERY → BUSINESS",
-      title: "Levantamento & Regras Fiscais/Comerciais",
+      code: "COM CLIENTES & NEGÓCIO",
+      title: "Entender a rotina antes de desenhar",
       items: [
-        "Entrevistas e observação presencial em clientes durante go-live e rotina de balcão",
-        "Tradução de restrições tributárias e operacionais em requisitos funcionais claros",
+        "Converso com quem usa o sistema no balcão, nas compras e no faturamento para entender onde o trabalho trava",
+        "Transformo regras fiscais e comerciais em fluxos simples, sem esconder informações importantes",
       ],
     },
     {
-      code: "DESIGN → ENGINEERING",
-      title: "Critérios de Aceite, QA & Handoff",
+      code: "COM DESENVOLVEDORES & QA",
+      title: "Parceria próxima até ir para o ar",
       items: [
-        "Especificação explícita de estados vazios, carregamentos e erros antes do sprint",
-        "Testes funcionais com perspectiva de QA e documentação visual para reduzir dúvidas pós-deploy",
+        "Entrego telas no Figma já prevendo estados vazios, carregamentos, alertas e mensagens de erro",
+        "Escrevo critérios claros de validação e testo a funcionalidade junto com o time antes do lançamento",
       ],
     },
   ],
   en: [
     {
-      code: "DISCOVERY → BUSINESS",
-      title: "Field Research & Commercial/Tax Rules",
+      code: "WITH CLIENTS & BUSINESS",
+      title: "Understand daily work before designing",
       items: [
-        "User interviews and onsite observation during live go-live operations and counter routines",
-        "Translating fiscal and inventory constraints into actionable functional requirements",
+        "Talk directly with counter, purchasing, and billing users to see where daily tasks slow down",
+        "Turn tax and business rules into clear flows without hiding essential details",
       ],
     },
     {
-      code: "DESIGN → ENGINEERING",
-      title: "Acceptance Criteria, QA & Handoff",
+      code: "WITH DEVELOPERS & QA",
+      title: "Close partnership all the way to release",
       items: [
-        "Explicit specification of empty, loading, and error states prior to sprint implementation",
-        "QA-minded functional reviews and visual operational guides reducing post-release ambiguity",
+        "Deliver Figma flows already covering empty, loading, warning, and error states",
+        "Write clear acceptance criteria and test features alongside developers before launch",
       ],
     },
   ],
@@ -97,83 +110,82 @@ export default function AboutPageClient() {
   const collab = COLLABORATION_PRACTICES[locale];
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-[#F6F9F7] text-[#111A16] min-h-screen">
       {/* 01. About Hero */}
-      <section className="pt-16 pb-16 border-b border-surface-borderSubtle bg-background">
+      <section className="pt-16 pb-16 border-b border-[#D8E3DD] bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#13E1BC]" />
-            <span>{isEn ? "[About Marcus Ritta]" : "[Sobre Marcus Ritta]"}</span>
+          <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+            <span>{isEn ? "About Me" : "Sobre Mim"}</span>
           </span>
-          <div className="max-w-4xl space-y-5">
-            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tighter text-white uppercase leading-none">
+          <div className="max-w-4xl space-y-4">
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#111A16] leading-none">
               Marcus Ritta
             </h1>
-            <p className="text-lg sm:text-2xl text-neutral-200 font-light leading-relaxed">
+            <p className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#0A7B64] font-semibold">
+              Product Designer | Discovery &amp; Product Strategy | UX/UI | ERP &amp; SaaS B2B
+            </p>
+            <p className="text-base sm:text-xl text-[#2B3933] leading-relaxed">
               {isEn
-                ? "Product Designer specialized in ERP, enterprise SaaS, and transactional systems—combining 15+ field rollouts with UX architecture, Figma systems, and engineering QA."
-                : "Product Designer especializado em ERP, SaaS B2B e sistemas transacionais — unindo vivência em 15+ implantações em campo à arquitetura de informação, Figma e validação com engenharia."}
+                ? "I design clear, practical digital products for ERP and B2B systems, combining real implementation experience at ALFA Software with UX research, Figma Design Systems, Front-End knowledge, and quality testing."
+                : "Desenho produtos digitais claros e práticos para sistemas ERP e B2B, unindo minha vivência real implantando sistemas na ALFA Software com pesquisa de UX, Design System no Figma, noções sólidas de Front-End e testes de qualidade."}
             </p>
           </div>
 
-          <div className="pt-2">
-            <div className="p-5 sm:p-6 border border-surface-border bg-neutral-950/90 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start gap-3 text-xs font-mono text-neutral-300">
-                <ShieldCheck className="w-4 h-4 text-[#13E1BC] shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <span className="text-white uppercase tracking-wider font-medium block">
-                    {isEn
-                      ? "Verifiable Career & LinkedIn Profile"
-                      : "Trajetória & Referências Verificáveis"}
-                  </span>
-                  <p className="text-neutral-400 leading-relaxed">
-                    {isEn
-                      ? "Full timeline at ALFA Software, enterprise ERP rollout background, and peer recommendations."
-                      : "Histórico completo na ALFA Software, vivência em implantações ERP e recomendações verificáveis no LinkedIn."}
-                  </p>
-                </div>
+          <div className="p-5 sm:p-6 rounded-sm border border-[#D8E3DD] bg-[#F6F9F7] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3 text-xs text-[#2B3933]">
+              <ShieldCheck className="w-5 h-5 text-[#0A7B64] shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <span className="text-[#111A16] font-mono uppercase tracking-wider font-semibold block">
+                  {isEn ? "Links & Resume" : "Perfil & Currículo"}
+                </span>
+                <p className="leading-relaxed">
+                  {isEn
+                    ? "Check my full career history on LinkedIn or open the print-ready resume."
+                    : "Confira meu histórico profissional no LinkedIn ou acesse a versão completa do currículo."}
+                </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono text-xs">
-                <a
-                  href="https://linkedin.com/in/marcusritta"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#13E1BC] text-[#080808] font-semibold uppercase tracking-wider hover:bg-white transition-colors"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-                <Link
-                  href="/resume"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-neutral-800 bg-neutral-900 text-white hover:border-[#13E1BC] hover:text-[#13E1BC] uppercase tracking-wider transition-colors"
-                >
-                  <span>{isEn ? "View Resume" : "Ver Currículo"}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono text-xs">
+              <a
+                href="https://linkedin.com/in/marcusritta"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0A7B64] text-white font-semibold uppercase tracking-wider hover:bg-[#086350] transition-colors rounded-sm"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#CBD8D1] bg-white text-[#111A16] hover:border-[#0A7B64] hover:text-[#0A7B64] uppercase tracking-wider transition-colors rounded-sm font-medium"
+              >
+                <span>{isEn ? "View Resume" : "Ver Currículo"}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 02. Unified Detailed ALFA Narrative */}
-      <section className="py-20 border-b border-surface-borderSubtle">
+      {/* 02. Story Narrative */}
+      <section className="py-20 border-b border-[#D8E3DD] bg-[#F6F9F7]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-4 space-y-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] block">
+            <div className="lg:col-span-4 space-y-3">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold block">
                 {narrative.eyebrow}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-medium text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#111A16] tracking-tight">
                 {narrative.heading}
               </h2>
             </div>
 
-            <div className="lg:col-span-8 space-y-6 text-neutral-300 leading-relaxed text-base sm:text-lg font-light">
+            <div className="lg:col-span-8 bg-white border border-[#D8E3DD] rounded-sm p-6 sm:p-8 space-y-5 text-[#2B3933] leading-relaxed text-base shadow-2xs">
               {narrative.paragraphs.map((paragraph, pIdx) => (
                 <p key={pIdx}>{paragraph}</p>
               ))}
-              <p className="text-sm font-mono text-neutral-300 border-l-2 border-[#13E1BC] pl-4 py-1">
+              <p className="text-sm font-mono text-[#111A16] border-l-4 border-[#0A7B64] bg-[#E3F3EE]/50 pl-4 py-2.5">
                 &ldquo;{narrative.quote}&rdquo;
               </p>
             </div>
@@ -181,22 +193,18 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* 03. Career Progression: From Field ERP Analyst to Product Designer */}
-      <section className="py-20 border-b border-surface-borderSubtle bg-[#090909]">
+      {/* 03. Career Steps */}
+      <section className="py-20 border-b border-[#D8E3DD] bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="space-y-3 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] flex items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
               <Layers className="w-4 h-4" />
-              <span>
-                {isEn
-                  ? "[Career Transition & Evolution]"
-                  : "[Evolução & Transição de Papel]"}
-              </span>
+              <span>{isEn ? "Step by Step" : "Passo a Passo da Carreira"}</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111A16] tracking-tight">
               {isEn
-                ? "How field ERP analysis shaped my Product Design practice"
-                : "Como a análise de negócios em campo moldou meu Product Design"}
+                ? "How working with clients shaped the way I design"
+                : "Como o contato com clientes moldou meu jeito de projetar"}
             </h2>
           </div>
 
@@ -204,23 +212,23 @@ export default function AboutPageClient() {
             {stages.map((stage, idx) => (
               <div
                 key={stage.period}
-                className="p-6 sm:p-7 border border-surface-border bg-neutral-950 flex flex-col justify-between space-y-5"
+                className="p-6 sm:p-7 rounded-sm border border-[#D8E3DD] bg-[#F6F9F7] flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-mono border-b border-surface-borderSubtle pb-3">
-                    <span className="text-[#13E1BC] font-semibold">0{idx + 1}</span>
-                    <span className="text-neutral-400">{stage.period}</span>
+                  <div className="flex items-center justify-between text-xs font-mono border-b border-[#D8E3DD] pb-3">
+                    <span className="text-[#0A7B64] font-bold">0{idx + 1}</span>
+                    <span className="text-[#51635B]">{stage.period}</span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 block">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#0A7B64] font-semibold block">
                       {stage.org}
                     </span>
-                    <h3 className="text-lg font-medium text-white tracking-tight pt-0.5">
+                    <h3 className="text-lg font-semibold text-[#111A16] tracking-tight pt-0.5">
                       {stage.role}
                     </h3>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#2B3933] leading-relaxed">
                   {stage.shift}
                 </p>
               </div>
@@ -229,22 +237,18 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* 04. Engineering Collaboration, QA & Implementation Bridge */}
-      <section className="py-20 border-b border-surface-borderSubtle bg-background">
+      {/* 04. Day-to-Day Collaboration */}
+      <section className="py-20 border-b border-[#D8E3DD] bg-[#F6F9F7]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="space-y-3 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] flex items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
               <Wrench className="w-4 h-4" />
-              <span>
-                {isEn
-                  ? "[Engineering Collaboration & Validation]"
-                  : "[Colaboração com Engenharia & Validação]"}
-              </span>
+              <span>{isEn ? "How I Collaborate" : "Trabalho em Equipe"}</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-medium text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111A16] tracking-tight">
               {isEn
-                ? "From Go-Live constraints to testable handoffs"
-                : "Das restrições de implantação ao handoff testável"}
+                ? "Connecting business rules, UX, and development"
+                : "Conectando negócio, design e desenvolvimento sem ruído"}
             </h2>
           </div>
 
@@ -252,18 +256,18 @@ export default function AboutPageClient() {
             {collab.map((block) => (
               <div
                 key={block.code}
-                className="p-7 border border-surface-border bg-neutral-950/90 space-y-4"
+                className="p-7 rounded-sm border border-[#D8E3DD] bg-white space-y-4 shadow-2xs"
               >
-                <span className="text-xs font-mono text-[#13E1BC] uppercase tracking-widest block">
+                <span className="text-xs font-mono text-[#0A7B64] font-bold uppercase tracking-widest block">
                   [{block.code}]
                 </span>
-                <h3 className="text-xl font-medium text-white tracking-tight">
+                <h3 className="text-xl font-semibold text-[#111A16] tracking-tight">
                   {block.title}
                 </h3>
-                <ul className="space-y-2.5 text-sm text-neutral-300">
+                <ul className="space-y-2.5 text-sm text-[#2B3933]">
                   {block.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#13E1BC] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0A7B64] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -274,37 +278,37 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* 05. Interactive B2B Design System & Tokens Specimen (Unique to /about) */}
+      {/* 05. Interactive Design System Playground */}
       <DesignSystemShowcase />
 
-      {/* 06. Operating Philosophy */}
+      {/* 06. Philosophy */}
       <PhilosophyBlock />
 
-      {/* 07. Concise Next-Step Routing (No duplicated Homepage Timeline/Contact Grid) */}
-      <section className="py-16 bg-background">
+      {/* 07. Next Step */}
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="p-8 border border-surface-border border-l-2 border-l-[#13E1BC] bg-neutral-950 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="p-8 rounded-sm border border-[#D8E3DD] border-l-4 border-l-[#0A7B64] bg-[#F6F9F7] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-mono text-[#13E1BC] uppercase tracking-widest block">
-                {isEn ? "[Explore Evidence & Contact]" : "[Evidências & Contato Direto]"}
+              <span className="text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-widest block">
+                {isEn ? "Next Step" : "Próximo Passo"}
               </span>
-              <h2 className="text-2xl font-medium text-white tracking-tight">
+              <h2 className="text-2xl font-semibold text-[#111A16] tracking-tight">
                 {isEn
-                  ? "See this experience applied in the ERP case or open a conversation"
-                  : "Veja essa trajetória aplicada no case real de ERP ou inicie uma conversa"}
+                  ? "See this experience in practice in the ALFA ERP case or get in touch"
+                  : "Veja tudo isso aplicado no case do ALFA ERP ou me chame para conversar"}
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono text-xs uppercase tracking-wider">
               <Link
                 href="/work/erp-enterprise-redesign"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#13E1BC] text-[#080808] font-semibold hover:bg-white transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A7B64] text-white font-semibold hover:bg-[#086350] transition-colors rounded-sm"
               >
-                <span>{isEn ? "ERP Case [01]" : "Case Real ERP [01]"}</span>
+                <span>{isEn ? "ALFA ERP Case" : "Ver Case ALFA ERP"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-neutral-800 bg-neutral-900 text-white hover:border-[#13E1BC] hover:text-[#13E1BC] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[#CBD8D1] bg-white text-[#111A16] hover:border-[#0A7B64] hover:text-[#0A7B64] transition-colors rounded-sm font-medium"
               >
                 <span>{isEn ? "Contact" : "Contato"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

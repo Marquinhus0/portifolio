@@ -85,7 +85,7 @@ export default function ProductCommandCenter({
       id: `exp-${idx}`,
       category: "experience",
       badge: e.period,
-      title: `${e.role} — ${e.company}`,
+      title: `${e.role} (${e.company})`,
       subtitle: e.description,
       href: "/about#experiencia",
       keywords: `${e.role} ${e.company} ${e.domain} ${e.technologies.join(" ")}`,

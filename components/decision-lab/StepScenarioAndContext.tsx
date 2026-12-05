@@ -75,6 +75,34 @@ export default function StepScenarioAndContext({
                   <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
                     {item.dilemma}
                   </p>
+
+                  {/* Explicit Primary User, Core Constraint & Simulation Goal */}
+                  <div className="pt-3 border-t border-neutral-800 space-y-2 text-[11px]">
+                    <div>
+                      <span className="font-mono uppercase tracking-wider text-[#13E1BC] block">
+                        {isEn ? "Primary User:" : "Usuário Principal:"}
+                      </span>
+                      <span className="text-neutral-200">
+                        {item.businessContext.stakeholders[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="font-mono uppercase tracking-wider text-amber-400 block">
+                        {isEn ? "Core Constraint:" : "Restrição Central:"}
+                      </span>
+                      <span className="text-neutral-300">
+                        {item.businessContext.constraints[0]}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="font-mono uppercase tracking-wider text-neutral-400 block">
+                        {isEn ? "Simulation Goal:" : "Objetivo da Simulação:"}
+                      </span>
+                      <span className="text-neutral-300">
+                        {item.businessContext.keyMetricsWatch[0]}
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-4 border-t border-surface-borderSubtle flex items-center justify-between text-xs font-mono">

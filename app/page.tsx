@@ -1,37 +1,33 @@
 import Hero from "@/components/Hero";
-import CareerMetricsStrip from "@/components/CareerMetricsStrip";
 import HomeSelectedWorkSection from "@/components/HomeSelectedWorkSection";
-import DecisionLabPreviewSection from "@/components/DecisionLabPreviewSection";
-import IntroStatement from "@/components/IntroStatement";
-import SkillsGrid from "@/components/SkillsGrid";
+import ProductPositioningProcess from "@/components/ProductPositioningProcess";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import SkillsGrid from "@/components/SkillsGrid";
+import HomeAboutSection from "@/components/HomeAboutSection";
 import ContactBlock from "@/components/ContactBlock";
 
 export default function Home() {
   return (
     <div>
-      {/* 01. Hero & Executive Positioning */}
+      {/* B. Hero: Marcus Ritta — Product Designer */}
       <Hero />
 
-      {/* 02. Trajectory & Experience Indicators */}
-      <CareerMetricsStrip />
-
-      {/* 03 & 04. Featured Real Production Case (NDA-Safe) + Authorial Studies */}
+      {/* C. Projetos em destaque: 1. ALFA ERP, 2. SUPPLYHUB, 3. FLOW CRM, 4. Outros (FRAME e PULSE) */}
       <HomeSelectedWorkSection />
 
-      {/* 05. Product Thinking Lab Preview */}
-      <DecisionLabPreviewSection />
+      {/* D. Posicionamento profissional: 01 Discovery -> 08 Delivery & QA */}
+      <ProductPositioningProcess />
 
-      {/* 06. Positioning Pillars & Core Skills */}
-      <IntroStatement />
+      {/* E. Experiência profissional: ALFA Software (2020–2023 Analista de Negócios -> 2023–Atual Product Designer) */}
+      <ExperienceTimeline />
+
+      {/* F. Competências: PRODUCT, UX & RESEARCH, DESIGN, TECHNOLOGY, QUALITY */}
       <SkillsGrid />
 
-      {/* 07. Detailed Professional Experience */}
-      <div id="experiencia" className="scroll-mt-20">
-        <ExperienceTimeline />
-      </div>
+      {/* G. Sobre mim: Apresentação humana, trajetória, clientes e visão multidisciplinar */}
+      <HomeAboutSection />
 
-      {/* 08. Direct Contact */}
+      {/* H. Contato: CTA claro para oportunidades profissionais e colaboração */}
       <ContactBlock />
     </div>
   );

@@ -19,151 +19,273 @@ import {
   Trash2,
   Eye,
   ShieldCheck,
+  ShieldAlert,
+  Building2,
+  Info,
+  Check,
 } from "lucide-react";
 
 type ErpModuleTab = "balcao" | "fechamento" | "compras";
 type ViewVariant = "depois" | "antes";
+type CheckoutValidationMode = "valid" | "fiscal_error" | "credit_limit";
 
 interface MockSku {
   id: string;
   code: string;
+  oemCode: string;
+  equivalentCode: string;
   name: string;
   brand: string;
   application: string;
   warehouse: string;
+  secondaryWarehouseStock: number;
   stock: number;
   reserved: number;
+  minStock: number;
   price: number;
+  maxDiscountPct: number;
   coverageDays: number;
+  monthlyTurnover: number;
   suggestedQty: number;
   unitCost: number;
+  supplierName: string;
+  supplierLeadTimeDays: number;
+  ncm: string;
+  cfop: string;
 }
 
 const SYNTHETIC_SKUS: MockSku[] = [
   {
     id: "sku-101",
-    code: "HZ-4420-D",
-    name: "Kit Embreagem Reforçada Heavy-Duty",
-    brand: "SACHS / LINHA B2B",
-    application: "Utilitários Diesel 2.8 • 2018–2024",
+    code: "AP-4420-D",
+    oemCode: "OEM 2H0-141-015",
+    equivalentCode: "EQV LUK-6243",
+    name: "Kit Embreagem Reforçada 240mm Heavy-Duty",
+    brand: "SACHS • LINHA DIESEL",
+    application: "Utilitários Diesel 2.8 Turbo • 2018-2024",
     warehouse: "CD-01 Matriz",
+    secondaryWarehouseStock: 6,
     stock: 18,
     reserved: 3,
+    minStock: 15,
     price: 1240.0,
+    maxDiscountPct: 8,
     coverageDays: 4,
+    monthlyTurnover: 42,
     suggestedQty: 24,
     unitCost: 890.0,
+    supplierName: "ZF Aftermarket Distribuidora",
+    supplierLeadTimeDays: 5,
+    ncm: "8708.93.00",
+    cfop: "5.405",
   },
   {
     id: "sku-102",
-    code: "HZ-8812-K",
-    name: "Conjunto Óptico LED Bifocal Lado Direito",
-    brand: "HELLA TECH",
-    application: "Frota Leve Série F • 2020–2025",
+    code: "AP-8812-K",
+    oemCode: "OEM 5U0-941-006",
+    equivalentCode: "EQV ARTEB-0482",
+    name: "Conjunto Óptico Principal Bifocal Direito",
+    brand: "HELLA AUTOMOTIVE",
+    application: "Frota Leve Série F / Urbano • 2020-2025",
     warehouse: "CD-01 Matriz",
+    secondaryWarehouseStock: 12,
     stock: 42,
     reserved: 6,
+    minStock: 12,
     price: 685.5,
+    maxDiscountPct: 10,
     coverageDays: 19,
+    monthlyTurnover: 28,
     suggestedQty: 8,
     unitCost: 470.0,
+    supplierName: "Hella Brasil Suprimentos",
+    supplierLeadTimeDays: 7,
+    ncm: "8512.20.11",
+    cfop: "5.102",
   },
   {
     id: "sku-103",
-    code: "HZ-2190-F",
-    name: "Jogo de Pastilhas Cerâmicas Dianteiras",
+    code: "AP-2190-F",
+    oemCode: "OEM 7X0-698-151",
+    equivalentCode: "EQV COBREQ-N241",
+    name: "Jogo de Pastilhas Cerâmicas Dianteiras ABS",
     brand: "FRAS-LE PRO",
     application: "Vans e Furgões 3.5T • Linha Comercial",
     warehouse: "CD-02 Filial Sul",
+    secondaryWarehouseStock: 14,
     stock: 5,
     reserved: 2,
+    minStock: 20,
     price: 318.9,
+    maxDiscountPct: 6,
     coverageDays: 3,
+    monthlyTurnover: 65,
     suggestedQty: 40,
     unitCost: 205.0,
+    supplierName: "Randoncorp / Fras-le B2B",
+    supplierLeadTimeDays: 4,
+    ncm: "6813.81.10",
+    cfop: "5.405",
   },
   {
     id: "sku-104",
-    code: "HZ-6075-A",
-    name: "Amortecedor Hidráulico Eixo Traseiro",
+    code: "AP-6075-A",
+    oemCode: "OEM 9C4-513-029",
+    equivalentCode: "EQV COFAP-GB48",
+    name: "Amortecedor Hidráulico Pressurizado Eixo Traseiro",
     brand: "NAKATA IND.",
-    application: "Caminhões Leves 6T–9T",
+    application: "Caminhões Leves 6T-9T • Eixo Simples",
     warehouse: "CD-01 Matriz",
+    secondaryWarehouseStock: 4,
     stock: 29,
     reserved: 0,
+    minStock: 10,
     price: 540.0,
+    maxDiscountPct: 8,
     coverageDays: 11,
+    monthlyTurnover: 31,
     suggestedQty: 12,
     unitCost: 375.0,
+    supplierName: "Nakata Automotiva S.A.",
+    supplierLeadTimeDays: 6,
+    ncm: "8708.80.00",
+    cfop: "5.405",
   },
 ];
 
 const DIAGNOSTIC_POINTS: Record<
   ErpModuleTab,
-  { title: string; legacyIssues: string[]; redesignDecisions: string[] }
+  {
+    title: string;
+    legacyIssues: string[];
+    redesignDecisions: string[];
+    annotations: { code: string; label: string; detail: string }[];
+  }
 > = {
   balcao: {
-    title: "Balcão & Pesquisa de Itens",
+    title: "Frente A: Balcão e Pesquisa de Vendas",
     legacyIssues: [
-      "10+ campos horizontais com mesmo peso visual exigem preenchimento fragmentado do operador.",
-      "12+ micro-ícones sem rótulo abaixo do preço geram insegurança e memorização forçada em novos vendedores.",
-      "Saldo disponível, reservado e multi-depósito aparecem soltos sem contexto de clique ou status cromático.",
+      "9 campos de busca separados obrigavam o vendedor a procurar onde digitar cada informação.",
+      "11 ícones pequenos sem nome abaixo do preço dificultavam o uso por quem estava aprendendo.",
+      "Faltava clareza para diferenciar estoque livre para venda de itens já reservados.",
     ],
     redesignDecisions: [
-      "Campo de busca unificada (código, referência ou aplicação) com filtros avançados recolhidos por padrão.",
-      "Hierarquia limpa do SKU: disponibilidade clara, preço unitário, ações secundárias agrupadas e CTA único (+ Adicionar).",
-      "Carrinho lateral persistente para fechar pedidos sem perder contexto da pesquisa.",
+      "Uma única barra de pesquisa (código, referência ou veículo), deixando filtros extras recolhidos.",
+      "Informação clara: estoque livre vs. reservado em destaque, desconto máximo permitido e botão para ver peças similares.",
+      "Carrinho fixo na lateral para acompanhar o pedido sem precisar trocar de tela.",
+    ],
+    annotations: [
+      {
+        code: "[A1]",
+        label: "Busca Única + Filtros Simples",
+        detail: "Troca 9 campos separados por 1 busca inteligente com filtro rápido por depósito.",
+      },
+      {
+        code: "[A2]",
+        label: "Estoque Real e Dados de Venda",
+        detail: "Mostra o que está livre vs. reservado, o código original e o desconto permitido.",
+      },
+      {
+        code: "[A3]",
+        label: "Carrinho Sempre Visível",
+        detail: "O vendedor monta o orçamento vendo o total na hora e já avança para fechar.",
+      },
     ],
   },
   fechamento: {
-    title: "Fechamento de Pedido & Faturamento",
+    title: "Frente B: Fechamento de Pedido",
     legacyIssues: [
-      "Modal único empilha série, desconto, multi-forma de pagamento, frete, observações fiscais, transporte e parceiro simultaneamente.",
-      "Campos opcionais raros (ex.: placa/tara de transportadora) disputam espaço nobre com o total e forma de pagamento.",
-      "Alto risco de emissão fiscal com dado incompleto ou esquecimento de validação de crédito.",
+      "Uma janela única misturava 8 blocos diferentes (desconto, pagamento, frete, placa e dados fiscais).",
+      "Erros de cadastro fiscal ou desconto acima do limite só apareciam na hora de emitir a nota.",
+      "Campos pouco usados ocupavam o mesmo espaço do valor total do pedido.",
     ],
     redesignDecisions: [
-      "Fluxo linear em 3 blocos claros: 1. Cliente & Limite → 2. Pagamento & Frete → 3. Revisão Fiscal & Emissão.",
-      "Progressive Disclosure: blocos extras (Transporte, Observações NF-e) abrem somente quando habilitados.",
-      "Resumo financeiro fixo na lateral direita acompanha cada alteração em tempo real.",
+      "Divisão em 3 passos simples: 1. Cliente e Crédito → 2. Pagamento e Frete → 3. Fiscal e Confirmação.",
+      "Aviso antes do erro: o sistema confere regras fiscais e limites de desconto antes de enviar a nota.",
+      "Resumo do pedido fixo na direita, mostrando descontos e frete atualizados na hora.",
+    ],
+    annotations: [
+      {
+        code: "[B1]",
+        label: "Fechamento em 3 Passos",
+        detail: "Organiza o preenchimento em uma ordem natural e sem poluição visual.",
+      },
+      {
+        code: "[B2]",
+        label: "Avisos Claros Antes de Emitir",
+        detail: "Mostra na hora se falta algum dado fiscal ou se o desconto pede liberação do gerente.",
+      },
+      {
+        code: "[B3]",
+        label: "Resumo Fixo na Lateral",
+        detail: "Deixa subtotal, desconto, frete e status da nota sempre à vista.",
+      },
     ],
   },
   compras: {
-    title: "Sugestão de Compra & Reposição",
+    title: "Frente C: Sugestão de Compras",
     legacyIssues: [
-      "Painel superior com mais de 22 parâmetros técnicos e checkboxes empilhados intimida compradores em treinamento.",
-      "Siglas de colunas sem legenda (LD, PO, EX, US, VDA, MC, MA, MV) exigem leitura manual linha a linha.",
-      "Histórico de notas anteriores expande no meio da tabela quebrando o alinhamento de leitura rápida.",
+      "Mais de 22 filtros espalhados no topo da tela sem indicar o que era urgente comprar.",
+      "Tabela cheia de siglas difíceis (VDA, MED, MC, MA, MV) e sem mostrar o fornecedor na mesma linha.",
+      "O comprador precisava sair da tela para checar prazos de entrega e pedir aprovação.",
     ],
     redesignDecisions: [
-      "Predefinições de análise (Críticos < 7 dias, Alto Giro) substituem metade dos filtros manuais no primeiro olhar.",
-      "Badges semânticos de cobertura de estoque indicam imediatamente o que precisa de reposição urgente.",
-      "Edição inline da quantidade sugerida com consolidação automática da Ordem de Compra.",
+      "Atalhos diretos para o que importa: itens acabando (< 7 dias) e abaixo do estoque mínimo.",
+      "Tabela fácil de ler com estoque atual, venda mensal, fornecedor, prazo de entrega e quantidade editável.",
+      "Aprovação na própria tela, avisando quando o valor do pedido exige liberação da gerência.",
+    ],
+    annotations: [
+      {
+        code: "[C1]",
+        label: "Filtro Rápido de Urgência",
+        detail: "Mostra em 1 clique as peças que podem faltar em menos de 7 dias.",
+      },
+      {
+        code: "[C2]",
+        label: "Fornecedor e Prazo na Mesma Linha",
+        detail: "Reúne estoque, giro de vendas, fornecedor e prazo de entrega sem abrir outras janelas.",
+      },
+      {
+        code: "[C3]",
+        label: "Aprovação de Compra Integrada",
+        detail: "Calcula o total do pedido e já encaminha para aprovação quando passa do limite.",
+      },
     ],
   },
 };
 
-export default function ErpBeforeAfterShowcase() {
-  const [variant, setVariant] = useState<ViewVariant>("depois");
-  const [moduleTab, setModuleTab] = useState<ErpModuleTab>("balcao");
+interface ErpBeforeAfterShowcaseProps {
+  initialTab?: ErpModuleTab;
+}
 
-  // Balcao state
+export default function ErpBeforeAfterShowcase({
+  initialTab = "balcao",
+}: ErpBeforeAfterShowcaseProps) {
+  const [variant, setVariant] = useState<ViewVariant>("depois");
+  const [moduleTab, setModuleTab] = useState<ErpModuleTab>(initialTab);
+  const [showAnnotations, setShowAnnotations] = useState(true);
+
+  // Frente A: Balcão state
   const [searchQuery, setSearchQuery] = useState("");
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [warehouseFilter, setWarehouseFilter] = useState("Todos");
+  const [onlyInStock, setOnlyInStock] = useState(false);
+  const [expandedSkuId, setExpandedSkuId] = useState<string | null>("sku-101");
   const [cart, setCart] = useState<{ sku: MockSku; qty: number }[]>([
     { sku: SYNTHETIC_SKUS[0], qty: 2 },
   ]);
 
-  // Fechamento state
+  // Frente B: Fechamento state
   const [checkoutStep, setCheckoutStep] = useState<1 | 2 | 3>(2);
   const [paymentMethod, setPaymentMethod] = useState<"30_60" | "pix" | "boleto_30">("30_60");
   const [freightMode, setFreightMode] = useState<"RETIRA" | "CIF" | "FOB">("CIF");
   const [showFiscalObs, setShowFiscalObs] = useState(false);
+  const [validationMode, setValidationMode] = useState<CheckoutValidationMode>("valid");
   const [orderEmitted, setOrderEmitted] = useState(false);
 
-  // Compras state
-  const [coverageFilter, setCoverageFilter] = useState<"all" | "critical">("all");
+  // Frente C: Compras state
+  const [coverageFilter, setCoverageFilter] = useState<"all" | "critical" | "below_min">("all");
+  const [approvalStatus, setApprovalStatus] = useState<"draft" | "pending_manager" | "approved">("draft");
   const [orderQuantities, setOrderQuantities] = useState<Record<string, number>>(() => {
     const init: Record<string, number> = {};
     SYNTHETIC_SKUS.forEach((s) => {
@@ -172,11 +294,11 @@ export default function ErpBeforeAfterShowcase() {
     return init;
   });
 
-  // Toast
+  // Toast feedback
   const [toast, setToast] = useState<string | null>(null);
   const notify = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(null), 2800);
+    setTimeout(() => setToast(null), 3200);
   };
 
   const formatBRL = (val: number) =>
@@ -188,25 +310,39 @@ export default function ErpBeforeAfterShowcase() {
   const filteredSkus = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return SYNTHETIC_SKUS.filter((s) => {
+      const available = s.stock - s.reserved;
       const matchQuery =
         !q ||
         s.code.toLowerCase().includes(q) ||
+        s.oemCode.toLowerCase().includes(q) ||
+        s.equivalentCode.toLowerCase().includes(q) ||
         s.name.toLowerCase().includes(q) ||
         s.brand.toLowerCase().includes(q) ||
         s.application.toLowerCase().includes(q);
       const matchWh = warehouseFilter === "Todos" || s.warehouse === warehouseFilter;
-      return matchQuery && matchWh;
+      const matchStock = !onlyInStock || available > 5;
+      return matchQuery && matchWh && matchStock;
     });
-  }, [searchQuery, warehouseFilter]);
+  }, [searchQuery, warehouseFilter, onlyInStock]);
 
   const cartTotal = useMemo(
     () => cart.reduce((acc, item) => acc + item.sku.price * item.qty, 0),
     [cart]
   );
 
-  const discountMultiplier = paymentMethod === "pix" ? 0.97 : 1;
+  const discountMultiplier =
+    validationMode === "credit_limit" ? 0.85 : paymentMethod === "pix" ? 0.97 : 1;
   const freightFee = freightMode === "CIF" ? 85 : 0;
   const finalTotal = cartTotal * discountMultiplier + freightFee;
+
+  const purchaseSkus = useMemo(() => {
+    return SYNTHETIC_SKUS.filter((s) => {
+      const available = s.stock - s.reserved;
+      if (coverageFilter === "critical") return s.coverageDays < 7;
+      if (coverageFilter === "below_min") return available < s.minStock;
+      return true;
+    });
+  }, [coverageFilter]);
 
   const purchaseTotal = useMemo(() => {
     return SYNTHETIC_SKUS.reduce(
@@ -214,6 +350,8 @@ export default function ErpBeforeAfterShowcase() {
       0
     );
   }, [orderQuantities]);
+
+  const requiresManagerApproval = purchaseTotal > 25000;
 
   const handleAddToCart = (sku: MockSku) => {
     setCart((prev) => {
@@ -226,7 +364,7 @@ export default function ErpBeforeAfterShowcase() {
       return [...prev, { sku, qty: 1 }];
     });
     setOrderEmitted(false);
-    notify(`Item ${sku.code} adicionado ao pedido.`);
+    notify(`Peça ${sku.code} adicionada ao carrinho do balcão.`);
   };
 
   const handleUpdateQty = (skuId: string, delta: number) => {
@@ -241,68 +379,87 @@ export default function ErpBeforeAfterShowcase() {
   const diag = DIAGNOSTIC_POINTS[moduleTab];
 
   return (
-    <div className="border border-surface-border bg-neutral-950 overflow-hidden shadow-2xl">
-      {/* Top Bar: NDA-Safe Banner & Before/After Switcher */}
-      <div className="p-5 sm:p-6 border-b border-neutral-800 bg-[#0c0d10] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
+    <div className="border border-[#CBD8D1] bg-white rounded-sm overflow-hidden shadow-[0_12px_36px_rgb(17,26,22,0.06)]">
+      {/* Top Identification Banner: Explicit Conceptual & Anonymized Reconstruction Notice */}
+      <div className="p-5 sm:p-6 border-b border-[#D8E3DD] bg-[#F6F9F7] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#13E1BC]/15 text-[#13E1BC] border border-[#13E1BC]/30 font-semibold rounded-sm">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#E3F3EE] text-[#0A7B64] border border-[#0A7B64]/30 font-semibold rounded-sm">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>NDA-SAFE // DADOS ANONIMIZADOS</span>
+              <span>RECONSTRUÇÃO CONCEITUAL &amp; ANONIMIZADA (NDA-SAFE)</span>
             </span>
-            <span className="text-neutral-500">•</span>
-            <span className="text-neutral-400">Empresa Fictícia: Horizonte Suprimentos B2B</span>
+            <span className="text-[#51635B]">•</span>
+            <span className="text-[#2B3933] font-medium">
+              Dados Sintéticos de Autopeças (Não é captura literal de produção)
+            </span>
           </div>
-          <h3 className="text-lg sm:text-xl font-medium text-white tracking-tight">
-            Comparador Interativo: Padrão Legado vs. Arquitetura Redesenhada
+          <h3 className="text-lg sm:text-xl font-semibold text-[#111A16] tracking-tight">
+            Comparador Funcional Antes / Depois: 3 Frentes do ERP de Autopeças
           </h3>
         </div>
 
-        {/* Toggle Antes / Depois */}
-        <div className="flex items-center gap-1.5 bg-neutral-900 p-1 border border-neutral-800 rounded-md self-start lg:self-auto">
+        {/* Controls: Toggle Annotations + Antes / Depois */}
+        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
           <button
             type="button"
-            onClick={() => setVariant("antes")}
-            className={`px-3.5 py-2 text-xs font-mono uppercase tracking-wider rounded transition-all flex items-center gap-1.5 ${
-              variant === "antes"
-                ? "bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold"
-                : "text-neutral-400 hover:text-white"
+            onClick={() => setShowAnnotations(!showAnnotations)}
+            className={`px-3 py-2 text-xs font-mono rounded-sm border transition-colors inline-flex items-center gap-1.5 ${
+              showAnnotations
+                ? "bg-[#E3F3EE] text-[#0A7B64] border-[#0A7B64]/40 font-semibold"
+                : "bg-white text-[#51635B] border-[#D8E3DD] hover:text-[#111A16]"
             }`}
           >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            <span>Antes (Legado)</span>
+            <Info className="w-3.5 h-3.5" />
+            <span>{showAnnotations ? "Anotações UI: ON" : "Anotações UI: OFF"}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => setVariant("depois")}
-            className={`px-3.5 py-2 text-xs font-mono uppercase tracking-wider rounded transition-all flex items-center gap-1.5 ${
-              variant === "depois"
-                ? "bg-[#13E1BC] text-[#080808] font-bold shadow-[0_0_15px_rgba(19,225,188,0.25)]"
-                : "text-neutral-400 hover:text-white"
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Depois (Redesign)</span>
-          </button>
+
+          <div className="flex items-center gap-1 bg-white p-1 border border-[#CBD8D1] rounded-sm">
+            <button
+              type="button"
+              onClick={() => setVariant("antes")}
+              className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all flex items-center gap-1.5 ${
+                variant === "antes"
+                  ? "bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 font-bold"
+                  : "text-[#51635B] hover:text-[#111A16]"
+              }`}
+            >
+              <AlertTriangle className="w-3.5 h-3.5" />
+              <span>Antes (Legado)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setVariant("depois")}
+              className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all flex items-center gap-1.5 ${
+                variant === "depois"
+                  ? "bg-[#0A7B64] text-white font-bold shadow-xs"
+                  : "text-[#51635B] hover:text-[#111A16]"
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Depois (Redesign)</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Module Selector Bar */}
-      <div className="px-5 sm:px-6 py-3 border-b border-neutral-800 bg-neutral-950 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* 3 Independent Fronts Selector Bar */}
+      <div className="px-5 sm:px-6 py-3 border-b border-[#D8E3DD] bg-white flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Três frentes do estudo de caso ERP">
           {[
-            { id: "balcao" as ErpModuleTab, label: "01. Balcão & Pesquisa de Vendas" },
-            { id: "fechamento" as ErpModuleTab, label: "02. Fechamento de Pedido" },
-            { id: "compras" as ErpModuleTab, label: "03. Sugestão de Compra" },
+            { id: "balcao" as ErpModuleTab, label: "Frente A. Balcão e Pesquisa de Vendas" },
+            { id: "fechamento" as ErpModuleTab, label: "Frente B. Fechamento de Pedido" },
+            { id: "compras" as ErpModuleTab, label: "Frente C. Sugestão de Compras" },
           ].map((tab) => (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={moduleTab === tab.id}
               onClick={() => setModuleTab(tab.id)}
-              className={`px-3 py-1.5 text-xs font-mono rounded-sm border transition-colors ${
+              className={`px-3.5 py-2 text-xs font-mono rounded-sm border transition-colors ${
                 moduleTab === tab.id
-                  ? "bg-neutral-800 text-white border-neutral-600 font-semibold"
-                  : "bg-transparent text-neutral-400 border-neutral-800 hover:text-white hover:border-neutral-700"
+                  ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
+                  : "bg-[#F6F9F7] text-[#2B3933] border-[#D8E3DD] hover:border-[#0A7B64] hover:text-[#0A7B64]"
               }`}
             >
               {tab.label}
@@ -311,34 +468,71 @@ export default function ErpBeforeAfterShowcase() {
         </div>
 
         {toast && (
-          <div className="px-3 py-1 bg-[#13E1BC]/15 border border-[#13E1BC]/40 text-[#13E1BC] text-xs font-mono rounded-sm">
+          <div className="px-3 py-1.5 bg-[#E3F3EE] border border-[#0A7B64]/40 text-[#0A7B64] text-xs font-mono font-medium rounded-sm">
             {toast}
           </div>
         )}
       </div>
 
+      {/* Annotated Callouts Strip (When Enabled) */}
+      {showAnnotations && (
+        <div className="px-5 sm:px-6 py-3 bg-[#ECF3EF]/75 border-b border-[#D8E3DD] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          {diag.annotations.map((ann) => (
+            <div
+              key={ann.code}
+              className="p-2.5 bg-white border border-[#D8E3DD] rounded-sm flex items-start gap-2"
+            >
+              <span className="px-1.5 py-0.5 bg-[#0A7B64] text-white font-mono text-[10px] font-bold rounded-sm shrink-0">
+                {ann.code}
+              </span>
+              <div>
+                <span className="font-semibold text-[#111A16] block">{ann.label}</span>
+                <span className="text-[11px] text-[#2B3933] leading-snug">{ann.detail}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Interactive ERP Stage */}
-      <div className="p-4 sm:p-6 bg-[#0f1115]">
+      <div className="p-4 sm:p-6 bg-[#E8EFEB]/60">
         {/* ============================================================== */}
-        {/* VARIANT: ANTES (LEGADO RECONSTRUÍDO SEM VAZAR NDA)             */}
+        {/* VARIANT: ANTES (RECONSTRUÇÃO ESTRUTURAL DO PADRÃO LEGADO)      */}
         {/* ============================================================== */}
         {variant === "antes" && (
-          <div className="bg-[#f1f3f6] text-[#1f2937] border border-slate-300 rounded overflow-hidden shadow-inner font-sans">
-            {/* Legacy Header Mimicking Classic Dense Web ERP */}
+          <div className="bg-[#f1f3f6] text-[#1f2937] border border-slate-300 rounded-sm overflow-hidden shadow-inner font-sans">
             <div className="bg-[#1e4d7b] text-white px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-3 font-semibold">
-                <span className="bg-[#0ea5e9] px-2 py-0.5 rounded text-[10px]">ERP LEGADO</span>
-                <span className="opacity-85">INTRANET • CADASTRO • COMPRAS • ESTOQUE • VENDAS • FATURAMENTO • FISCAL</span>
+                <span className="bg-amber-500 text-slate-950 font-bold px-2 py-0.5 rounded-sm text-[10px]">
+                  ANTES • INTERFACE LEGADA RECONSTRUÍDA
+                </span>
+                <span className="opacity-90">
+                  CADASTRO • COMPRAS • ESTOQUE • BALCÃO • FATURAMENTO • FISCAL
+                </span>
               </div>
-              <span className="text-[10px] font-mono opacity-80">Reconstrução Estrutural Anonimizada</span>
+              <span className="text-[10px] font-mono opacity-85">
+                Reconstrução Conceitual Anonimizada (NDA-Safe)
+              </span>
             </div>
 
             {moduleTab === "balcao" && (
               <div className="p-4 space-y-3 text-xs">
                 <div className="bg-white border border-slate-300 p-2.5 space-y-2">
-                  <div className="text-[11px] font-bold text-[#1e4d7b]">Busca Item (Todos os parâmetros simultâneos)</div>
+                  <div className="text-[11px] font-bold text-[#1e4d7b]">
+                    Pesquisa de Peças (9 campos simultâneos obrigando varredura manual)
+                  </div>
                   <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 text-[10px]">
-                    {["Cod/GTIN", "Tipo", "Sub Desc.", "Aplicação", "Cod. Fabr.", "Marca", "Cod. Antigo", "Conversão", "Ano"].map((lbl) => (
+                    {[
+                      "Cod/GTIN",
+                      "Tipo",
+                      "Sub Desc.",
+                      "Aplicação",
+                      "Cod. OEM",
+                      "Marca",
+                      "Cod. Antigo",
+                      "Conversão",
+                      "Ano Mod.",
+                    ].map((lbl) => (
                       <div key={lbl}>
                         <label className="block text-slate-500">{lbl}:</label>
                         <input
@@ -351,40 +545,79 @@ export default function ErpBeforeAfterShowcase() {
                   </div>
                   <div className="flex items-center justify-end gap-1.5 pt-1">
                     <span className="text-[10px] text-slate-600 mr-2">○ Sem Similar</span>
-                    <button type="button" onClick={() => notify("Modo Legado: filtros fragmentados dificultam busca rápida.")} className="px-3 py-1 bg-[#2563eb] text-white text-[11px] rounded-sm">Buscar</button>
-                    <button type="button" className="px-3 py-1 bg-slate-200 text-slate-700 text-[11px] rounded-sm">Limpar</button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        notify("Legado: múltiplos campos isolados atrasam a busca por aplicação no balcão.")
+                      }
+                      className="px-3 py-1 bg-[#2563eb] text-white text-[11px] rounded-sm"
+                    >
+                      Buscar
+                    </button>
+                    <button
+                      type="button"
+                      className="px-3 py-1 bg-slate-200 text-slate-700 text-[11px] rounded-sm"
+                    >
+                      Limpar
+                    </button>
                   </div>
                 </div>
 
-                {/* Legacy Dense Rows */}
-                <div className="bg-slate-200 px-3 py-1 text-[10px] font-semibold flex justify-between border border-slate-300">
-                  <span>Filtros: Mostrar Zerado: SIM</span>
-                  <span className="text-blue-700">Contestar Resultado</span>
-                </div>
                 {SYNTHETIC_SKUS.slice(0, 2).map((sku) => (
-                  <div key={sku.id} className="bg-white border border-slate-300 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div
+                    key={sku.id}
+                    className="bg-white border border-slate-300 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
                     <div className="space-y-1.5">
-                      <div className="font-bold text-slate-800">{sku.name} ({sku.code})</div>
+                      <div className="font-bold text-slate-800">
+                        {sku.name} ({sku.code})
+                      </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <input readOnly value={sku.price.toFixed(2)} className="w-20 border border-slate-300 px-1.5 py-0.5 text-right bg-slate-50" />
-                        <input readOnly value="0,00" className="w-14 border border-slate-300 px-1.5 py-0.5 text-right bg-slate-50" />
-                        <input readOnly value="1" className="w-10 border border-slate-300 px-1.5 py-0.5 text-center bg-slate-50" />
-                        <button type="button" onClick={() => notify("No legado, 11 micro-ícones abaixo confundem operadores novos.")} className="px-2.5 py-1 bg-[#16a34a] text-white font-semibold rounded-sm">
+                        <input
+                          readOnly
+                          value={sku.price.toFixed(2)}
+                          className="w-20 border border-slate-300 px-1.5 py-0.5 text-right bg-slate-50"
+                        />
+                        <input
+                          readOnly
+                          value="0,00"
+                          className="w-14 border border-slate-300 px-1.5 py-0.5 text-right bg-slate-50"
+                        />
+                        <input
+                          readOnly
+                          value="1"
+                          className="w-10 border border-slate-300 px-1.5 py-0.5 text-center bg-slate-50"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            notify("Legado: sem carrinho persistente visível e com 11 ícones sem legenda.")
+                          }
+                          className="px-2.5 py-1 bg-[#16a34a] text-white font-semibold rounded-sm"
+                        >
                           Vender
                         </button>
-                        <span className="text-[10px] text-blue-700 font-bold">Est {sku.stock} ({sku.reserved})</span>
+                        <span className="text-[10px] text-blue-700 font-bold">
+                          Est {sku.stock} ({sku.reserved})
+                        </span>
                       </div>
                       <div className="flex items-center gap-1 pt-1 text-[10px] text-slate-400">
                         {Array.from({ length: 11 }).map((_, idx) => (
-                          <span key={idx} title={`Ação oculta #${idx + 1}`} className="w-4 h-4 bg-slate-200 border border-slate-300 rounded-sm inline-flex items-center justify-center text-[9px] text-slate-600 cursor-help">
+                          <span
+                            key={idx}
+                            title={`Ação oculta #${idx + 1}`}
+                            className="w-4 h-4 bg-slate-200 border border-slate-300 rounded-sm inline-flex items-center justify-center text-[9px] text-slate-600 cursor-help"
+                          >
                             ?
                           </span>
                         ))}
-                        <span className="ml-1 text-amber-700 font-medium">← 11 micro-ícones sem rótulo</span>
+                        <span className="ml-1 text-amber-800 font-semibold">
+                          ← 11 micro-ícones sem rótulo (alta curva de aprendizado)
+                        </span>
                       </div>
                     </div>
                     <div className="text-[10px] font-mono text-slate-500 text-right">
-                      <div>NCM: 8512.2022</div>
+                      <div>NCM: {sku.ncm}</div>
                       <div>Local: {sku.warehouse}</div>
                     </div>
                   </div>
@@ -396,7 +629,7 @@ export default function ErpBeforeAfterShowcase() {
               <div className="p-4">
                 <div className="border-2 border-[#1e4d7b] bg-white rounded-sm overflow-hidden">
                   <div className="bg-[#1e4d7b] text-white px-3 py-1.5 text-xs font-bold flex justify-between">
-                    <span>Fechamento Pedido (Modal único sobrecarregado)</span>
+                    <span>Fechamento Pedido (Modal único empilhando 8 grupos de campos)</span>
                     <span>Total: R$ 2.480,00</span>
                   </div>
                   <div className="p-3 grid grid-cols-1 md:grid-cols-4 gap-2 text-[10px]">
@@ -411,7 +644,9 @@ export default function ErpBeforeAfterShowcase() {
                       { box: "Transporte / Parceiro", fields: "Placa • UF • Qtd Vol • Espécie • Peso • Parceiro" },
                     ].map((blk) => (
                       <div key={blk.box} className="border border-slate-300 p-2 bg-slate-50 space-y-1">
-                        <div className="font-bold text-[#1e4d7b] border-b border-slate-200 pb-0.5">{blk.box}</div>
+                        <div className="font-bold text-[#1e4d7b] border-b border-slate-200 pb-0.5">
+                          {blk.box}
+                        </div>
                         <div className="text-slate-600 leading-snug">{blk.fields}</div>
                       </div>
                     ))}
@@ -423,10 +658,27 @@ export default function ErpBeforeAfterShowcase() {
             {moduleTab === "compras" && (
               <div className="p-4 space-y-2 text-[10px]">
                 <div className="bg-white border border-slate-300 p-2.5 space-y-2">
-                  <div className="font-bold text-[#1e4d7b]">Sugestao Compra — 22+ parâmetros expostos de uma vez</div>
+                  <div className="font-bold text-[#1e4d7b]">
+                    Sugestão de Compra: 22+ parâmetros técnicos e siglas sem legenda
+                  </div>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-slate-600">
-                    {["Item", "Tipo", "Sub Desc", "Marca", "Segmento", "Fornecedor Ref", "Local", "Meses Retro", "Sem. Fut.", "Múltiplo", "Similar", "Classe"].map((f) => (
-                      <div key={f} className="border border-slate-300 bg-slate-50 px-1.5 py-1 truncate">{f}: [ ____ ]</div>
+                    {[
+                      "Item",
+                      "Tipo",
+                      "Sub Desc",
+                      "Marca",
+                      "Segmento",
+                      "Fornecedor Ref",
+                      "Local",
+                      "Meses Retro",
+                      "Sem. Fut.",
+                      "Múltiplo",
+                      "Similar",
+                      "Classe",
+                    ].map((f) => (
+                      <div key={f} className="border border-slate-300 bg-slate-50 px-1.5 py-1 truncate">
+                        {f}: [ ____ ]
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -434,8 +686,25 @@ export default function ErpBeforeAfterShowcase() {
                   <table className="w-full text-left border-collapse">
                     <thead className="bg-slate-200 text-slate-700 font-mono">
                       <tr>
-                        {["SEQ", "COD", "ITEM", "MARCA", "VDA", "MED", "EST", "SUG", "MC", "MA", "MV", "S", "SC", "PRECO"].map((col) => (
-                          <th key={col} className="px-2 py-1.5 border-b border-slate-300">{col}</th>
+                        {[
+                          "SEQ",
+                          "COD",
+                          "ITEM",
+                          "MARCA",
+                          "VDA",
+                          "MED",
+                          "EST",
+                          "SUG",
+                          "MC",
+                          "MA",
+                          "MV",
+                          "S",
+                          "SC",
+                          "PRECO",
+                        ].map((col) => (
+                          <th key={col} className="px-2 py-1.5 border-b border-slate-300">
+                            {col}
+                          </th>
                         ))}
                       </tr>
                     </thead>
@@ -446,7 +715,7 @@ export default function ErpBeforeAfterShowcase() {
                           <td className="px-2 py-1.5 font-mono">{s.code}</td>
                           <td className="px-2 py-1.5">{s.name}</td>
                           <td className="px-2 py-1.5">{s.brand}</td>
-                          <td className="px-2 py-1.5">14</td>
+                          <td className="px-2 py-1.5">{s.monthlyTurnover}</td>
                           <td className="px-2 py-1.5">4,2</td>
                           <td className="px-2 py-1.5">{s.stock}</td>
                           <td className="px-2 py-1.5 font-bold">{s.suggestedQty}</td>
@@ -467,19 +736,23 @@ export default function ErpBeforeAfterShowcase() {
         )}
 
         {/* ============================================================== */}
-        {/* VARIANT: DEPOIS (ARQUITETURA MODULAR INTERATIVA)               */}
+        {/* VARIANT: DEPOIS (ARQUITETURA MODULAR PROPOSTA)                 */}
         {/* ============================================================== */}
         {variant === "depois" && (
-          <div className="bg-[#f8fafc] text-[#0f172a] rounded border border-slate-200 overflow-hidden shadow-lg">
-            {/* Clean Modern App Shell Header */}
-            <div className="bg-white border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-[#F8FAF9] text-[#111A16] rounded-sm border border-[#CBD8D1] overflow-hidden shadow-md">
+            {/* App Shell Header */}
+            <div className="bg-white border-b border-[#D8E3DD] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded bg-[#0f172a] text-[#13E1BC] flex items-center justify-center font-mono text-xs font-bold">
-                  HZ
+                <div className="w-7 h-7 rounded-sm bg-[#0A7B64] text-white flex items-center justify-center font-mono text-xs font-bold">
+                  ERP
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">Horizonte ERP • Operação Integrada</div>
-                  <div className="text-[10px] text-slate-500 font-mono">Design System Padronizado • Progressive Disclosure</div>
+                  <div className="text-xs font-bold text-[#111A16]">
+                    ALFA ERP (Reconstrução Conceitual Autopeças) • Operação Integrada
+                  </div>
+                  <div className="text-[10px] text-[#51635B] font-mono">
+                    Progressive Disclosure • Prevenção de Erros Fiscais • Design System Padronizado
+                  </div>
                 </div>
               </div>
 
@@ -487,166 +760,262 @@ export default function ErpBeforeAfterShowcase() {
                 <button
                   type="button"
                   onClick={() => setModuleTab("fechamento")}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900 text-white rounded-md font-medium hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#111A16] text-white rounded-sm font-medium hover:bg-[#0A7B64] transition-colors"
                 >
                   <ShoppingCart className="w-3.5 h-3.5 text-[#13E1BC]" />
-                  <span>Pedido Atual ({cart.reduce((a, b) => a + b.qty, 0)} itens)</span>
-                  <span className="font-mono text-[#13E1BC] font-bold">{formatBRL(cartTotal)}</span>
+                  <span>Carrinho Balcão ({cart.reduce((a, b) => a + b.qty, 0)} un.)</span>
+                  <span className="font-mono text-[#13E1BC] font-bold">
+                    {formatBRL(cartTotal)}
+                  </span>
                 </button>
               </div>
             </div>
 
-            {/* MODULE 01: BALCÃO REDESENHADO */}
+            {/* ============================================================ */}
+            {/* FRENTE A: BALCÃO E PESQUISA DE VENDAS                        */}
+            {/* ============================================================ */}
             {moduleTab === "balcao" && (
               <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <div className="lg:col-span-8 space-y-4">
-                  {/* Unified Search + Progressive Filters */}
-                  <div className="bg-white border border-slate-200 rounded-lg p-3.5 space-y-3 shadow-xs">
+                  {/* [A1] Unified Search + Progressive Filters */}
+                  <div className="bg-white border border-[#D8E3DD] rounded-sm p-3.5 space-y-3 shadow-2xs">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#51635B]">
+                      <span>
+                        <strong className="text-[#0A7B64]">[A1]</strong> Pesquisa Unificada (SKU, Código OEM, Equivalente ou Aplicação Veicular)
+                      </span>
+                      <span>Atalho: F2 / Enter</span>
+                    </div>
+
                     <div className="flex flex-col sm:flex-row gap-2">
                       <div className="relative flex-1">
-                        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="w-4 h-4 text-[#51635B] absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                           type="text"
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
-                          placeholder="Busque por código, descrição, marca ou aplicação (ex: Embreagem, HZ-4420, Diesel)..."
-                          className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-md outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                          placeholder="Pesquisar peça por SKU, OEM, equivalente ou veículo (ex: Embreagem, AP-4420, Diesel, LUK)..."
+                          className="w-full pl-9 pr-3 py-2 text-xs bg-[#F6F9F7] border border-[#CBD8D1] rounded-sm outline-none focus:border-[#0A7B64] focus:bg-white transition-colors"
                         />
                       </div>
                       <button
                         type="button"
                         onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-sm border transition-colors ${
                           showAdvancedFilters
-                            ? "bg-blue-50 border-blue-200 text-blue-700"
-                            : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                            ? "bg-[#E3F3EE] border-[#0A7B64] text-[#0A7B64] font-semibold"
+                            : "bg-white border-[#CBD8D1] text-[#2B3933] hover:bg-[#F6F9F7]"
                         }`}
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />
-                        <span>Filtros avançados</span>
+                        <span>Filtros ({warehouseFilter})</span>
                       </button>
                     </div>
 
                     {showAdvancedFilters && (
-                      <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
-                        <span className="text-slate-500 font-medium">Depósito:</span>
-                        {["Todos", "CD-01 Matriz", "CD-02 Filial Sul"].map((wh) => (
-                          <button
-                            key={wh}
-                            type="button"
-                            onClick={() => setWarehouseFilter(wh)}
-                            className={`px-2.5 py-1 rounded text-[11px] font-medium ${
-                              warehouseFilter === wh
-                                ? "bg-slate-900 text-white"
-                                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                            }`}
-                          >
-                            {wh}
-                          </button>
-                        ))}
+                      <div className="pt-2.5 border-t border-[#ECF3EF] flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[#51635B] font-medium mr-1">Depósito:</span>
+                          {["Todos", "CD-01 Matriz", "CD-02 Filial Sul"].map((wh) => (
+                            <button
+                              key={wh}
+                              type="button"
+                              onClick={() => setWarehouseFilter(wh)}
+                              className={`px-2.5 py-1 rounded-sm text-[11px] font-medium ${
+                                warehouseFilter === wh
+                                  ? "bg-[#0A7B64] text-white"
+                                  : "bg-[#F6F9F7] text-[#2B3933] border border-[#D8E3DD]"
+                              }`}
+                            >
+                              {wh}
+                            </button>
+                          ))}
+                        </div>
+
+                        <label className="inline-flex items-center gap-1.5 text-[11px] text-[#2B3933] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={onlyInStock}
+                            onChange={(e) => setOnlyInStock(e.target.checked)}
+                            className="accent-[#0A7B64]"
+                          />
+                          <span>Apenas saldo &gt; 5 un.</span>
+                        </label>
                       </div>
                     )}
                   </div>
 
-                  {/* Clean SKU Cards */}
+                  {/* [A2] SKU Cards with Information Hierarchy, Stock & Commercial Info */}
                   <div className="space-y-2.5">
                     {filteredSkus.map((sku) => {
                       const available = sku.stock - sku.reserved;
+                      const isExpanded = expandedSkuId === sku.id;
                       return (
                         <div
                           key={sku.id}
-                          className="bg-white border border-slate-200 hover:border-blue-400 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors shadow-2xs"
+                          className="bg-white border border-[#D8E3DD] hover:border-[#0A7B64] rounded-sm p-4 space-y-3 transition-colors"
                         >
-                          <div className="space-y-1.5 min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-slate-100 text-slate-800 rounded">
-                                {sku.code}
-                              </span>
-                              <span className="text-[11px] font-semibold text-blue-700">{sku.brand}</span>
-                              <span
-                                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                                  available <= 5
-                                    ? "bg-amber-50 text-amber-800 border border-amber-200"
-                                    : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                }`}
-                              >
-                                {available} disp. • {sku.warehouse}
-                              </span>
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="space-y-1.5 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-[#111A16] text-white rounded-sm">
+                                  {sku.code}
+                                </span>
+                                <span className="font-mono text-[11px] px-2 py-0.5 bg-[#F6F9F7] border border-[#D8E3DD] text-[#2B3933] rounded-sm">
+                                  {sku.oemCode}
+                                </span>
+                                <span className="text-[11px] font-semibold text-[#0A7B64]">
+                                  {sku.brand}
+                                </span>
+                                <span
+                                  className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-sm border ${
+                                    available <= 5
+                                      ? "bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/40"
+                                      : "bg-[#E3F3EE] text-[#0A7B64] border-[#0A7B64]/30"
+                                  }`}
+                                >
+                                  {available} disp. ({sku.reserved} res.) • {sku.warehouse}
+                                </span>
+                              </div>
+                              <h4 className="text-sm font-bold text-[#111A16]">{sku.name}</h4>
+                              <p className="text-xs text-[#51635B]">
+                                Aplicação: <strong className="text-[#2B3933]">{sku.application}</strong>
+                              </p>
                             </div>
-                            <h4 className="text-sm font-bold text-slate-900">{sku.name}</h4>
-                            <p className="text-xs text-slate-500">{sku.application}</p>
+
+                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#ECF3EF]">
+                              <div className="text-left sm:text-right">
+                                <span className="text-[10px] font-mono text-[#51635B] block">
+                                  Preço Tabela B2B (Alçada máx. {sku.maxDiscountPct}%)
+                                </span>
+                                <span className="text-base font-extrabold text-[#111A16] font-mono">
+                                  {formatBRL(sku.price)}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedSkuId(isExpanded ? null : sku.id)
+                                  }
+                                  className="px-2.5 py-2 text-[11px] font-mono border border-[#CBD8D1] bg-[#F6F9F7] hover:border-[#0A7B64] text-[#2B3933] rounded-sm"
+                                >
+                                  {isExpanded ? "Ocultar info" : "Equivalente / Estoque"}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleAddToCart(sku)}
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0A7B64] hover:bg-[#086350] text-white text-xs font-semibold rounded-sm transition-colors"
+                                >
+                                  <Plus className="w-3.5 h-3.5" />
+                                  <span>Adicionar</span>
+                                </button>
+                              </div>
+                            </div>
                           </div>
 
-                          <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
-                            <div className="text-left sm:text-right">
-                              <span className="text-[10px] text-slate-500 block">Preço Unitário</span>
-                              <span className="text-base font-extrabold text-slate-900">{formatBRL(sku.price)}</span>
+                          {/* Layer 2 Progressive Disclosure: Commercial & Multi-Branch Stock Details */}
+                          {isExpanded && (
+                            <div className="pt-3 border-t border-[#ECF3EF] grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] bg-[#F6F9F7] p-3 rounded-sm">
+                              <div>
+                                <span className="font-mono text-[#51635B] block">
+                                  Peça Equivalente / Similar:
+                                </span>
+                                <strong className="text-[#111A16] font-mono">
+                                  {sku.equivalentCode} (Compatível 100%)
+                                </strong>
+                              </div>
+                              <div>
+                                <span className="font-mono text-[#51635B] block">
+                                  Estoque em Outras Filiais:
+                                </span>
+                                <strong className="text-[#0A7B64] font-mono">
+                                  +{sku.secondaryWarehouseStock} un. disponíveis p/ transferência
+                                </strong>
+                              </div>
+                              <div>
+                                <span className="font-mono text-[#51635B] block">
+                                  Classificação Fiscal:
+                                </span>
+                                <strong className="text-[#2B3933] font-mono">
+                                  NCM {sku.ncm} • CFOP {sku.cfop}
+                                </strong>
+                              </div>
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => handleAddToCart(sku)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-md transition-colors shadow-xs"
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                              <span>Adicionar</span>
-                            </button>
-                          </div>
+                          )}
                         </div>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* Live Cart Sidebar */}
-                <div className="lg:col-span-4 bg-white border border-slate-200 rounded-lg p-4 space-y-4 shadow-xs">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">Resumo do Pedido</span>
-                    <span className="text-[11px] font-mono text-slate-500">{cart.length} SKU(s)</span>
+                {/* [A3] Persistent Cart Sidebar */}
+                <div className="lg:col-span-4 bg-white border border-[#D8E3DD] rounded-sm p-4 space-y-4 shadow-2xs">
+                  <div className="flex items-center justify-between border-b border-[#ECF3EF] pb-3">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#0A7B64] font-bold block">
+                        [A3] CARRINHO PERSISTENTE
+                      </span>
+                      <span className="text-xs font-bold text-[#111A16] uppercase tracking-wider">
+                        Cotação / Pedido Atual
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-mono text-[#51635B]">
+                      {cart.length} SKU(s)
+                    </span>
                   </div>
 
                   {cart.length === 0 ? (
-                    <p className="text-xs text-slate-500 py-6 text-center">
-                      Adicione itens ao lado para simular o fechamento guiado.
+                    <p className="text-xs text-[#51635B] py-6 text-center">
+                      Carrinho vazio. Adicione uma peça ao lado para testar o fluxo.
                     </p>
                   ) : (
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       {cart.map((item) => (
-                        <div key={item.sku.id} className="p-2.5 bg-slate-50 rounded border border-slate-200 space-y-2">
+                        <div
+                          key={item.sku.id}
+                          className="p-2.5 bg-[#F6F9F7] rounded-sm border border-[#D8E3DD] space-y-2"
+                        >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="text-[11px] font-mono font-bold text-slate-700">{item.sku.code}</div>
-                              <div className="text-xs font-semibold text-slate-900 truncate">{item.sku.name}</div>
+                              <div className="text-[11px] font-mono font-bold text-[#0A7B64]">
+                                {item.sku.code}
+                              </div>
+                              <div className="text-xs font-semibold text-[#111A16] truncate">
+                                {item.sku.name}
+                              </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => handleUpdateQty(item.sku.id, -item.qty)}
-                              className="text-slate-400 hover:text-rose-600 p-0.5"
+                              className="text-[#51635B] hover:text-rose-600 p-0.5"
                               aria-label={`Remover ${item.sku.name}`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
                           <div className="flex items-center justify-between">
-                            <div className="inline-flex items-center border border-slate-200 bg-white rounded">
+                            <div className="inline-flex items-center border border-[#CBD8D1] bg-white rounded-sm">
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(item.sku.id, -1)}
-                                className="p-1 text-slate-600 hover:bg-slate-100"
+                                className="p-1 text-[#2B3933] hover:bg-[#ECF3EF]"
                                 aria-label="Diminuir quantidade"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
-                              <span className="px-2.5 text-xs font-mono font-bold">{item.qty}</span>
+                              <span className="px-2.5 text-xs font-mono font-bold">
+                                {item.qty}
+                              </span>
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(item.sku.id, 1)}
-                                className="p-1 text-slate-600 hover:bg-slate-100"
+                                className="p-1 text-[#2B3933] hover:bg-[#ECF3EF]"
                                 aria-label="Aumentar quantidade"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
                             </div>
-                            <span className="text-xs font-bold text-slate-900">
+                            <span className="text-xs font-bold font-mono text-[#111A16]">
                               {formatBRL(item.sku.price * item.qty)}
                             </span>
                           </div>
@@ -655,18 +1024,24 @@ export default function ErpBeforeAfterShowcase() {
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-slate-200 space-y-3">
+                  <div className="pt-3 border-t border-[#D8E3DD] space-y-3">
+                    <div className="flex items-center justify-between text-xs text-[#51635B]">
+                      <span>Reserva imediata de estoque:</span>
+                      <span className="font-mono text-[#0A7B64] font-semibold">Ativa ✓</span>
+                    </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-slate-600 font-medium">Subtotal</span>
-                      <span className="font-extrabold text-slate-900">{formatBRL(cartTotal)}</span>
+                      <span className="text-[#2B3933] font-medium">Subtotal</span>
+                      <span className="font-extrabold font-mono text-[#111A16]">
+                        {formatBRL(cartTotal)}
+                      </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setModuleTab("fechamento")}
                       disabled={cart.length === 0}
-                      className="w-full py-2.5 px-4 bg-slate-900 hover:bg-blue-700 disabled:opacity-40 text-white text-xs font-semibold rounded-md flex items-center justify-center gap-2 transition-colors"
+                      className="w-full py-2.5 px-4 bg-[#0A7B64] hover:bg-[#086350] disabled:opacity-40 text-white text-xs font-mono font-semibold uppercase tracking-wider rounded-sm flex items-center justify-center gap-2 transition-colors"
                     >
-                      <span>Ir para Fechamento Guiado</span>
+                      <span>Avançar para Fechamento (Frente B)</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -674,295 +1049,562 @@ export default function ErpBeforeAfterShowcase() {
               </div>
             )}
 
-            {/* MODULE 02: FECHAMENTO GUIADO EM 3 PASSOS */}
+            {/* ============================================================ */}
+            {/* FRENTE B: FECHAMENTO DE PEDIDO & PREVENÇÃO DE ERROS          */}
+            {/* ============================================================ */}
             {moduleTab === "fechamento" && (
-              <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <div className="lg:col-span-8 space-y-4">
-                  {/* Guided Stepper */}
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { step: 1 as const, label: "1. Cliente & Crédito", icon: PackageCheck },
-                      { step: 2 as const, label: "2. Pagamento & Frete", icon: CreditCard },
-                      { step: 3 as const, label: "3. Fiscal & Emissão", icon: FileCheck2 },
-                    ].map((s) => {
-                      const Icon = s.icon;
-                      const active = checkoutStep === s.step;
-                      return (
-                        <button
-                          key={s.step}
-                          type="button"
-                          onClick={() => setCheckoutStep(s.step)}
-                          className={`p-3 rounded-lg border text-left flex items-center gap-2.5 transition-colors ${
-                            active
-                              ? "bg-blue-50 border-blue-500 text-blue-900 font-bold"
-                              : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                          }`}
-                        >
-                          <Icon className={`w-4 h-4 shrink-0 ${active ? "text-blue-600" : "text-slate-400"}`} />
-                          <span className="text-xs truncate">{s.label}</span>
-                        </button>
-                      );
-                    })}
+              <div className="p-5 space-y-4">
+                {/* [B2] Interactive Validation State Simulator Bar */}
+                <div className="p-3.5 bg-white border border-[#D8E3DD] rounded-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 text-[#0A7B64]" />
+                    <span className="font-mono font-semibold text-[#111A16]">
+                      [B2] Simular Estado de Validação &amp; Regras Fiscais/Comerciais:
+                    </span>
                   </div>
-
-                  <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-5">
-                    {checkoutStep === 1 && (
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-sm font-bold text-slate-900">Cliente Faturamento &amp; Limite Pré-Aprovado</h4>
-                          <span className="text-[11px] font-semibold px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded">
-                            Crédito Liberado
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                          <div className="p-3 bg-slate-50 border border-slate-200 rounded">
-                            <span className="text-slate-500 block">Razão Social (Fictícia)</span>
-                            <strong className="text-slate-900">Transportadora Serra Azul Ltda.</strong>
-                          </div>
-                          <div className="p-3 bg-slate-50 border border-slate-200 rounded">
-                            <span className="text-slate-500 block">Limite Disponível</span>
-                            <strong className="text-emerald-700">R$ 48.000,00 (Sem pendências)</strong>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {checkoutStep === 2 && (
-                      <div className="space-y-4">
-                        <div className="space-y-2">
-                          <label className="text-xs font-bold text-slate-900 block">Condição de Pagamento</label>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            {[
-                              { id: "30_60" as const, title: "Boleto 30 / 60 dias", sub: "Sem acréscimo" },
-                              { id: "pix" as const, title: "PIX À Vista", sub: "3% desconto automático" },
-                              { id: "boleto_30" as const, title: "Faturado 30 dias", sub: "Padrão carteira B2B" },
-                            ].map((opt) => (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => setPaymentMethod(opt.id)}
-                                className={`p-3 rounded-lg border text-left transition-colors ${
-                                  paymentMethod === opt.id
-                                    ? "bg-blue-50 border-blue-600"
-                                    : "bg-slate-50 border-slate-200 hover:bg-white"
-                                }`}
-                              >
-                                <div className="text-xs font-bold text-slate-900">{opt.title}</div>
-                                <div className="text-[11px] text-slate-500">{opt.sub}</div>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="space-y-2">
-                          <label className="text-xs font-bold text-slate-900 block">Modalidade de Entrega</label>
-                          <div className="flex flex-wrap gap-2">
-                            {[
-                              { id: "CIF" as const, label: "Entrega CIF (R$ 85,00)" },
-                              { id: "FOB" as const, label: "Transportadora FOB (Cliente)" },
-                              { id: "RETIRA" as const, label: "Retira Balcão (R$ 0,00)" },
-                            ].map((f) => (
-                              <button
-                                key={f.id}
-                                type="button"
-                                onClick={() => setFreightMode(f.id)}
-                                className={`px-3 py-2 text-xs rounded-md border flex items-center gap-1.5 ${
-                                  freightMode === f.id
-                                    ? "bg-slate-900 text-white border-slate-900 font-semibold"
-                                    : "bg-white text-slate-700 border-slate-200"
-                                }`}
-                              >
-                                <Truck className="w-3.5 h-3.5" />
-                                <span>{f.label}</span>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {checkoutStep === 3 && (
-                      <div className="space-y-3 text-xs">
-                        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span>Regras tributárias (CFOP 5.102 / ICMS) pré-validadas automaticamente.</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowFiscalObs(!showFiscalObs)}
-                          className="text-blue-700 font-semibold hover:underline"
-                        >
-                          {showFiscalObs ? "− Ocultar dados opcionais de transporte / NF-e" : "+ Adicionar placa/transportadora ou observação NF-e (opcional)"}
-                        </button>
-                        {showFiscalObs && (
-                          <textarea
-                            rows={2}
-                            placeholder="Observação complementar para impressão na DANFE..."
-                            className="w-full p-2.5 border border-slate-200 rounded bg-slate-50 text-xs outline-none focus:border-blue-600"
-                          />
-                        )}
-                      </div>
-                    )}
-
-                    <div className="flex justify-between pt-3 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {[
+                      { id: "valid" as const, label: "1. Fluxo Válido (Pronto p/ Emitir)" },
+                      { id: "fiscal_error" as const, label: "2. Erro Fiscal (NCM/CFOP Inválido)" },
+                      { id: "credit_limit" as const, label: "3. Alerta Comercial (Desconto > Alçada)" },
+                    ].map((mode) => (
                       <button
+                        key={mode.id}
                         type="button"
-                        onClick={() => setCheckoutStep((prev) => (prev > 1 ? ((prev - 1) as 1 | 2 | 3) : 1))}
-                        className="px-3 py-1.5 text-xs font-medium border border-slate-200 rounded text-slate-600 hover:bg-slate-50"
+                        onClick={() => {
+                          setValidationMode(mode.id);
+                          setOrderEmitted(false);
+                        }}
+                        className={`px-2.5 py-1 rounded-sm font-mono text-[11px] border transition-colors ${
+                          validationMode === mode.id
+                            ? mode.id === "valid"
+                              ? "bg-[#0A7B64] text-white border-[#0A7B64] font-semibold"
+                              : "bg-[#991B1B] text-white border-[#991B1B] font-semibold"
+                            : "bg-[#F6F9F7] text-[#2B3933] border-[#CBD8D1]"
+                        }`}
                       >
-                        Etapa anterior
+                        {mode.label}
                       </button>
-                      {checkoutStep < 3 ? (
-                        <button
-                          type="button"
-                          onClick={() => setCheckoutStep((prev) => ((prev + 1) as 1 | 2 | 3))}
-                          className="px-4 py-1.5 text-xs font-semibold bg-blue-600 text-white rounded hover:bg-blue-700"
-                        >
-                          Avançar etapa →
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setOrderEmitted(true);
-                            notify("Pedido simulado concluído com validação fiscal limpa!");
-                          }}
-                          className="px-4 py-1.5 text-xs font-semibold bg-emerald-600 text-white rounded hover:bg-emerald-700"
-                        >
-                          Emitir Pedido &amp; NF-e
-                        </button>
-                      )}
-                    </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Live Summary Card */}
-                <div className="lg:col-span-4 bg-white border border-slate-200 rounded-lg p-4 space-y-3 text-xs">
-                  <span className="font-bold text-slate-900 uppercase tracking-wider block border-b border-slate-100 pb-2">
-                    Totais do Fechamento
-                  </span>
-                  <div className="flex justify-between text-slate-600">
-                    <span>Subtotal itens ({cart.reduce((a, b) => a + b.qty, 0)}):</span>
-                    <span>{formatBRL(cartTotal)}</span>
-                  </div>
-                  {paymentMethod === "pix" && (
-                    <div className="flex justify-between text-emerald-700 font-medium">
-                      <span>Desconto PIX (3%):</span>
-                      <span>− {formatBRL(cartTotal * 0.03)}</span>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  <div className="lg:col-span-8 space-y-4">
+                    {/* [B1] Guided 3-Step Stepper */}
+                    <div className="grid grid-cols-3 gap-2">
+                      {[
+                        { step: 1 as const, label: "1. Cliente & Crédito", icon: PackageCheck },
+                        { step: 2 as const, label: "2. Pagamento & Frete", icon: CreditCard },
+                        { step: 3 as const, label: "3. Fiscal & Confirmação", icon: FileCheck2 },
+                      ].map((s) => {
+                        const Icon = s.icon;
+                        const active = checkoutStep === s.step;
+                        return (
+                          <button
+                            key={s.step}
+                            type="button"
+                            onClick={() => setCheckoutStep(s.step)}
+                            className={`p-3 rounded-sm border text-left flex items-center gap-2.5 transition-colors ${
+                              active
+                                ? "bg-[#E3F3EE] border-[#0A7B64] text-[#111A16] font-bold"
+                                : "bg-white border-[#D8E3DD] text-[#51635B] hover:bg-[#F6F9F7]"
+                            }`}
+                          >
+                            <Icon
+                              className={`w-4 h-4 shrink-0 ${
+                                active ? "text-[#0A7B64]" : "text-[#51635B]"
+                              }`}
+                            />
+                            <span className="text-xs truncate">{s.label}</span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  )}
-                  <div className="flex justify-between text-slate-600">
-                    <span>Frete ({freightMode}):</span>
-                    <span>{formatBRL(freightFee)}</span>
-                  </div>
-                  <div className="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
-                    <span>Total Final</span>
-                    <span>{formatBRL(finalTotal)}</span>
-                  </div>
-                  {orderEmitted && (
-                    <div className="p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded font-medium">
-                      Pedido #HZ-2026-0918 pronto para faturamento!
+
+                    {/* Step Content Box */}
+                    <div className="bg-white border border-[#D8E3DD] rounded-sm p-5 space-y-5">
+                      {checkoutStep === 1 && (
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <h4 className="text-sm font-bold text-[#111A16]">
+                              Identificação do Cliente B2B &amp; Situação Financeira
+                            </h4>
+                            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 bg-[#E3F3EE] text-[#0A7B64] rounded-sm">
+                              CNPJ Ativo • Inscrição Estadual OK
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
+                              <span className="text-[#51635B] block">Cliente Fictício (Autopeças / Frota)</span>
+                              <strong className="text-[#111A16]">
+                                Auto Center &amp; Retífica Serra Azul Ltda.
+                              </strong>
+                            </div>
+                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
+                              <span className="text-[#51635B] block">Limite de Crédito p/ Faturamento</span>
+                              <strong className="text-[#0A7B64] font-mono">
+                                R$ 48.000,00 disponíveis (Títulos em dia)
+                              </strong>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {checkoutStep === 2 && (
+                        <div className="space-y-4">
+                          <div className="space-y-2">
+                            <label className="text-xs font-bold text-[#111A16] block">
+                              Condição de Pagamento &amp; Regra Comercial
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                              {[
+                                { id: "30_60" as const, title: "Boleto 30 / 60 dias", sub: "Faturado padrão B2B" },
+                                { id: "pix" as const, title: "PIX À Vista", sub: "3% desconto dentro da alçada" },
+                                { id: "boleto_30" as const, title: "Boleto 28 dias", sub: "Sem acréscimo financeiro" },
+                              ].map((opt) => (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  onClick={() => setPaymentMethod(opt.id)}
+                                  className={`p-3 rounded-sm border text-left transition-colors ${
+                                    paymentMethod === opt.id
+                                      ? "bg-[#E3F3EE] border-[#0A7B64]"
+                                      : "bg-[#F6F9F7] border-[#D8E3DD] hover:bg-white"
+                                  }`}
+                                >
+                                  <div className="text-xs font-bold text-[#111A16]">{opt.title}</div>
+                                  <div className="text-[11px] text-[#51635B]">{opt.sub}</div>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <label className="text-xs font-bold text-[#111A16] block">
+                              Modalidade de Frete e Expedição
+                            </label>
+                            <div className="flex flex-wrap gap-2">
+                              {[
+                                { id: "CIF" as const, label: "Entrega CIF: Frota Própria (R$ 85,00)" },
+                                { id: "FOB" as const, label: "Transportadora FOB (Por conta do destinatário)" },
+                                { id: "RETIRA" as const, label: "Retira Imediato no Balcão (R$ 0,00)" },
+                              ].map((f) => (
+                                <button
+                                  key={f.id}
+                                  type="button"
+                                  onClick={() => setFreightMode(f.id)}
+                                  className={`px-3 py-2 text-xs rounded-sm border flex items-center gap-1.5 ${
+                                    freightMode === f.id
+                                      ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
+                                      : "bg-white text-[#2B3933] border-[#CBD8D1]"
+                                  }`}
+                                >
+                                  <Truck className="w-3.5 h-3.5" />
+                                  <span>{f.label}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {checkoutStep === 3 && (
+                        <div className="space-y-3 text-xs">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
+                              <span className="text-[#51635B] block font-mono text-[10px]">
+                                NATUREZA DA OPERAÇÃO / CFOP
+                              </span>
+                              <strong className="text-[#111A16] font-mono">
+                                5.405: Venda Mercadoria ST / 5.102 Tributada
+                              </strong>
+                            </div>
+                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
+                              <span className="text-[#51635B] block font-mono text-[10px]">
+                                VALIDAÇÃO PRÉ-SEFAZ
+                              </span>
+                              <strong className="text-[#111A16] font-mono">
+                                {validationMode === "valid"
+                                  ? "NCM, CEST e ICMS-ST conferidos ✓"
+                                  : "Ação corretiva necessária antes de emitir"}
+                              </strong>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => setShowFiscalObs(!showFiscalObs)}
+                            className="text-[#0A7B64] font-mono font-semibold hover:underline"
+                          >
+                            {showFiscalObs
+                              ? "− Ocultar campos opcionais de placa/transportadora e observação NF-e"
+                              : "+ Informar placa de transportadora ou observação complementar da DANFE (Opcional)"}
+                          </button>
+
+                          {showFiscalObs && (
+                            <textarea
+                              rows={2}
+                              placeholder="Ex.: Entregar na doca 02 da oficina. Referência Ordem de Serviço #4410..."
+                              className="w-full p-2.5 border border-[#CBD8D1] rounded-sm bg-[#F6F9F7] text-xs outline-none focus:border-[#0A7B64]"
+                            />
+                          )}
+                        </div>
+                      )}
+
+                      {/* Active Error / Warning States Demonstrated Inline */}
+                      {validationMode === "fiscal_error" && (
+                        <div
+                          role="alert"
+                          className="p-4 rounded-sm bg-[#FEE2E2] border border-[#DC2626] text-[#991B1B] space-y-2 text-xs"
+                        >
+                          <div className="flex items-center justify-between font-mono font-bold">
+                            <span>BLOQUEIO PREVENTIVO FISCAL (ERRO NCM / CEST)</span>
+                            <span>CÓDIGO: NF-402</span>
+                          </div>
+                          <p className="leading-relaxed">
+                            O item <strong>AP-4420-D</strong> está com código CEST ausente para operação com Substituição Tributária (CFOP 5.405). A emissão foi travada preventivamente para evitar rejeição na SEFAZ.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setValidationMode("valid");
+                              notify("Vínculo fiscal NCM/CEST corrigido! Emissão liberada.");
+                            }}
+                            className="px-3 py-1.5 bg-[#991B1B] text-white font-mono text-[11px] font-semibold rounded-sm hover:bg-black transition-colors"
+                          >
+                            Aplicar Regra Fiscal Padrão (Corrigir Agora)
+                          </button>
+                        </div>
+                      )}
+
+                      {validationMode === "credit_limit" && (
+                        <div
+                          role="alert"
+                          className="p-4 rounded-sm bg-[#FEF3C7] border border-[#D97706] text-[#92400E] space-y-2 text-xs"
+                        >
+                          <div className="flex items-center justify-between font-mono font-bold">
+                            <span>ALÇADA COMERCIAL EXCEDIDA (DESCONTO DE 15% &gt; LIMITE DE 8%)</span>
+                            <span>REQUER LIBERAÇÃO</span>
+                          </div>
+                          <p className="leading-relaxed">
+                            O desconto simulado (15%) ultrapassa a margem máxima permitida para o perfil Balcão (8%). Solicite liberação remota do gerente ou ajuste para o desconto padrão.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setValidationMode("valid");
+                              notify("Desconto ajustado para alçada permitida. Pedido liberado!");
+                            }}
+                            className="px-3 py-1.5 bg-[#92400E] text-white font-mono text-[11px] font-semibold rounded-sm hover:bg-black transition-colors"
+                          >
+                            Restaurar Desconto para Alçada Permitida
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Footer Step Actions */}
+                      <div className="flex justify-between pt-3 border-t border-[#ECF3EF]">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCheckoutStep((prev) =>
+                              prev > 1 ? ((prev - 1) as 1 | 2 | 3) : 1
+                            )
+                          }
+                          className="px-3.5 py-2 text-xs font-mono border border-[#CBD8D1] rounded-sm text-[#2B3933] hover:bg-[#F6F9F7]"
+                        >
+                          ← Etapa anterior
+                        </button>
+
+                        {checkoutStep < 3 ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCheckoutStep((prev) => ((prev + 1) as 1 | 2 | 3))
+                            }
+                            className="px-4 py-2 text-xs font-mono font-semibold bg-[#111A16] text-white rounded-sm hover:bg-[#0A7B64]"
+                          >
+                            Próxima etapa →
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={validationMode !== "valid"}
+                            onClick={() => {
+                              setOrderEmitted(true);
+                              notify(
+                                "Pedido confirmado e NF-e transmitida com validação fiscal limpa!"
+                              );
+                            }}
+                            className="px-4 py-2 text-xs font-mono font-semibold bg-[#0A7B64] disabled:bg-slate-300 disabled:text-slate-600 text-white rounded-sm hover:bg-[#086350]"
+                          >
+                            Confirmar Pedido &amp; Emitir NF-e
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  )}
+                  </div>
+
+                  {/* [B3] Live Order Summary & Validation Status */}
+                  <div className="lg:col-span-4 bg-white border border-[#D8E3DD] rounded-sm p-4 space-y-3 text-xs">
+                    <div className="border-b border-[#ECF3EF] pb-2">
+                      <span className="text-[10px] font-mono text-[#0A7B64] font-bold block">
+                        [B3] RESUMO DO PEDIDO &amp; VALIDAÇÃO
+                      </span>
+                      <span className="font-bold text-[#111A16] uppercase tracking-wider">
+                        Conferência Final
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between text-[#2B3933]">
+                      <span>Itens no pedido ({cart.reduce((a, b) => a + b.qty, 0)} un.):</span>
+                      <span className="font-mono">{formatBRL(cartTotal)}</span>
+                    </div>
+
+                    {validationMode === "credit_limit" ? (
+                      <div className="flex justify-between text-[#92400E] font-semibold">
+                        <span>Desconto fora de alçada (15%):</span>
+                        <span className="font-mono">− {formatBRL(cartTotal * 0.15)}</span>
+                      </div>
+                    ) : paymentMethod === "pix" ? (
+                      <div className="flex justify-between text-[#0A7B64] font-medium">
+                        <span>Desconto PIX (3%):</span>
+                        <span className="font-mono">− {formatBRL(cartTotal * 0.03)}</span>
+                      </div>
+                    ) : null}
+
+                    <div className="flex justify-between text-[#2B3933]">
+                      <span>Frete ({freightMode}):</span>
+                      <span className="font-mono">{formatBRL(freightFee)}</span>
+                    </div>
+
+                    <div className="flex justify-between text-base font-extrabold text-[#111A16] pt-2 border-t border-[#D8E3DD] font-mono">
+                      <span>Total Líquido</span>
+                      <span>{formatBRL(finalTotal)}</span>
+                    </div>
+
+                    <div className="pt-2 space-y-1.5 text-[11px] font-mono">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[#51635B]">Status Fiscal:</span>
+                        <span
+                          className={
+                            validationMode === "fiscal_error"
+                              ? "text-[#DC2626] font-bold"
+                              : "text-[#0A7B64] font-semibold"
+                          }
+                        >
+                          {validationMode === "fiscal_error"
+                            ? "Bloqueado (NCM/CEST)"
+                            : "Validado ✓"}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[#51635B]">Alçada Comercial:</span>
+                        <span
+                          className={
+                            validationMode === "credit_limit"
+                              ? "text-[#D97706] font-bold"
+                              : "text-[#0A7B64] font-semibold"
+                          }
+                        >
+                          {validationMode === "credit_limit"
+                            ? "Aguardando Gerente"
+                            : "Dentro do Limite ✓"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {orderEmitted && (
+                      <div className="p-3 bg-[#E3F3EE] border border-[#0A7B64] text-[#0A7B64] rounded-sm font-mono text-[11px] font-semibold">
+                        ✓ Pedido #AP-2026-0918 confirmado e NF-e autorizada sem retrabalho!
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* MODULE 03: SUGESTÃO DE COMPRA REDESENHADA */}
+            {/* ============================================================ */}
+            {/* FRENTE C: SUGESTÃO DE COMPRAS, FORNECEDORES & APROVAÇÃO       */}
+            {/* ============================================================ */}
             {moduleTab === "compras" && (
               <div className="p-5 space-y-4">
-                <div className="bg-white border border-slate-200 rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-semibold text-slate-700">Prioridade de Reposição:</span>
-                    <button
-                      type="button"
-                      onClick={() => setCoverageFilter("all")}
-                      className={`px-3 py-1.5 rounded-md font-medium ${
-                        coverageFilter === "all"
-                          ? "bg-slate-900 text-white"
-                          : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      Todos os SKUs ({SYNTHETIC_SKUS.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCoverageFilter("critical")}
-                      className={`px-3 py-1.5 rounded-md font-medium ${
-                        coverageFilter === "critical"
-                          ? "bg-rose-600 text-white"
-                          : "bg-rose-50 text-rose-700 border border-rose-200"
-                      }`}
-                    >
-                      Risco de Ruptura (&lt; 7 dias)
-                    </button>
+                {/* [C1] Priority Filter & Purchase Approval Bar */}
+                <div className="bg-white border border-[#D8E3DD] rounded-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-mono text-[#0A7B64] font-bold block">
+                      [C1] PRIORIZAÇÃO POR NECESSIDADE DE REPOSIÇÃO E COBERTURA
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setCoverageFilter("all")}
+                        className={`px-3 py-1.5 rounded-sm font-mono text-[11px] border ${
+                          coverageFilter === "all"
+                            ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
+                            : "bg-[#F6F9F7] text-[#2B3933] border-[#D8E3DD]"
+                        }`}
+                      >
+                        Todos os Itens ({SYNTHETIC_SKUS.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCoverageFilter("critical")}
+                        className={`px-3 py-1.5 rounded-sm font-mono text-[11px] border ${
+                          coverageFilter === "critical"
+                            ? "bg-[#991B1B] text-white border-[#991B1B] font-semibold"
+                            : "bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]"
+                        }`}
+                      >
+                        Críticos: Risco de Ruptura &lt; 7 dias (2)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCoverageFilter("below_min")}
+                        className={`px-3 py-1.5 rounded-sm font-mono text-[11px] border ${
+                          coverageFilter === "below_min"
+                            ? "bg-[#B45309] text-white border-[#B45309] font-semibold"
+                            : "bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]"
+                        }`}
+                      >
+                        Abaixo do Estoque Mínimo
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <div className="text-right">
-                      <span className="text-[10px] text-slate-500 block">Investimento Estimado OC</span>
-                      <span className="text-sm font-extrabold text-slate-900">{formatBRL(purchaseTotal)}</span>
+                  {/* [C3] Approval Governance Box */}
+                  <div className="flex flex-wrap items-center gap-3 p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#51635B] block">
+                        [C3] Total da Ordem de Compra •{" "}
+                        {requiresManagerApproval
+                          ? "Alçada: Diretoria (> R$ 25 mil)"
+                          : "Alçada: Comprador Sênior"}
+                      </span>
+                      <span className="text-sm font-extrabold font-mono text-[#111A16]">
+                        {formatBRL(purchaseTotal)}
+                      </span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => notify(`Ordem de Compra gerada (${formatBRL(purchaseTotal)})!`)}
-                      className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-md"
-                    >
-                      Gerar Cotação / OC
-                    </button>
+
+                    {approvalStatus === "draft" && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nextState = requiresManagerApproval
+                            ? "pending_manager"
+                            : "approved";
+                          setApprovalStatus(nextState);
+                          notify(
+                            requiresManagerApproval
+                              ? "OC encaminhada para aprovação de alçada gerencial!"
+                              : "OC aprovada e emitida para os fornecedores homologados!"
+                          );
+                        }}
+                        className="px-3.5 py-2 bg-[#0A7B64] hover:bg-[#086350] text-white text-xs font-mono font-semibold rounded-sm"
+                      >
+                        {requiresManagerApproval
+                          ? "Solicitar Aprovação Gerencial"
+                          : "Aprovar & Emitir OC"}
+                      </button>
+                    )}
+
+                    {approvalStatus === "pending_manager" && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setApprovalStatus("approved");
+                          notify("Alçada gerencial aprovada! Ordens de compra disparadas.");
+                        }}
+                        className="px-3.5 py-2 bg-[#B45309] hover:bg-black text-white text-xs font-mono font-semibold rounded-sm"
+                      >
+                        Simular Aprovação do Gestor ✓
+                      </button>
+                    )}
+
+                    {approvalStatus === "approved" && (
+                      <span className="px-3 py-1.5 bg-[#E3F3EE] border border-[#0A7B64] text-[#0A7B64] text-xs font-mono font-bold rounded-sm inline-flex items-center gap-1">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>OC Aprovada &amp; Enviada</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg overflow-x-auto">
+                {/* [C2] Replenishment Table with Available Stock, Suggested Qty, and Suppliers */}
+                <div className="bg-white border border-[#D8E3DD] rounded-sm overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+                    <thead className="bg-[#F6F9F7] border-b border-[#D8E3DD] text-[#2B3933] font-mono text-[11px] uppercase">
                       <tr>
-                        <th className="px-4 py-3">Item / SKU</th>
-                        <th className="px-4 py-3">Saldo Atual</th>
-                        <th className="px-4 py-3">Cobertura</th>
-                        <th className="px-4 py-3">Custo Unitário</th>
-                        <th className="px-4 py-3">Qtd. Comprar</th>
+                        <th className="px-4 py-3">Peça / Aplicação</th>
+                        <th className="px-4 py-3">Disp. vs. Mínimo</th>
+                        <th className="px-4 py-3">Giro &amp; Prioridade</th>
+                        <th className="px-4 py-3">Fornecedor Homologado</th>
+                        <th className="px-4 py-3">Qtd. Sugerida</th>
                         <th className="px-4 py-3 text-right">Subtotal OC</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {SYNTHETIC_SKUS.filter((s) => coverageFilter === "all" || s.coverageDays < 7).map((sku) => {
+                    <tbody className="divide-y divide-[#ECF3EF]">
+                      {purchaseSkus.map((sku) => {
                         const qty = orderQuantities[sku.id] ?? 0;
+                        const available = sku.stock - sku.reserved;
                         const critical = sku.coverageDays < 7;
                         return (
-                          <tr key={sku.id} className="hover:bg-slate-50/80">
+                          <tr key={sku.id} className="hover:bg-[#F6F9F7]/70">
                             <td className="px-4 py-3">
-                              <div className="font-bold text-slate-900">{sku.name}</div>
-                              <div className="text-[11px] font-mono text-slate-500">{sku.code} • {sku.brand}</div>
+                              <div className="font-bold text-[#111A16]">{sku.name}</div>
+                              <div className="text-[11px] font-mono text-[#51635B]">
+                                {sku.code} • {sku.oemCode}
+                              </div>
                             </td>
-                            <td className="px-4 py-3 font-mono">{sku.stock} un.</td>
+                            <td className="px-4 py-3 font-mono">
+                              <div className="font-bold text-[#111A16]">
+                                {available} disp.{" "}
+                                <span className="text-[#51635B] font-normal">
+                                  (Mín: {sku.minStock})
+                                </span>
+                              </div>
+                              <div className="text-[10px] text-[#51635B]">
+                                Giro: {sku.monthlyTurnover} un./mês
+                              </div>
+                            </td>
                             <td className="px-4 py-3">
                               <span
-                                className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                                className={`px-2 py-0.5 rounded-sm text-[11px] font-mono font-semibold border ${
                                   critical
-                                    ? "bg-rose-50 text-rose-700 border border-rose-200"
-                                    : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                    ? "bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]"
+                                    : "bg-[#E3F3EE] text-[#0A7B64] border-[#0A7B64]/30"
                                 }`}
                               >
-                                {sku.coverageDays} dias {critical ? "• Crítico" : ""}
+                                {sku.coverageDays} dias {critical ? "• P0 RUPTURA" : "• Normal"}
                               </span>
                             </td>
-                            <td className="px-4 py-3 font-mono">{formatBRL(sku.unitCost)}</td>
+                            <td className="px-4 py-3">
+                              <div className="font-medium text-[#111A16] flex items-center gap-1">
+                                <Building2 className="w-3.5 h-3.5 text-[#0A7B64]" />
+                                <span>{sku.supplierName}</span>
+                              </div>
+                              <div className="text-[11px] font-mono text-[#51635B]">
+                                Lead time: {sku.supplierLeadTimeDays}d • Custo: {formatBRL(sku.unitCost)}
+                              </div>
+                            </td>
                             <td className="px-4 py-3">
                               <input
                                 type="number"
                                 min={0}
                                 value={qty}
-                                onChange={(e) =>
+                                aria-label={`Quantidade sugerida para ${sku.name}`}
+                                onChange={(e) => {
+                                  setApprovalStatus("draft");
                                   setOrderQuantities((prev) => ({
                                     ...prev,
                                     [sku.id]: Math.max(0, Number(e.target.value) || 0),
-                                  }))
-                                }
-                                className="w-20 px-2 py-1 border border-slate-300 rounded font-mono text-xs bg-white focus:border-blue-600 outline-none"
+                                  }));
+                                }}
+                                className="w-20 px-2 py-1 border border-[#CBD8D1] rounded-sm font-mono text-xs bg-white focus:border-[#0A7B64] outline-none"
                               />
                             </td>
-                            <td className="px-4 py-3 text-right font-bold text-slate-900">
+                            <td className="px-4 py-3 text-right font-bold font-mono text-[#111A16]">
                               {formatBRL(qty * sku.unitCost)}
                             </td>
                           </tr>
@@ -977,32 +1619,32 @@ export default function ErpBeforeAfterShowcase() {
         )}
       </div>
 
-      {/* Diagnostic Footer Comparing Legacy Problems vs Redesign Decisions */}
-      <div className="p-5 sm:p-6 border-t border-neutral-800 bg-neutral-950 grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-4 border border-amber-500/20 bg-amber-500/[0.03] space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300">
+      {/* Diagnostic Comparison Footer: Legacy Friction vs. Architecture Decisions */}
+      <div className="p-5 sm:p-6 border-t border-[#D8E3DD] bg-[#F6F9F7] grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="p-4 rounded-sm border border-[#F59E0B]/40 bg-[#FEF3C7]/45 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#92400E]">
             <Eye className="w-3.5 h-3.5" />
-            <span>Diagnóstico em Campo // Antes ({diag.title})</span>
+            <span>Problema no Padrão Legado // {diag.title}</span>
           </div>
-          <ul className="space-y-1.5 text-xs text-neutral-300">
+          <ul className="space-y-1.5 text-xs text-[#111A16]">
             {diag.legacyIssues.map((issue, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="text-amber-400 font-mono">−</span>
+                <span className="text-[#92400E] font-mono font-bold">−</span>
                 <span>{issue}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="p-4 border border-[#13E1BC]/25 bg-[#13E1BC]/[0.03] space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#13E1BC]">
+        <div className="p-4 rounded-sm border border-[#0A7B64]/35 bg-[#E3F3EE]/60 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#0A7B64]">
             <Layers className="w-3.5 h-3.5" />
-            <span>Decisões de Arquitetura // Depois ({diag.title})</span>
+            <span>Decisão de Arquitetura &amp; Benefício Esperado // {diag.title}</span>
           </div>
-          <ul className="space-y-1.5 text-xs text-neutral-200">
+          <ul className="space-y-1.5 text-xs text-[#111A16]">
             {diag.redesignDecisions.map((dec, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="text-[#13E1BC] font-mono">+</span>
+                <span className="text-[#0A7B64] font-mono font-bold">+</span>
                 <span>{dec}</span>
               </li>
             ))}

@@ -26,6 +26,7 @@ const B2B_SLUGS = new Set([
 export default function WorkPageClient() {
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>("all");
   const { locale } = useLanguage();
+  const isEn = locale === "en";
   const t = WORK_PAGE_TRANSLATIONS[locale];
 
   const filteredCases = casesData.filter((cs) => {
@@ -54,27 +55,30 @@ export default function WorkPageClient() {
     },
   ];
 
+  const realCases = filteredCases.filter((c) => !c.isConcept);
+  const authorialCases = filteredCases.filter((c) => c.isConcept);
+
   return (
-    <div className="py-16 md:py-20 bg-background min-h-screen">
+    <div className="py-16 md:py-24 bg-[#F6F9F7] text-[#111A16] min-h-screen">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
         {/* Header */}
-        <div className="space-y-4 max-w-3xl border-b border-surface-borderSubtle pb-10">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#13E1BC]" />
+        <div className="space-y-4 max-w-3xl border-b border-[#D8E3DD] pb-10">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
             <span>{t.eyebrow}</span>
           </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tighter text-white uppercase leading-none">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#111A16] leading-tight">
             {t.title}
           </h1>
-          <p className="text-base sm:text-xl text-neutral-300 font-light leading-relaxed pt-2">
+          <p className="text-base sm:text-lg text-[#2B3933] leading-relaxed pt-1">
             {t.subtitle}
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-surface-borderSubtle">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#D8E3DD]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest mr-2">
+            <span className="text-xs font-mono text-[#51635B] uppercase tracking-widest mr-2">
               {t.filterLabel}
             </span>
             {filters.map((f) => (
@@ -84,16 +88,16 @@ export default function WorkPageClient() {
                 onClick={() => setSelectedFilter(f.key)}
                 className={`px-3.5 py-1.5 text-xs font-mono transition-all rounded-sm flex items-center gap-2 ${
                   selectedFilter === f.key
-                    ? "bg-[#13E1BC] text-[#080808] font-semibold shadow-[0_0_15px_rgba(19,225,188,0.25)]"
-                    : "bg-neutral-950 text-neutral-400 hover:text-white border border-neutral-800"
+                    ? "bg-[#0A7B64] text-white font-semibold"
+                    : "bg-white text-[#2B3933] hover:text-[#0A7B64] border border-[#D8E3DD]"
                 }`}
               >
                 <span>{f.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-sm ${
                     selectedFilter === f.key
-                      ? "bg-[#080808]/20 text-[#080808]"
-                      : "bg-neutral-900 text-neutral-500"
+                      ? "bg-white/20 text-white"
+                      : "bg-[#F6F9F7] text-[#51635B]"
                   }`}
                 >
                   {f.count}
@@ -101,99 +105,99 @@ export default function WorkPageClient() {
               </button>
             ))}
           </div>
-          <span className="text-xs font-mono text-neutral-500">
+          <span className="text-xs font-mono text-[#51635B]">
             {t.showing(filteredCases.length, casesData.length)}
           </span>
         </div>
 
-        {/* Cases Separated by Real Product vs Authorial Studies */}
-        {(() => {
-          const realCases = filteredCases.filter((c) => c.category === "real_product");
-          const authorialCases = filteredCases.filter((c) => c.category !== "real_product");
-          return (
-            <div className="space-y-12">
-              {realCases.length > 0 && (
-                <section className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#13E1BC]">
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>
-                      {locale === "en"
-                        ? "Real Production Experience • ALFA Software (NDA-Safe)"
-                        : "Experiência Profissional Real • ALFA Software (NDA-Safe)"}
-                    </span>
-                  </div>
-                  <div className="space-y-6">
-                    {realCases.map((cs) => (
-                      <CaseCard key={cs.id} caseStudy={cs} priority={true} horizontal={true} />
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {authorialCases.length > 0 && (
-                <section className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-mono uppercase tracking-widest text-neutral-300">
-                      {locale === "en"
-                        ? "Authorial Case Studies & Interactive Prototypes (Synthetic Data)"
-                        : "Estudos Autorais & Protótipos Interativos (Dados Sintéticos)"}
-                    </span>
-                    <span className="text-[11px] font-mono text-neutral-500">
-                      {locale === "en"
-                        ? "Conceptual metrics highlighted separately from production evidence"
-                        : "Metas conceituais separadas de evidências em produção"}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {authorialCases.map((cs, idx) => (
-                      <CaseCard
-                        key={cs.id}
-                        caseStudy={cs}
-                        priority={idx < 2}
-                        horizontal={authorialCases.length % 2 === 1 && idx === authorialCases.length - 1}
-                      />
-                    ))}
-                  </div>
-                </section>
-              )}
-            </div>
-          );
-        })()}
-
-        {/* Next Step Callout: Decision Lab & Resume */}
-        <section className="pt-4">
-          <div className="p-8 border border-surface-border border-l-2 border-l-[#13E1BC] bg-neutral-950/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#13E1BC] uppercase tracking-widest">
+        {/* Real Production Case vs Authorial Studies */}
+        <div className="space-y-12">
+          {realCases.length > 0 && (
+            <section className="space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>
-                  {locale === "en" ? "Product Thinking & Career Track" : "Raciocínio de Produto & Trajetória"}
+                  {isEn
+                    ? "01 // Real Production Case • ALFA Software (NDA-Safe)"
+                    : "01 // Case Profissional Real • ALFA Software (NDA-Safe)"}
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-medium text-white tracking-tight">
-                {locale === "en"
-                  ? "Inspect Trade-offs in the Decision Lab or Download CV"
-                  : "Explore Trade-offs no Decision Lab ou Acesse o Currículo"}
+              <div className="space-y-6">
+                {realCases.map((cs) => (
+                  <CaseCard
+                    key={cs.id}
+                    caseStudy={cs}
+                    priority
+                    horizontal
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {authorialCases.length > 0 && (
+            <section className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#111A16] font-semibold">
+                  {isEn
+                    ? "02 to 05 // Independent Case Studies & Interactive Prototypes (Synthetic Data)"
+                    : "02 a 05 // Estudos Autorais & Protótipos Interativos (Dados Sintéticos)"}
+                </span>
+                <span className="text-[11px] font-mono text-[#51635B]">
+                  {isEn
+                    ? "Independent explorations clearly separated from real production work"
+                    : "Estudos autorais claramente identificados e separados do case real"}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {authorialCases.map((cs, idx) => (
+                  <CaseCard
+                    key={cs.id}
+                    caseStudy={cs}
+                    priority={idx < 2}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        {/* Next Step Callout */}
+        <section className="pt-4">
+          <div className="p-8 rounded-sm border border-[#D8E3DD] border-l-4 border-l-[#0A7B64] bg-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-widest">
+                <ShieldCheck className="w-4 h-4" />
+                <span>
+                  {isEn
+                    ? "Product Thinking & Career Track"
+                    : "Raciocínio de Produto & Trajetória"}
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#111A16] tracking-tight">
+                {isEn
+                  ? "Try the UX Decision Lab or view my full Resume"
+                  : "Teste decisões no UX Decision Lab ou veja meu Currículo"}
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                {locale === "en"
-                  ? "Review interactive ERP diagnostic scenarios (diagnostic -> P0/P1/P2 -> QA contracts) or inspect the technical resume."
-                  : "Explore cenários didáticos de diagnóstico ERP (priorização P0/P1/P2, fluxos As-Is/To-Be e contratos QA) ou consulte o histórico completo."}
-              </p>
+              <p className="text-xs sm:text-sm text-[#2B3933] leading-relaxed">
+                {isEn
+                  ? "Practice step-by-step product decisions in B2B scenarios or open my complete, print-ready CV."
+                  : "Simule escolhas práticas de produto passo a passo ou consulte meu histórico profissional completo."}
+                </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/decision-lab"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black hover:bg-[#13E1BC] text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A7B64] text-white hover:bg-[#086350] text-xs font-mono font-semibold uppercase tracking-wider transition-colors rounded-sm"
               >
-                <span>{locale === "en" ? "Open Decision Lab" : "Abrir Decision Lab"}</span>
+                <span>{isEn ? "Open Decision Lab" : "Abrir Decision Lab"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-2 px-4 py-2.5 border border-neutral-800 bg-neutral-900 text-white hover:border-[#13E1BC] hover:text-[#13E1BC] text-xs font-mono uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[#CBD8D1] bg-[#F6F9F7] text-[#111A16] hover:border-[#0A7B64] hover:text-[#0A7B64] text-xs font-mono font-medium uppercase tracking-wider transition-colors rounded-sm"
               >
-                <span>{locale === "en" ? "Resume / CV" : "Currículo / CV"}</span>
+                <span>{isEn ? "Resume / CV" : "Currículo / CV"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

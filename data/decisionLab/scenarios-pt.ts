@@ -91,7 +91,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
             estimatedComplexity: "Alta",
             dependencies: ["Fila local transacional", "Chave de idempotência na API", "Monitoramento na retaguarda"],
             consequenceAnalysis:
-              "Você priorizou continuidade de atendimento sob restrições de engenharia mais altas: o caixa não trava, mas engenharia e suporte passam a depender de uma fila de reconciliação robusta.",
+              "Você priorizou continuidade de atendimento sob restrições de engenharia mais altas: o caixa não trava, mas engenharia e suporte passam a depender de uma fila confiável de reconciliação.",
             tradeOffShift: {
               speedVsValidation: 1,
               flexibilityVsControl: 1,
@@ -452,7 +452,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-1",
         category: "normal_operation",
-        title: "Operação Normal — Venda com múltiplos itens e confirmação via teclado",
+        title: "Operação Normal: Venda com múltiplos itens e confirmação via teclado",
         scenarioDescription:
           "Operador bipa produtos com saldo disponível, escolhe pagamento e confirma fechamento sem falhas externas.",
         expectedUiState: "Recibo confirmado em tempo ágil, saldo deduzido uma única vez e cursor pronto para próxima venda.",
@@ -462,7 +462,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-2",
         category: "missing_required",
-        title: "Campo Obrigatório Ausente — Item sem NCM/CFOP ou pagamento não selecionado",
+        title: "Campo Obrigatório Ausente: Item sem NCM/CFOP ou pagamento não selecionado",
         scenarioDescription:
           "Tentativa de finalizar venda contendo produto recém-cadastrado sem regra fiscal ou ausência de forma de pagamento.",
         expectedUiState: "Alerta claro antes da cobrança apontando exatamente o item ou campo pendente com foco direcionado.",
@@ -472,7 +472,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-3",
         category: "communication_failure",
-        title: "Falha de Comunicação — Timeout ou queda momentânea da rede no fechamento",
+        title: "Falha de Comunicação: Timeout ou queda momentânea da rede no fechamento",
         scenarioDescription:
           "Rede ou autorizador externo excede timeout logo após confirmação do recebimento no balcão.",
         expectedUiState: "Carrinho preservado, banner de 'Contingência Ativa' visível, fila local enfileirada e caixa liberado sem recarregar página.",
@@ -482,7 +482,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-4",
         category: "unauthorized_user",
-        title: "Usuário Sem Permissão — Desconto ou cancelamento acima da alçada do operador",
+        title: "Usuário Sem Permissão: Desconto ou cancelamento acima da alçada do operador",
         scenarioDescription:
           "Operador tenta aplicar desconto superior ao limite permitido para seu perfil ou cancelar cupom finalizado.",
         expectedUiState: "Modal solicita credencial de autorização do supervisor mantendo itens da venda intactos na tela.",
@@ -492,7 +492,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-5",
         category: "inconsistent_data",
-        title: "Dados Inconsistentes — Última unidade vendida simultaneamente em outro terminal",
+        title: "Dados Inconsistentes: Última unidade vendida simultaneamente em outro terminal",
         scenarioDescription:
           "Dois operadores iniciam venda do mesmo SKU com apenas 1 unidade remanescente em estoque.",
         expectedUiState: "Segundo terminal recebe aviso claro do conflito de reserva antes de cobrar o cliente.",
@@ -502,7 +502,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "pdv-qa-6",
         category: "duplicate_operation",
-        title: "Operação Duplicada — Duplo acionamento de tecla Enter/F12 durante envio",
+        title: "Operação Duplicada: Duplo acionamento de tecla Enter/F12 durante envio",
         scenarioDescription:
           "Sob ansiedade da fila, operador pressiona atalho de conclusão duas vezes em intervalo < 300ms.",
         expectedUiState: "Botão assume estado processando e segunda chamada retorna mesma transação idempotente sem duplicar baixa.",
@@ -931,7 +931,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-1",
         category: "normal_operation",
-        title: "Operação Normal — Entrada de NF e consulta de extrato legível",
+        title: "Operação Normal: Entrada de NF e consulta de extrato legível",
         scenarioDescription:
           "Usuário autorizado confere entrada de mercadoria e consulta histórico do SKU.",
         expectedUiState: "Extrato exibe entrada vinculada à NF, delta positivo, saldo atualizado e usuário nominal.",
@@ -941,7 +941,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-2",
         category: "missing_required",
-        title: "Campo Obrigatório Ausente — Ajuste manual sem motivo categorizado",
+        title: "Campo Obrigatório Ausente: Ajuste manual sem motivo categorizado",
         scenarioDescription:
           "Estoquista tenta concluir ajuste de perda/avaria sem selecionar motivo nem preencher observação exigida.",
         expectedUiState: "Formulário destaca campo de motivo obrigatório mantendo quantidade preenchida.",
@@ -951,7 +951,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-3",
         category: "communication_failure",
-        title: "Falha de Comunicação — Timeout ao confirmar transferência entre filiais",
+        title: "Falha de Comunicação: Timeout ao confirmar transferência entre filiais",
         scenarioDescription:
           "Queda de conexão ocorre exatamente ao transferir saldo do CD para a Loja 02.",
         expectedUiState: "Sistema exibe erro recuperável, preserva rascunho da lista de itens e garante que origem não perdeu saldo sem crédito no destino.",
@@ -961,7 +961,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-4",
         category: "unauthorized_user",
-        title: "Usuário Sem Permissão — Tentativa de ajuste em depósito de outra filial",
+        title: "Usuário Sem Permissão: Tentativa de ajuste em depósito de outra filial",
         scenarioDescription:
           "Operador da Loja 01 tenta ajustar inventário da Matriz ou exceder limite sem alçada.",
         expectedUiState: "Ação bloqueada ou redirecionada para fila de aprovação com justificativa clara de permissão.",
@@ -971,7 +971,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-5",
         category: "inconsistent_data",
-        title: "Dados Inconsistentes — Transferência maior que saldo livre disponível",
+        title: "Dados Inconsistentes: Transferência maior que saldo livre disponível",
         scenarioDescription:
           "Estoque físico tem 10 unidades, mas 7 estão reservadas em pedidos; operador tenta transferir 6.",
         expectedUiState: "UI mostra detalhamento '10 Físico / 7 Reservado = 3 Livres' impedindo quebrar pedidos já vendidos.",
@@ -981,7 +981,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "inv-qa-6",
         category: "duplicate_operation",
-        title: "Operação Duplicada — Reprocessamento duplo de inventário ou clique duplo",
+        title: "Operação Duplicada: Reprocessamento duplo de inventário ou clique duplo",
         scenarioDescription:
           "Mesma contagem ou guia de transferência enviada duas vezes seguidas pelo usuário.",
         expectedUiState: "Sistema detecta chave única da operação e impede baixa duplicada sobre o mesmo movimento.",
@@ -1115,7 +1115,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
           "Cards antigos se misturam aos ativos no mesmo peso visual, escondendo riscos reais da meta.",
         operationalImpactDetail:
           "Forecast fica irreal e concorrentes fecham enquanto a oportunidade dorme.",
-        evidenceCue: "Cards com última atividade superior a 5–7 dias sem destaque visual.",
+        evidenceCue: "Cards com última atividade superior a 5 a 7 dias sem destaque visual.",
         scores: {
           userImpact: 4,
           operationalImpact: 5,
@@ -1410,7 +1410,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-1",
         category: "normal_operation",
-        title: "Operação Normal — Lead atribuído, contato logado e próxima ação agendada",
+        title: "Operação Normal: Lead atribuído, contato logado e próxima ação agendada",
         scenarioDescription:
           "Vendedor assume lead atribuído, registra ligação pelo drawer 360° e agenda follow-up com chip +2 dias.",
         expectedUiState: "Timeline atualizada instantaneamente e badge de Próxima Ação visível no card do Kanban.",
@@ -1420,7 +1420,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-2",
         category: "missing_required",
-        title: "Campo Obrigatório Ausente — Mover oportunidade para Perdido sem motivo",
+        title: "Campo Obrigatório Ausente: Mover oportunidade para Perdido sem motivo",
         scenarioDescription:
           "Vendedor arrasta card para estágio 'Perdido' tentando confirmar sem escolher motivo categorizado.",
         expectedUiState: "Modal solicita seleção de motivo (Preço, Concorrente, Timing) mantendo card na coluna anterior se usuário cancelar.",
@@ -1430,7 +1430,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-3",
         category: "communication_failure",
-        title: "Falha de Comunicação — Timeout ao salvar registro de ligação no Drawer 360°",
+        title: "Falha de Comunicação: Timeout ao salvar registro de ligação no Drawer 360°",
         scenarioDescription:
           "Rede falha no instante em que vendedor salva notas extensas de uma reunião comercial.",
         expectedUiState: "Rascunho do texto digitado permanece intacto no formulário com botão 'Tentar salvar novamente'.",
@@ -1440,7 +1440,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-4",
         category: "unauthorized_user",
-        title: "Usuário Sem Permissão — Vendedor tentando reatribuir ou excluir oportunidade alheia",
+        title: "Usuário Sem Permissão: Vendedor tentando reatribuir ou excluir oportunidade alheia",
         scenarioDescription:
           "Vendedor sem papel gerencial tenta alterar dono de oportunidade de outro colega ou excluir histórico.",
         expectedUiState: "Controles administrativos permanecem ocultos/protegidos e tentativa direta retorna mensagem clara de permissão.",
@@ -1450,7 +1450,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-5",
         category: "inconsistent_data",
-        title: "Dados Inconsistentes — Agendamento de próxima ação com data no passado",
+        title: "Dados Inconsistentes: Agendamento de próxima ação com data no passado",
         scenarioDescription:
           "Operador seleciona acidentalmente data passada ao configurar próximo follow-up.",
         expectedUiState: "Validação inline orienta escolha de data atual ou futura impedindo criar tarefa já vencida na origem.",
@@ -1460,7 +1460,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       {
         id: "crm-qa-6",
         category: "duplicate_operation",
-        title: "Operação Duplicada — Criação de lead com CNPJ/e-mail já ativo no pipeline",
+        title: "Operação Duplicada: Criação de lead com CNPJ/e-mail já ativo no pipeline",
         scenarioDescription:
           "Dois canais tentam cadastrar oportunidade duplicada para a mesma empresa já em negociação.",
         expectedUiState: "CRM identifica duplicidade em tempo real e oferece link direto para abrir a oportunidade ativa existente.",

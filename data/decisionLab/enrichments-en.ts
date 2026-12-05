@@ -4,7 +4,7 @@ import type { ScenarioCode } from "./types";
 export const ENRICHMENTS_EN: Record<ScenarioCode, ScenarioEnrichment> = {
   "DL-01": {
     domainDisclaimer:
-      "Didactic Hypotheses (POS & Fiscal): Decisions here regarding tax rules (NCM/CFOP), invoicing, and offline contingency represent educational UX/architecture exercises—any real-world rollout requires specialized tax, accounting, and legal validation.",
+      "Didactic Hypotheses (POS & Fiscal): Decisions here regarding tax rules (NCM/CFOP), invoicing, and offline contingency represent educational UX/architecture exercises. Any real-world rollout requires specialized tax, accounting, and legal validation.",
     asIsToBe: {
       asIsTitle: "Current Flow (Blocking Synchronous)",
       asIsSubtitle: "Each step stalls awaiting sequential remote calls with raw errors and lost baskets on drops.",
@@ -172,7 +172,7 @@ export const ENRICHMENTS_EN: Record<ScenarioCode, ScenarioEnrichment> = {
         title: "Interactive step-by-step error recovery assistant",
         description:
           "Launch guided diagnostic drawer offering auto-checks (ping gateway, verify customer doc, switch tender).",
-        expectedBenefit: "Empowers store teams to solve frequent failures without calling IT.",
+        expectedBenefit: "Lets store teams solve frequent failures without calling IT.",
         limitation: "Higher engineering cost to maintain across external error variations.",
         userImpact: "Adds a few extra clicks under queue pressure.",
         operationalImpact: "Lowers helpdesk escalation.",
@@ -217,9 +217,9 @@ export const ENRICHMENTS_EN: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "pdv-qa-7",
       category: "loading_and_error",
-      title: "Loading & Error States — Controlled payment latency & non-destructive recovery",
+      title: "Loading & Error States: Controlled payment latency & non-destructive recovery",
       scenarioDescription:
-        "Tax gateway takes 2–4 seconds before succeeding or raising a recoverable validation failure.",
+        "Tax gateway takes 2 to 4 seconds before succeeding or raising a recoverable validation failure.",
       expectedUiState:
         "Submit button locks cleanly with clear processing copy; on failure, cart remains intact with actionable guidance.",
       givenWhenThen:
@@ -475,7 +475,7 @@ export const ENRICHMENTS_EN: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "inv-qa-7",
       category: "loading_and_error",
-      title: "Loading & Error States — Dense ledger skeleton & safe retry on transfer fail",
+      title: "Loading & Error States: Dense ledger skeleton & safe retry on transfer fail",
       scenarioDescription:
         "Opening SKU history with 500+ movements or experiencing API 500 on branch transfer submit.",
       expectedUiState:
@@ -579,7 +579,7 @@ export const ENRICHMENTS_EN: Record<ScenarioCode, ScenarioEnrichment> = {
       "crm-p3":
         "When logging takes more effort than messaging, context vanishes outside the product.",
       "crm-p4":
-        "High daily frequency and low implementation cost with strong leverage on follow-up consistency.",
+        "High daily frequency and low implementation cost, with a direct payoff in follow-up consistency.",
       "crm-p5":
         "Without transparent priority cues, reps burn peak hours on cold prospects.",
     },
@@ -733,7 +733,7 @@ export const ENRICHMENTS_EN: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "crm-qa-7",
       category: "loading_and_error",
-      title: "Loading & Error States — Kanban skeleton & optimistic rollback on move failure",
+      title: "Loading & Error States: Kanban skeleton & optimistic rollback on move failure",
       scenarioDescription:
         "Board loads 100+ filtered deals or stage transition API call returns timeout/500.",
       expectedUiState:

@@ -18,7 +18,7 @@ export interface ScenarioEnrichment {
 export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
   "DL-01": {
     domainDisclaimer:
-      "Hipóteses Didáticas (PDV & Fiscal): neste cenário, decisões sobre emissão fiscal, regras tributárias (NCM/CFOP) e operação em contingência são ilustrações didáticas para exercício de UX e arquitetura — sua aplicação em ambiente real exige validação tributária, contábil e jurídica especializada.",
+      "Hipóteses Didáticas (PDV & Fiscal): neste cenário, decisões sobre emissão fiscal, regras tributárias (NCM/CFOP) e operação em contingência são ilustrações didáticas para exercício de UX e arquitetura. Sua aplicação em ambiente real exige validação tributária, contábil e jurídica especializada.",
     asIsToBe: {
       asIsTitle: "Fluxo Atual (Síncrono Bloqueante)",
       asIsSubtitle: "Cada etapa aguarda resposta remota sequencial sem proteção contra queda ou erro legível.",
@@ -239,7 +239,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "pdv-qa-7",
       category: "loading_and_error",
-      title: "Carregamento & Erro — Latência visual controlada no fechamento e recuperação sem perda",
+      title: "Carregamento & Erro: Latência visual controlada no fechamento e recuperação sem perda",
       scenarioDescription:
         "Autorizador demora entre 2s e 4s antes de confirmar ou retornar erro recuperável na cobrança.",
       expectedUiState:
@@ -507,7 +507,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "inv-qa-7",
       category: "loading_and_error",
-      title: "Carregamento & Erro — Skeleton no extrato denso e fallback de erro ao gravar ajuste",
+      title: "Carregamento & Erro: Skeleton no extrato denso e fallback de erro ao gravar ajuste",
       scenarioDescription:
         "Consulta de SKU com 500+ movimentações carrega assincronamente ou falha ao salvar transferência.",
       expectedUiState:
@@ -775,7 +775,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "crm-qa-7",
       category: "loading_and_error",
-      title: "Carregamento & Erro — Skeleton de colunas no Kanban e fallback de drag-and-drop em falha de rede",
+      title: "Carregamento & Erro: Skeleton de colunas no Kanban e fallback de drag-and-drop em falha de rede",
       scenarioDescription:
         "Painel carrega 100+ oportunidades em filtros combinados ou falha requisição ao mover card entre estágios.",
       expectedUiState:

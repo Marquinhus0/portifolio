@@ -3,7 +3,7 @@ import { SkillCategory } from "@/types";
 export const skillsData: SkillCategory[] = [
   {
     category: "PRODUCT",
-    description: "Visão estratégica de produto, priorização orientada a impacto e desriscamento contínuo.",
+    description: "Visão de produto, priorização por impacto e validação contínua antes de desenvolver.",
     skills: [
       "Product Discovery",
       "Product Strategy",
@@ -28,7 +28,7 @@ export const skillsData: SkillCategory[] = [
   },
   {
     category: "DESIGN",
-    description: "Estruturação visual de alta fidelidade, design systems escaláveis e acessibilidade.",
+    description: "Estruturação visual de alta fidelidade, design systems reutilizáveis e acessibilidade.",
     skills: [
       "Figma",
       "Prototyping",
@@ -41,8 +41,10 @@ export const skillsData: SkillCategory[] = [
   },
   {
     category: "TECHNOLOGY",
-    description: "Fluência em arquiteturas técnicas, APIs, contratos de dados e diálogo com engenharia.",
+    description: "Base técnica separada entre prototipação em código, desenvolvimento web e integração/validação de contratos com engenharia.",
     skills: [
+      "React",
+      "TypeScript",
       "HTML",
       "CSS",
       "Vue.js",
@@ -50,17 +52,30 @@ export const skillsData: SkillCategory[] = [
       "Postman",
       "Technical Collaboration",
     ],
+    groups: [
+      {
+        label: "Prototipação em Código",
+        items: ["React", "TypeScript"],
+      },
+      {
+        label: "Desenvolvimento Web",
+        items: ["HTML", "CSS", "Vue.js"],
+      },
+      {
+        label: "Integração & Validação",
+        items: ["APIs", "Postman", "Technical Collaboration"],
+      },
+    ],
   },
   {
     category: "QUALITY",
-    description: "Garantia de consistência, testes funcionais de interface e mapeamento rigoroso de edge cases.",
+    description: "Validação funcional pré-deploy, critérios de aceite estruturados, casos de borda e testes de regressão junto à engenharia.",
     skills: [
+      "QA",
       "Functional Testing",
-      "UX Testing",
-      "Edge Cases",
       "Acceptance Criteria",
+      "Edge Cases",
       "Regression Testing",
-      "Quality Assurance",
     ],
   },
 ];

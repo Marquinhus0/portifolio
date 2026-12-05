@@ -80,8 +80,8 @@ export default function IntroStatement() {
             <CheckCircle2 className="w-4 h-4 text-[#13E1BC] shrink-0" />
             <span className="text-sm font-medium text-white tracking-tight">
               &ldquo;{isEn
-                ? "Connecting these four pillars keeps product decisions aligned across business rules, design, and engineering."
-                : "É conectando essas frentes que reduzo ruídos entre regras de negócio, design, engenharia e QA."}&rdquo;
+                ? "Connecting these four areas keeps business rules, design, and engineering aligned."
+                : "Conectar essas quatro frentes reduz o ruído entre regras de negócio, design, engenharia e QA."}&rdquo;
             </span>
           </div>
           <span className="text-[11px] text-neutral-400 uppercase tracking-wider shrink-0">

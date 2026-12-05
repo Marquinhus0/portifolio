@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Trajetória de Marcus Ritta em ERPs corporativos, 15+ implantações B2B na ALFA Software, abordagem de produto e tokens de Design System.",
   openGraph: {
-    title: "Sobre & Design System — Marcus Ritta",
+    title: "Sobre & Design System | Marcus Ritta",
     description:
       "Product Designer especializado em softwares transacionais de alta densidade, descoberta de produto e prototipação funcional.",
     images: ["/og-cover.jpg"],

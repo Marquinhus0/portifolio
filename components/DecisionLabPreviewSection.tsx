@@ -86,7 +86,7 @@ export default function DecisionLabPreviewSection() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                   <span className="text-neutral-400 uppercase tracking-wider">
-                    {scenario.code} — {scenario.originTag}
+                    {scenario.code} | {scenario.originTag}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#13E1BC]/15 border border-[#13E1BC]/40 text-[#13E1BC] rounded-sm">
                     <Sparkles className="w-3 h-3" />

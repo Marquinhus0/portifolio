@@ -129,8 +129,14 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
 export interface SkillCategory {
   category: string;
   description: string;
   skills: string[];
+  groups?: SkillGroup[];
 }

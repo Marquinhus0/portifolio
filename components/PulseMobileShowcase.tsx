@@ -8,54 +8,21 @@ import {
   Bookmark,
   MessageSquare,
   Repeat2,
-  Share2,
-  Check,
   Search,
-  Hash,
   Layers,
   Sparkles,
   Maximize2,
   Minimize2,
-  Sliders,
-  ChevronRight,
-  Send,
-  Eye,
   Bell,
   User,
-  ExternalLink,
   Smartphone,
-  Palette,
-  CheckCircle2,
-  TrendingUp,
   Grid,
   ShieldCheck,
-  Scale,
-  Copy,
-  Info,
   X,
   ArrowRight,
   ArrowLeft,
-  CornerDownRight,
-  Flame,
-  Radio,
-  FileText,
-  Clock,
-  Filter,
-  Calendar,
-  Building2,
-  Plus,
-  MoreVertical,
-  MoreHorizontal,
-  Volume2,
-  CheckSquare,
-  RotateCw,
   Zap,
-  Network,
-  GitBranch,
-  Split,
-  Target,
-  Workflow,
-  Crosshair,
+  Radio,
 } from "lucide-react";
 
 interface ScreenMeta {
@@ -64,247 +31,150 @@ interface ScreenMeta {
   name: string;
   category: string;
   image: string;
-  tagline: string;
-  description: string;
-  keyElements: string[];
-  designRationale: string;
-  systemTokens: {
-    typography: string;
-    surface: string;
-    border: string;
-  };
+  summary: string;
+  highlights: string[];
 }
 
 const SCREENS: ScreenMeta[] = [
   {
     id: "home_feed",
     number: "01",
-    name: "Feed Editorial Curado",
-    category: "Core Feed",
+    name: "Feed Principal",
+    category: "Leitura",
     image: "/projects/pulse/pulse_home_feed.png",
-    tagline: "EDITION 042 // CURATED — O sinal prevalece sobre o ruído",
-    description:
-      "O feed principal do PULSE abandona algoritmos de recomendação baseados em retenção passiva e cliques sensacionalistas. Organizado por edições temáticas ('Edition 042 // Curated'), oferece filtros horizontais instantâneos e postagens em formato de ensaio com enquetes táticas integradas.",
-    keyElements: [
-      "Ticker 'Live Feed' com pulso dinâmico e identificador de edição editorial",
-      "Pílulas horizontais de filtragem: All Signal, Communities, Discussions, Polls, Architecture, AI",
-      "Cartão de autor com citação explícita da comunidade (c/DesignEthics) e tópico (#GenerativeDesign)",
-      "Enquete interativa integrada ao fluxo sem redirecionamento para formulários externos",
+    summary:
+      "Feed limpo com filtros rápidos no topo para alternar entre comunidades, debates e enquetes sem sair da tela.",
+    highlights: [
+      "Filtros horizontais de 1 toque por tema",
+      "Cabeçalho claro mostrando comunidade e assunto",
+      "Enquetes votáveis direto no card",
     ],
-    designRationale:
-      "A hierarquia tipográfica liderada pela Space Grotesk estabelece peso e autoridade de publicação impressa, enquanto a Hanken Grotesk garante leitura confortável de parágrafos extensos sem fadiga visual.",
-    systemTokens: {
-      typography: "Space Grotesk (700/600) + Hanken Grotesk (400)",
-      surface: "Obsidian Canvas #050505 / Containers #111111",
-      border: "Hairline Subdued #2C2C2E (1px)",
-    },
   },
   {
     id: "discover_search",
     number: "02",
-    name: "Discovery & Matriz Temática",
-    category: "Discovery",
+    name: "Busca & Temas",
+    category: "Descoberta",
     image: "/projects/pulse/pulse_discover_search.png",
-    tagline: "Descoberta sem viés de popularidade viral",
-    description:
-      "Tela de exploração desenhada para mapear conhecimento emergente através de coleções selecionadas por curadores humanos e gráficos de tópicos afins, permitindo ao usuário navegar por conceitos em vez de seguir celebridades.",
-    keyElements: [
-      "Matriz de busca estruturada com autocompletar semântico de canais e conceitos",
-      "Coleções editoriais em destaque com capas de alto contraste",
-      "Seção de Tópicos em Frequência (#GenerativeDesign, #TypeArchitecture, #SystemsThinking)",
-      "Recomendação de novos nós com base no grafo de interesses ativo do usuário",
+    summary:
+      "Ajuda a encontrar conversas por assunto de interesse, sem depender de tópicos apelativos ou perfis famosos.",
+    highlights: [
+      "Busca rápida de temas e comunidades",
+      "Coleções organizadas por assunto",
+      "Sugestões ligadas ao que o usuário curte ler",
     ],
-    designRationale:
-      "Elimina listas de 'Trending Topics' focadas em controvérsias momentâneas. O discovery privilegia consistência temática e densidade de pesquisa.",
-    systemTokens: {
-      typography: "Space Grotesk (Titling) + Mono Labels",
-      surface: "Elevated Cards #1C1C1E",
-      border: "Hairline Subdued #232326",
-    },
   },
   {
     id: "community_page",
     number: "03",
-    name: "Hub de Comunidade",
-    category: "Community",
+    name: "Página de Comunidade",
+    category: "Comunidade",
     image: "/projects/pulse/pulse_community_page.png",
-    tagline: "Espaços delimitados por manifesto, regras e rituais",
-    description:
-      "Página da comunidade 'c/BrutalistForm' demonstrando a arquitetura de espaços autônomos dentro do PULSE. Inclui cabeçalho com número de membros ativos, manifesto comunitário fixado, diretrizes explícitas de convivência e subcanais temáticos.",
-    keyElements: [
-      "Identificador canônico com contagem de membros ativos e moderadores verificados",
-      "Manifesto da Comunidade fixado no topo com objetivos e tom de conversa esperado",
-      "Diretrizes claras de moderação para blindar o espaço contra spam e autopromoção",
-      "Segmentação por canais de discussão específicos (Discourse, Critique, Resources)",
+    summary:
+      "Espaço dedicado a cada tema com propósito claro, regras simples de convivência e subcanais organizados.",
+    highlights: [
+      "Resumo do objetivo da comunidade no topo",
+      "Regras visíveis para evitar spam",
+      "Divisão simples entre conversas, críticas e links",
     ],
-    designRationale:
-      "Comunidades não são meros grupos de mensagens; elas funcionam como publicações coletivas governadas por seus membros.",
-    systemTokens: {
-      typography: "Space Grotesk Display + Body-md Hanken",
-      surface: "Surface Low #161618",
-      border: "Hairline Contrast #2C2C2E",
-    },
   },
   {
     id: "post_detail",
     number: "04",
-    name: "Leitura Imersiva & Thread",
-    category: "Reading & Debate",
+    name: "Leitura & Conversa",
+    category: "Debate",
     image: "/projects/pulse/pulse_post_detail.png",
-    tagline: "Foco tipográfico profundo e debates aninhados",
-    description:
-      "A visualização de leitura imersiva transforma qualquer post em uma experiência editorial. O layout valoriza o tempo de leitura, citações de trechos e respostas encadeadas por guias visuais contínuas, sem interrupções de banners ou ruídos laterais.",
-    keyElements: [
-      "Abertura em corpo de texto generoso com entrelinha aberta para leitura reflexiva",
-      "Anotações marginais e citações diretas com recuo estilizado",
-      "Árvore de respostas aninhadas com conectores visuais lineares (Thread Branches)",
-      "Ações de interação calmas: Re-emitir sinal, Responder com argumento e Salvar na biblioteca",
+    summary:
+      "Tela focada em leitura confortável e respostas encadeadas, sem banners ou placares gigantes de curtidas.",
+    highlights: [
+      "Texto espaçado para leitura tranquila no celular",
+      "Respostas organizadas com linhas-guia claras",
+      "Botão rápido para salvar na pasta pessoal",
     ],
-    designRationale:
-      "Ao remover botões chamativos de 'like' e contadores de visualizações em tempo real, a interface desacelera a ansiedade do leitor e estimula respostas ponderadas.",
-    systemTokens: {
-      typography: "Hanken Grotesk 17px / 26px line-height",
-      surface: "Deep Canvas #050505",
-      border: "Guide Line #2C2C2E",
-    },
   },
   {
     id: "create_post",
     number: "05",
-    name: "Publicação com Vínculo Temático",
-    category: "Composer",
+    name: "Novo Post",
+    category: "Publicação",
     image: "/projects/pulse/pulse_create_post.png",
-    tagline: "Nenhum sinal é publicado no vazio",
-    description:
-      "O composer do PULSE introduz uma fricção positiva essencial: o autor é orientado a vincular obrigatoriamente sua publicação a uma Comunidade ou Tópico (#), escolher o formato do sinal (Ensaio, Discussão, Enquete, Link de Referência) e definir a síntese conceitual.",
-    keyElements: [
-      "Seletor obrigatório de Comunidade de destino ('Select Community / Channel')",
-      "Seletor de formato de sinal: Ensaio Longo, Debate Rápido, Enquete ou Referência",
-      "Área de redação com suporte nativo a títulos fortes e corpo markdown",
-      "Tagging temático estruturado com validação de relevância em tempo real",
+    summary:
+      "Ao escrever, a pessoa escolhe a comunidade e o assunto para o texto chegar a quem tem interesse.",
+    highlights: [
+      "Escolha simples da comunidade de destino",
+      "Seleção de formato (Texto, Pergunta, Enquete ou Link)",
+      "Marcação direta de tema (#Assunto)",
     ],
-    designRationale:
-      "A fricção construtiva educa o usuário a pensar na utilidade do que publica, evitando tweets soltos desprovidos de contexto ou valor compartilhado.",
-    systemTokens: {
-      typography: "Space Grotesk Input + Mono Helper",
-      surface: "Input Area #161618",
-      border: "Active Border #48484A",
-    },
   },
   {
     id: "onboarding_experience",
     number: "06",
-    name: "Onboarding de Interesses",
-    category: "Activation",
+    name: "Primeiro Acesso",
+    category: "Entrada",
     image: "/projects/pulse/pulse_onboarding_experience.png",
-    tagline: "Ativação Day-1 sem depender da agenda de contatos",
-    description:
-      "Experiência de primeiro acesso desenhada para mapear as afinidades intelectuais do usuário em menos de 60 segundos. O usuário seleciona ao menos 3 macro-interesses e nós temáticos para gerar um feed útil desde o primeiro segundo.",
-    keyElements: [
-      "Matriz de seleção de interesses com chips táteis de alto contraste",
-      "Indicador de progresso mínimo (Ex: 'Selecione pelo menos 3 tópicos')",
-      "Sugestões contextuais de comunidades de alta qualidade vinculadas aos temas escolhidos",
-      "CTA de transição direta para a primeira edição personalizada do feed",
+    summary:
+      "Em menos de 1 minuto, quem acabou de entrar escolhe 3 temas e já recebe um feed útil, mesmo sem seguir ninguém.",
+    highlights: [
+      "Botões rápidos para marcar interesses",
+      "Sugestão imediata de comunidades do tema",
+      "Resolve o problema do feed vazio no primeiro dia",
     ],
-    designRationale:
-      "Garante a ativação do usuário mesmo que ele não conheça ninguém na plataforma no primeiro dia, eliminando o problema do 'cold start' social.",
-    systemTokens: {
-      typography: "Space Grotesk Headline + Pill Badges",
-      surface: "Base Card #161618",
-      border: "Selection Pill #FFFFFF",
-    },
   },
   {
     id: "notifications_hub",
     number: "07",
-    name: "Central de Sinais & Notificações",
-    category: "Activity",
+    name: "Notificações",
+    category: "Avisos",
     image: "/projects/pulse/pulse_notifications_hub.png",
-    tagline: "Apenas notificações de alto valor sem ruído de vaidade",
-    description:
-      "Hub de notificações saneado que agrupa respostas substanciais a ensaios, convites para debates de comunidades e sínteses semanais de leitura. Notificações superficiais de 'alguém visualizou seu perfil' ou curtidas em lote são descartadas.",
-    keyElements: [
-      "Abas de filtro: Todos os Sinais, Menções em Debates, Atualizações de Comunidades",
-      "Trecho contextual da resposta exibido diretamente na notificação para leitura rápida",
-      "Agrupamento inteligente por linha de discussão para evitar spam de alertas",
-      "Marcação rápida de lido e arquivamento com gesto de swipe",
+    summary:
+      "Mostra apenas o que importa: respostas às suas conversas e avisos das comunidades que você acompanha.",
+    highlights: [
+      "Filtro rápido entre menções e comunidades",
+      "Prévia da resposta direto no aviso",
+      "Sem alertas insistentes para prender atenção",
     ],
-    designRationale:
-      "Respeito ao tempo e atenção do usuário (*Calm Design*). Notificações são tratadas como correspondências importantes, não como gatilhos de dopamina.",
-    systemTokens: {
-      typography: "Space Grotesk Micro + Body Hanken",
-      surface: "Row Container #111111",
-      border: "Separator Hairline #232326",
-    },
   },
   {
     id: "saved_library",
     number: "08",
-    name: "Biblioteca & Leituras Salvas",
-    category: "Archive",
+    name: "Itens Salvos",
+    category: "Biblioteca",
     image: "/projects/pulse/pulse_saved_library.png",
-    tagline: "Seu repositório pessoal de referências e ensaios",
-    description:
-      "A biblioteca do PULSE funciona como uma ferramenta de curadoria e pesquisa. Os usuários organizam publicações salvas em coleções temáticas com notas pessoais, estimativa de tempo de leitura e suporte a leitura offline.",
-    keyElements: [
-      "Coleções personalizadas ('Design Systems', 'AI Ethics', 'Architecture Manifestos')",
-      "Indicador de progresso de leitura em ensaios longos ('5 min restantes')",
-      "Filtros por formato: Apenas Textos, Apenas Enquetes, Referências Bibliográficas",
-      "Exportação facilitada de notas e citações em Markdown",
+    summary:
+      "Guarda textos e discussões favoritas em pastas por assunto, mostrando o tempo estimado de leitura.",
+    highlights: [
+      "Pastas simples organizadas por tema",
+      "Indicação rápida de tempo de leitura",
+      "Fácil de retomar textos mais longos depois",
     ],
-    designRationale:
-      "Transforma o consumo efêmero de redes sociais em um ativo intelectual duradouro para estudos e projetos de longo prazo.",
-    systemTokens: {
-      typography: "Space Grotesk Titles + Meta Labels",
-      surface: "Library Cards #1C1C1E",
-      border: "Subtle Hairline #2C2C2E",
-    },
   },
   {
     id: "user_profile",
     number: "09",
-    name: "Perfil do Criador / Curador",
-    category: "Identity",
+    name: "Perfil",
+    category: "Perfil",
     image: "/projects/pulse/pulse_user_profile.png",
-    tagline: "Repertório intelectual no lugar de métricas de vaidade",
-    description:
-      "O perfil no PULSE reflete a produção de conhecimento e o histórico de curadoria do membro. No lugar de contadores gigantescos de seguidores, destaca os tópicos mais aprofundados pelo autor, ensaios publicados e comunidades em que atua.",
-    keyElements: [
-      "Cabeçalho editorial com biografia reflexiva e links para pesquisas externas",
-      "Métricas focadas em contribuição: Sinais Emitidos, Coleções Criadas e Debates Moderados",
-      "Nuvem de Afinidades Temáticas mostrando os tópicos em que o autor possui maior densidade",
-      "Abas de conteúdo: Ensaios, Discussões Ativas, Respostas e Coleções Públicas",
+    summary:
+      "Destaca sobre quais temas a pessoa escreve e participa, em vez de focar apenas no número de seguidores.",
+    highlights: [
+      "Bio direta com principais assuntos de interesse",
+      "Histórico de textos, respostas e pastas públicas",
+      "Comunidades em que participa ativamente",
     ],
-    designRationale:
-      "Redefine o conceito de autoridade digital: ela advém da consistência das reflexões compartilhadas e não da quantidade de seguidores acumulados.",
-    systemTokens: {
-      typography: "Space Grotesk Display + Metadata Mono",
-      surface: "Profile Slate #131313",
-      border: "Editorial Frame #2C2C2E",
-    },
   },
   {
     id: "empty_error_states",
     number: "10",
-    name: "Estados de Borda & Resiliência",
-    category: "System States",
+    name: "Vazio & Sem Rede",
+    category: "Estados",
     image: "/projects/pulse/pulse_empty_error_states.png",
-    tagline: "Resiliência visual e feedback claro nas bordas do sistema",
-    description:
-      "Design de estados de exceção garantindo que o usuário nunca encontre telas em branco confusas. Apresenta o tratamento para canais sem sinal recente ('No signal in this frequency') e interrupções de conexão de rede com orientação humana e recuperação em 1 toque.",
-    keyElements: [
-      "Empty state temático com ilustração minimalista e sugestões de exploração",
-      "Error state com diagnóstico transparente da falha de conexão",
-      "Botão de ação de alta visibilidade ('Reconectar ao Sinal')",
-      "Tom de voz editorial consistente mesmo em momentos de falha técnica",
+    summary:
+      "Telas claras para quando um filtro ainda não tem publicações ou a conexão do celular cai.",
+    highlights: [
+      "Mensagem simples explicando o que aconteceu",
+      "Sugestão de temas próximos quando vazio",
+      "Botão visível para tentar reconectar em 1 toque",
     ],
-    designRationale:
-      "Product Designers seniores projetam para o erro tanto quanto para o caminho feliz. A transparência na falha constrói confiança com o usuário.",
-    systemTokens: {
-      typography: "Space Grotesk Status + Mono Help",
-      surface: "Alert Canvas #161618",
-      border: "Error Border #444748",
-    },
   },
 ];
 
@@ -315,23 +185,12 @@ export default function PulseMobileShowcase() {
   );
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
-  // Deep-Dive Explorations State
-  const [selectedPersona, setSelectedPersona] = useState<"lara" | "rodrigo">(
-    "lara"
-  );
-  const [selectedAnatomy, setSelectedAnatomy] = useState<"essay" | "composer">(
-    "essay"
-  );
-  const [selectedGraphNode, setSelectedGraphNode] = useState<
-    "pessoas" | "comunidades" | "interesses" | "topicos" | "eventos"
-  >("comunidades");
-
   // Inspector Overlays
   const [showGridOverlay, setShowGridOverlay] = useState(false);
   const [showContrastAudit, setShowContrastAudit] = useState(false);
 
-  // Feed State
-  const [feedFilter, setFeedFilter] = useState("All Signal");
+  // Simulator Interactive State
+  const [feedFilter, setFeedFilter] = useState("Todos");
   const [pollVoted, setPollVoted] = useState<number | null>(null);
   const [pollVotes, setPollVotes] = useState([54, 31, 15]);
   const [bookmarked, setBookmarked] = useState(false);
@@ -339,42 +198,21 @@ export default function PulseMobileShowcase() {
   const [pulsedCount, setPulsedCount] = useState(142);
   const [isPulsed, setIsPulsed] = useState(false);
 
-  // Onboarding State
   const [onboardingSelectedTopics, setOnboardingSelectedTopics] = useState<
     string[]
-  >([
-    "Architecture & Brutalism",
-    "Generative Systems",
-    "Typography & Print",
-    "Sound Design & Ambient",
-  ]);
+  >(["Design Systems", "Arquitetura", "Tipografia", "Inteligência Artificial"]);
   const [joinedCommunities, setJoinedCommunities] = useState<string[]>([
-    "c/brutalism-core",
-    "c/generative-lab",
+    "c/BrutalistForm",
   ]);
-
-  // Composer Form State
-  const [composerCommunity, setComposerCommunity] = useState("c/DesignEthics");
-  const [composerTopic, setComposerTopic] = useState("#GenerativeDesign");
   const [composerTitle, setComposerTitle] = useState("");
   const [composerBody, setComposerBody] = useState("");
-  const [composerFormat, setComposerFormat] = useState("Text");
-  const [crossPostActive, setCrossPostActive] = useState(true);
-  const [communityNotifsActive, setCommunityNotifsActive] = useState(false);
-
-  // Toast State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  // Strategy Comparison Matrix State
-  const [comparisonMode, setComparisonMode] = useState<"pulse" | "traditional">(
-    "pulse"
-  );
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage(null);
-    }, 3200);
+    }, 2500);
   };
 
   const selectedScreen =
@@ -386,18 +224,18 @@ export default function PulseMobileShowcase() {
     const updated = [...pollVotes];
     updated[optionIndex] += 1;
     setPollVotes(updated);
-    showToast("Voto anônimo computado com sucesso no nó.");
+    showToast("Voto registrado na enquete.");
   };
 
   const handlePulseToggle = () => {
     if (!isPulsed) {
       setPulsedCount(pulsedCount + 1);
       setIsPulsed(true);
-      showToast("Sinal amplificado com sucesso (+1).");
+      showToast("Recomendação adicionada.");
     } else {
       setPulsedCount(pulsedCount - 1);
       setIsPulsed(false);
-      showToast("Amplificação removida.");
+      showToast("Recomendação removida.");
     }
   };
 
@@ -414,70 +252,61 @@ export default function PulseMobileShowcase() {
   const handleToggleCommunity = (name: string) => {
     if (joinedCommunities.includes(name)) {
       setJoinedCommunities(joinedCommunities.filter((c) => c !== name));
-      showToast(`Deixou de sintonizar ${name}`);
+      showToast(`Você saiu de ${name}`);
     } else {
       setJoinedCommunities([...joinedCommunities, name]);
-      showToast(`Sintonizado em ${name}`);
+      showToast(`Você entrou em ${name}`);
     }
   };
 
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
-    showToast(`✓ Sinal publicado com sucesso em ${composerCommunity}`);
+    showToast("✓ Publicação enviada para c/DesignEthics");
+    setComposerTitle("");
+    setComposerBody("");
     setSelectedScreenId("home_feed");
   };
 
   const jumpToSimulatorScreen = (screenId: string) => {
     setSelectedScreenId(screenId);
     setViewMode("simulator");
-    showToast(`Simulador sincronizado com Tela: ${screenId}`);
   };
 
   return (
-    <div className="border border-surface-border bg-neutral-950 p-6 sm:p-10 space-y-12">
-      {/* Header Controller */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-neutral-800 pb-8">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-widest text-white font-semibold">
-              PULSE // Mobile Interface System
-            </span>
-            <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-900 border border-neutral-700 text-neutral-300 rounded">
-              10 Telas Projetadas
-            </span>
-            <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-900 border border-neutral-800 text-neutral-400 rounded hidden sm:inline-block">
-              Simulador Multi-Fluxo &amp; Bento Grid
+    <div className="border border-neutral-800 bg-[#0A0A0B] rounded-lg p-5 sm:p-8 space-y-8 text-white shadow-xl">
+      {/* Top Bar Controls */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-neutral-800 pb-6">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#13E1BC]" />
+            <span className="font-mono text-xs uppercase tracking-wider text-white font-semibold">
+              PULSE Mobile • 10 Telas Interativas
             </span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
-            Design System &ldquo;Monochrome Editorial Social&rdquo;
-          </h3>
-          <p className="text-xs sm:text-sm text-neutral-400 font-mono max-w-2xl leading-relaxed">
-            Exploração de telas mobile com estética monocromática refinada, tipografia editorial (Space Grotesk + Hanken Grotesk) e arquitetura centrada em comunidades e interesses sem algoritmos apelativos.
+          <p className="text-xs text-neutral-400">
+            Alterne entre as telas prontas em alta definição, o simulador clicável ou a grade completa.
           </p>
         </div>
 
-        {/* View Mode Toggle (3 Modes: Render, Simulator, Grid) */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-neutral-900/90 p-1.5 border border-neutral-800 rounded-lg">
+          <div className="flex items-center gap-1 bg-neutral-900 p-1 border border-neutral-800 rounded-md">
             <button
               onClick={() => setViewMode("render")}
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono rounded-md transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded transition-all cursor-pointer ${
                 viewMode === "render"
-                  ? "bg-white text-black font-semibold shadow-sm"
+                  ? "bg-white text-black font-semibold"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
-              <span>Alta Resolução</span>
+              <span>Telas HD</span>
             </button>
 
             <button
               onClick={() => setViewMode("simulator")}
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono rounded-md transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded transition-all cursor-pointer ${
                 viewMode === "simulator"
-                  ? "bg-white text-black font-semibold shadow-sm"
+                  ? "bg-white text-black font-semibold"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
@@ -487,27 +316,26 @@ export default function PulseMobileShowcase() {
 
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-mono rounded-md transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded transition-all cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-white text-black font-semibold shadow-sm"
+                  ? "bg-white text-black font-semibold"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              <span>Grid 10 Telas</span>
+              <span>Ver as 10</span>
             </button>
           </div>
 
-          {/* Quick Inspector Badges */}
-          <div className="flex items-center gap-1.5 bg-neutral-900/80 p-1.5 border border-neutral-800 rounded-lg text-xs font-mono">
+          <div className="flex items-center gap-1 bg-neutral-900 p-1 border border-neutral-800 rounded-md text-xs font-mono">
             <button
               onClick={() => setShowGridOverlay(!showGridOverlay)}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded transition-colors cursor-pointer ${
                 showGridOverlay
-                  ? "bg-neutral-800 text-white border border-neutral-600 font-semibold"
+                  ? "bg-neutral-800 text-white font-semibold"
                   : "text-neutral-400 hover:text-neutral-200"
               }`}
-              title="Ativar sobreposição de grelha 8pt e caixas de toque 44px"
+              title="Mostrar guia de espaçamento 8pt"
             >
               <Grid className="w-3.5 h-3.5" />
               <span>Grid 8pt</span>
@@ -515,28 +343,26 @@ export default function PulseMobileShowcase() {
 
             <button
               onClick={() => setShowContrastAudit(!showContrastAudit)}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded transition-colors cursor-pointer ${
                 showContrastAudit
-                  ? "bg-neutral-800 text-white border border-neutral-600 font-semibold"
+                  ? "bg-neutral-800 text-white font-semibold"
                   : "text-neutral-400 hover:text-neutral-200"
               }`}
-              title="Auditoria de Contraste WCAG AAA"
+              title="Mostrar contraste WCAG AAA"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>WCAG AAA</span>
+              <span>Contraste</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Screen Selection Carousel / Matrix */}
-      <div className="space-y-3">
+      {/* 10-Screen Selector Strip */}
+      <div className="space-y-2.5">
         <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-          <span className="uppercase tracking-wider">
-            Selecione uma das 10 Telas do Sistema:
-          </span>
-          <span className="text-white">
-            {selectedScreen.number} / 10 — {selectedScreen.name}
+          <span>Escolha uma tela:</span>
+          <span className="text-white font-semibold">
+            {selectedScreen.number}/10: {selectedScreen.name}
           </span>
         </div>
 
@@ -547,9 +373,9 @@ export default function PulseMobileShowcase() {
               <button
                 key={screen.id}
                 onClick={() => setSelectedScreenId(screen.id)}
-                className={`p-2.5 text-left border rounded-lg transition-all flex flex-col justify-between gap-1.5 ${
+                className={`p-2.5 text-left border rounded-md transition-all flex flex-col justify-between gap-1 cursor-pointer ${
                   isSelected
-                    ? "border-white bg-neutral-900 text-white shadow-[0_0_20px_-5px_rgba(255,255,255,0.2)]"
+                    ? "border-white bg-neutral-900 text-white"
                     : "border-neutral-800 bg-neutral-950/60 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
                 }`}
               >
@@ -558,11 +384,11 @@ export default function PulseMobileShowcase() {
                     {screen.number}
                   </span>
                   {isSelected && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#13E1BC]" />
                   )}
                 </div>
                 <div className="text-[11px] font-medium truncate leading-tight">
-                  {screen.name.split(" ")[0]}
+                  {screen.name}
                 </div>
                 <span className="text-[9px] font-mono text-neutral-500 uppercase truncate">
                   {screen.category}
@@ -573,104 +399,82 @@ export default function PulseMobileShowcase() {
         </div>
       </div>
 
-      {/* MODE 1 & 2: PHONE STAGE + SCREEN DETAILS (When NOT in Grid Mode) */}
+      {/* Main Stage: Phone + Concise Screen Card OR 10-Screen Grid */}
       {viewMode !== "grid" ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Mobile Device Frame */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Mobile Phone Frame */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="w-full max-w-[380px] rounded-[48px] border-[8px] border-neutral-800 bg-black p-3.5 shadow-[0_0_60px_-15px_rgba(255,255,255,0.15)] ring-1 ring-neutral-700 relative overflow-hidden">
-              {/* Dynamic Island / Speaker Pill */}
-              <div className="w-28 h-4 bg-neutral-900 rounded-full mx-auto mb-3 flex items-center justify-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-neutral-950 border border-neutral-800 mr-2" />
-                <div className="w-2 h-2 rounded-full bg-neutral-950 border border-neutral-800" />
-              </div>
+            <div className="w-full max-w-[360px] rounded-[44px] border-[7px] border-neutral-800 bg-black p-3 shadow-2xl ring-1 ring-neutral-700 relative overflow-hidden">
+              <div className="w-24 h-3.5 bg-neutral-900 rounded-full mx-auto mb-2.5" />
 
-              {/* View Mode: High-Res Render of Screen */}
               {viewMode === "render" && (
-                <div className="relative aspect-[9/19.5] w-full rounded-[30px] overflow-hidden bg-neutral-950 border border-neutral-900 group">
+                <div className="relative aspect-[9/19.5] w-full rounded-[28px] overflow-hidden bg-neutral-950 border border-neutral-900 group">
                   <Image
                     src={selectedScreen.image}
                     alt={selectedScreen.name}
                     fill
                     className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                    sizes="(max-width: 640px) 100vw, 380px"
+                    sizes="(max-width: 640px) 100vw, 360px"
                     priority
                   />
 
-                  {/* Grid Overlay if toggled */}
                   {showGridOverlay && (
                     <div className="absolute inset-0 pointer-events-none z-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:8px_8px]">
-                      <div className="absolute top-4 left-4 px-2 py-0.5 bg-black/80 border border-neutral-700 text-[9px] font-mono text-neutral-300 rounded">
-                        8pt Baseline System
+                      <div className="absolute top-3 left-3 px-2 py-0.5 bg-black/80 border border-neutral-700 text-[9px] font-mono text-neutral-300 rounded">
+                        Grid 8pt
                       </div>
                     </div>
                   )}
 
-                  {/* Contrast Badges if toggled */}
                   {showContrastAudit && (
                     <div className="absolute inset-0 pointer-events-none z-20 p-4 flex flex-col justify-between">
-                      <span className="self-end px-1.5 py-0.5 bg-white text-black font-mono text-[9px] font-bold rounded shadow">
+                      <span className="self-end px-2 py-0.5 bg-white text-black font-mono text-[9px] font-bold rounded shadow">
                         21:1 (AAA)
                       </span>
-                      <span className="self-start px-1.5 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-200 font-mono text-[9px] rounded shadow">
+                      <span className="self-start px-2 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-200 font-mono text-[9px] rounded shadow">
                         14.6:1 (AAA)
                       </span>
                     </div>
                   )}
 
-                  {/* Hover overlay to expand */}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <button
                       onClick={() => setFullscreenImage(selectedScreen.image)}
-                      className="px-4 py-2 bg-white text-black text-xs font-mono font-medium rounded-full shadow-lg flex items-center gap-2 hover:bg-neutral-200 transition-colors"
+                      className="px-4 py-2 bg-white text-black text-xs font-mono font-semibold rounded-full shadow-lg flex items-center gap-2 hover:bg-neutral-200 transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
-                      <span>Expandir Tela</span>
+                      <span>Ampliar Tela</span>
                     </button>
-                  </div>
-
-                  {/* Bottom screen badge */}
-                  <div className="absolute bottom-2 inset-x-2 bg-black/80 backdrop-blur-md border border-neutral-800/80 px-3 py-1.5 rounded-full flex items-center justify-between text-[10px] font-mono text-neutral-300">
-                    <span className="truncate">{selectedScreen.name}</span>
-                    <span className="text-neutral-500 uppercase">
-                      {selectedScreen.number}/10
-                    </span>
                   </div>
                 </div>
               )}
 
-              {/* View Mode: Interactive Live React Simulator Rendering Exact Screen */}
               {viewMode === "simulator" && (
-                <div className="relative aspect-[9/19.5] w-full rounded-[30px] overflow-hidden bg-[#0e0e0e] text-[#e5e2e1] border border-neutral-800 flex flex-col font-sans select-none">
-                  {/* Grid Overlay inside Simulator if toggled */}
+                <div className="relative aspect-[9/19.5] w-full rounded-[28px] overflow-hidden bg-[#0e0e0e] text-[#e5e2e1] border border-neutral-800 flex flex-col font-sans select-none">
                   {showGridOverlay && (
                     <div className="absolute inset-0 pointer-events-none z-30 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:8px_8px]" />
                   )}
 
-                  {/* Toast message in Simulator */}
                   {toastMessage && (
-                    <div className="absolute top-12 inset-x-3 z-40 bg-neutral-900 border border-white/30 text-white text-[10px] font-mono p-2 rounded shadow-xl flex items-center justify-between animate-in fade-in slide-in-from-top-2">
+                    <div className="absolute top-12 inset-x-3 z-40 bg-neutral-900 border border-white/30 text-white text-[10px] font-mono p-2 rounded shadow-xl flex items-center justify-between">
                       <span className="truncate pr-2">{toastMessage}</span>
                       <button
                         onClick={() => setToastMessage(null)}
-                        className="text-neutral-400 hover:text-white"
+                        className="text-neutral-400 hover:text-white cursor-pointer"
                       >
                         <X className="w-3 h-3" />
                       </button>
                     </div>
                   )}
 
-                  {/* DYNAMIC SCREEN CONTENT IN SIMULATOR */}
                   <div className="flex-1 overflow-y-auto no-scrollbar flex flex-col">
-                    {/* SCREEN 01: HOME FEED */}
+                    {/* 01: FEED */}
                     {selectedScreenId === "home_feed" && (
                       <div className="flex-1 flex flex-col">
                         <div className="px-4 py-3 border-b border-[#2C2C2E] bg-[#131313] flex items-center justify-between shrink-0">
                           <button
-                            onClick={() =>
-                              setSelectedScreenId("discover_search")
-                            }
-                            className="text-neutral-400 hover:text-white"
+                            onClick={() => setSelectedScreenId("discover_search")}
+                            className="text-neutral-400 hover:text-white cursor-pointer"
                           >
                             <Search className="w-4 h-4" />
                           </button>
@@ -679,322 +483,229 @@ export default function PulseMobileShowcase() {
                           </span>
                           <div className="flex items-center gap-2">
                             <button
-                              onClick={() =>
-                                setSelectedScreenId("notifications_hub")
-                              }
-                              className="relative text-neutral-400 hover:text-white"
+                              onClick={() => setSelectedScreenId("notifications_hub")}
+                              className="relative text-neutral-400 hover:text-white cursor-pointer"
                             >
                               <Bell className="w-4 h-4" />
-                              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-white" />
+                              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#13E1BC]" />
                             </button>
-                            <div
+                            <button
                               onClick={() => setSelectedScreenId("user_profile")}
-                              className="w-5 h-5 rounded-full bg-neutral-800 border border-neutral-700 overflow-hidden cursor-pointer"
+                              className="w-5 h-5 rounded-full bg-neutral-800 border border-neutral-700 text-[9px] text-white font-mono font-bold cursor-pointer"
                             >
-                              <div className="w-full h-full flex items-center justify-center text-[9px] text-white font-mono font-bold">
-                                KV
-                              </div>
-                            </div>
+                              KV
+                            </button>
                           </div>
                         </div>
 
                         <div className="p-3 space-y-3 flex-1">
-                          <div className="flex items-center justify-between text-[10px] font-mono border-b border-[#2C2C2E] pb-1 text-neutral-400">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                              <span className="text-white uppercase font-semibold">
-                                Live Feed
-                              </span>
-                            </div>
-                            <span>EDITION 042 // CURATED</span>
-                          </div>
-
                           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-[11px] font-mono">
-                            {[
-                              "All Signal",
-                              "Communities",
-                              "Discussions",
-                              "Polls",
-                              "Architecture",
-                              "AI Systems",
-                            ].map((cat) => (
-                              <button
-                                key={cat}
-                                onClick={() => setFeedFilter(cat)}
-                                className={`px-2.5 py-1 rounded whitespace-nowrap transition-colors ${
-                                  feedFilter === cat
-                                    ? "bg-white text-black font-semibold"
-                                    : "bg-[#1c1b1b] border border-[#2C2C2E] text-neutral-400 hover:text-white"
-                                }`}
-                              >
-                                {cat}
-                              </button>
-                            ))}
+                            {["Todos", "Comunidades", "Debates", "Enquetes"].map(
+                              (cat) => (
+                                <button
+                                  key={cat}
+                                  onClick={() => setFeedFilter(cat)}
+                                  className={`px-2.5 py-1 rounded whitespace-nowrap transition-colors cursor-pointer ${
+                                    feedFilter === cat
+                                      ? "bg-white text-black font-semibold"
+                                      : "bg-[#1c1b1b] border border-[#2C2C2E] text-neutral-400 hover:text-white"
+                                  }`}
+                                >
+                                  {cat}
+                                </button>
+                              )
+                            )}
                           </div>
 
-                          {/* Post 1 */}
-                          {(feedFilter === "All Signal" ||
-                            feedFilter === "Communities" ||
-                            feedFilter === "Discussions" ||
-                            feedFilter === "AI Systems") && (
-                          <div className="p-3 bg-[#161618] border border-[#2C2C2E] rounded-xl space-y-2.5">
-                            <div className="flex items-start justify-between">
-                              <div className="flex items-center gap-2">
-                                <div className="w-7 h-7 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-[10px] text-white font-mono font-bold">
-                                  MV
-                                </div>
+                          {(feedFilter === "Todos" ||
+                            feedFilter === "Comunidades" ||
+                            feedFilter === "Debates") && (
+                            <div className="p-3 bg-[#161618] border border-[#2C2C2E] rounded-xl space-y-2.5">
+                              <div className="flex items-start justify-between">
                                 <div>
-                                  <div className="flex items-center gap-1 text-[11px]">
-                                    <span className="font-semibold text-white">
-                                      Marcus Vance
-                                    </span>
-                                    <span className="text-neutral-500 font-mono text-[10px]">
-                                      @mvance
-                                    </span>
+                                  <div className="text-[11px] font-semibold text-white">
+                                    Marcus Vance
                                   </div>
                                   <div className="text-[10px] font-mono text-neutral-400">
-                                    c/DesignEthics in #GenerativeDesign
+                                    c/DesignEthics · #DesignSystems
                                   </div>
                                 </div>
+                                <span className="text-[10px] font-mono text-neutral-500">
+                                  24m
+                                </span>
                               </div>
-                              <span className="text-[10px] font-mono text-neutral-500">
-                                24m
-                              </span>
-                            </div>
 
-                            <h4
-                              onClick={() => setSelectedScreenId("post_detail")}
-                              className="text-xs font-semibold text-white leading-snug hover:underline cursor-pointer"
-                            >
-                              Are we losing the tactile grain in computational art?
-                            </h4>
-
-                            <p className="text-[11px] text-neutral-300 leading-relaxed font-light">
-                              Why the return to monochromatic physical print holds lessons for digital canvas tools. Vector engines eliminate friction.
-                            </p>
-
-                            <div className="pt-2 border-t border-[#2C2C2E] flex items-center justify-between text-neutral-400 text-[10px] font-mono">
-                              <div className="flex items-center gap-3">
-                                <button
-                                  onClick={() => setReposted(!reposted)}
-                                  className={`flex items-center gap-1 ${
-                                    reposted ? "text-white font-bold" : "hover:text-white"
-                                  }`}
-                                >
-                                  <Repeat2 className="w-3.5 h-3.5" />
-                                  <span>{reposted ? "Sinal amplificado" : "Re-emitir"}</span>
-                                </button>
-                                <button
-                                  onClick={() =>
-                                    setSelectedScreenId("post_detail")
-                                  }
-                                  className="flex items-center gap-1 hover:text-white"
-                                >
-                                  <MessageSquare className="w-3.5 h-3.5" />
-                                  <span>38 debates</span>
-                                </button>
-                              </div>
-                              <button
-                                onClick={() => setBookmarked(!bookmarked)}
-                                className={bookmarked ? "text-white" : ""}
-                                aria-label="Salvar na biblioteca"
+                              <h4
+                                onClick={() => setSelectedScreenId("post_detail")}
+                                className="text-xs font-semibold text-white leading-snug hover:underline cursor-pointer"
                               >
-                                <Bookmark
-                                  className={`w-3.5 h-3.5 ${
-                                    bookmarked ? "fill-white" : ""
-                                  }`}
-                                />
-                              </button>
-                            </div>
-                          </div>
-                          )}
+                                Como manter consistência visual sem engessar o time?
+                              </h4>
 
-                          {/* Post 2: Poll */}
-                          {(feedFilter === "All Signal" ||
-                            feedFilter === "Polls" ||
-                            feedFilter === "Communities" ||
-                            feedFilter === "Architecture") && (
-                          <div className="p-3 bg-[#161618] border border-[#2C2C2E] rounded-xl space-y-2">
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="font-semibold text-white">
-                                Elena Rostova · c/SoundSynthesis
-                              </span>
-                              <span className="text-[10px] font-mono px-1.5 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-300 rounded">
-                                ENQUETE
-                              </span>
-                            </div>
-                            <p className="text-xs text-white font-medium">
-                              Primary monitoring environment when scoring long-form ambient soundscapes:
-                            </p>
-                            <div className="space-y-1.5 text-[11px] font-mono">
-                              {[
-                                "Studio Open-Back Headphones",
-                                "Nearfield Linear Monitors",
-                                "Spatial Audio Binaural",
-                              ].map((opt, idx) => {
-                                const total = pollVotes.reduce(
-                                  (a, b) => a + b,
-                                  0
-                                );
-                                const pct = Math.round(
-                                  (pollVotes[idx] / total) * 100
-                                );
-                                const isChosen = pollVoted === idx;
-                                return (
+                              <p className="text-[11px] text-neutral-300 leading-relaxed">
+                                Um bom Design System acelera decisões repetitivas e deixa tempo livre para resolver problemas reais do usuário.
+                              </p>
+
+                              <div className="pt-2 border-t border-[#2C2C2E] flex items-center justify-between text-neutral-400 text-[10px] font-mono">
+                                <div className="flex items-center gap-3">
                                   <button
-                                    key={idx}
-                                    onClick={() => handlePollVote(idx)}
-                                    className={`w-full text-left p-2 rounded border relative overflow-hidden transition-all ${
-                                      isChosen
-                                        ? "border-white bg-neutral-900 text-white font-bold"
-                                        : "border-[#2C2C2E] bg-neutral-900/40 text-neutral-300"
+                                    onClick={() => setReposted(!reposted)}
+                                    className={`flex items-center gap-1 cursor-pointer ${
+                                      reposted ? "text-white font-bold" : "hover:text-white"
                                     }`}
                                   >
-                                    {pollVoted !== null && (
-                                      <div
-                                        className="absolute inset-y-0 left-0 bg-neutral-800/80 -z-0"
-                                        style={{ width: `${pct}%` }}
-                                      />
-                                    )}
-                                    <div className="relative z-10 flex items-center justify-between">
-                                      <span className="truncate pr-2">
-                                        {opt}
-                                      </span>
-                                      <span className="font-mono text-[10px] text-white">
-                                        {pct}%
-                                      </span>
-                                    </div>
+                                    <Repeat2 className="w-3.5 h-3.5" />
+                                    <span>{reposted ? "Compartilhado" : "Compartilhar"}</span>
                                   </button>
-                                );
-                              })}
+                                  <button
+                                    onClick={() => setSelectedScreenId("post_detail")}
+                                    className="flex items-center gap-1 hover:text-white cursor-pointer"
+                                  >
+                                    <MessageSquare className="w-3.5 h-3.5" />
+                                    <span>38 respostas</span>
+                                  </button>
+                                </div>
+                                <button
+                                  onClick={() => setBookmarked(!bookmarked)}
+                                  className="cursor-pointer"
+                                  aria-label="Salvar post"
+                                >
+                                  <Bookmark
+                                    className={`w-3.5 h-3.5 ${
+                                      bookmarked ? "fill-white text-white" : ""
+                                    }`}
+                                  />
+                                </button>
+                              </div>
                             </div>
-                          </div>
+                          )}
+
+                          {(feedFilter === "Todos" || feedFilter === "Enquetes") && (
+                            <div className="p-3 bg-[#161618] border border-[#2C2C2E] rounded-xl space-y-2">
+                              <div className="flex items-center justify-between text-[11px]">
+                                <span className="font-semibold text-white">
+                                  Elena · c/ProductOps
+                                </span>
+                                <span className="text-[9px] font-mono px-1.5 py-0.5 bg-neutral-900 border border-neutral-700 text-neutral-300 rounded">
+                                  ENQUETE
+                                </span>
+                              </div>
+                              <p className="text-xs text-white font-medium">
+                                O que mais ajuda no alinhamento com engenharia?
+                              </p>
+                              <div className="space-y-1.5 text-[11px] font-mono">
+                                {[
+                                  "Protótipo navegável",
+                                  "Critérios de aceite claros",
+                                  "Revisão rápida juntos",
+                                ].map((opt, idx) => {
+                                  const total = pollVotes.reduce((a, b) => a + b, 0);
+                                  const pct = Math.round((pollVotes[idx] / total) * 100);
+                                  const isChosen = pollVoted === idx;
+                                  return (
+                                    <button
+                                      key={idx}
+                                      onClick={() => handlePollVote(idx)}
+                                      className={`w-full text-left p-2 rounded border relative overflow-hidden transition-all cursor-pointer ${
+                                        isChosen
+                                          ? "border-white bg-neutral-900 text-white font-bold"
+                                          : "border-[#2C2C2E] bg-neutral-900/40 text-neutral-300"
+                                      }`}
+                                    >
+                                      <div className="relative z-10 flex items-center justify-between">
+                                        <span className="truncate pr-2">{opt}</span>
+                                        <span className="text-[10px] text-white">{pct}%</span>
+                                      </div>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           )}
                         </div>
                       </div>
                     )}
 
-                    {/* SCREEN 02: DISCOVER SEARCH */}
+                    {/* 02: DISCOVER */}
                     {selectedScreenId === "discover_search" && (
                       <div className="flex-1 flex flex-col p-3 space-y-3 font-mono">
-                        <div className="flex items-baseline justify-between border-b border-neutral-800 pb-2">
-                          <h4 className="font-bold text-white text-base tracking-tight font-sans">
-                            DISCOVER
-                          </h4>
-                          <span className="text-[10px] text-neutral-500">
-                            EDITION 09.24
-                          </span>
-                        </div>
+                        <h4 className="font-bold text-white text-sm border-b border-neutral-800 pb-2 font-sans">
+                          Explorar Assuntos
+                        </h4>
                         <div className="relative">
                           <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-neutral-500" />
                           <input
                             type="text"
-                            placeholder="Search topics, communities..."
-                            className="w-full bg-[#161618] border border-neutral-800 rounded-lg pl-8 pr-8 py-2 text-[11px] text-white focus:outline-none"
+                            placeholder="Buscar temas ou comunidades..."
+                            className="w-full bg-[#161618] border border-neutral-800 rounded-lg pl-8 pr-4 py-2 text-[11px] text-white focus:outline-none"
                           />
                         </div>
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between text-[10px] text-neutral-400 border-b border-neutral-850 pb-1">
-                            <span className="flex items-center gap-1 font-bold text-white uppercase">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                              Trending in Topics
-                            </span>
-                            <span>LIVE FLOW</span>
-                          </div>
-                          <div className="divide-y divide-neutral-850 border border-neutral-800 rounded-lg bg-[#161618] text-[11px]">
-                            {[
-                              {
-                                num: "01",
-                                tag: "#ComputationalType",
-                                disc: "4.2k discussions",
-                              },
-                              {
-                                num: "02",
-                                tag: "#NeuromorphicChipsets",
-                                disc: "1.8k discussions",
-                              },
-                              {
-                                num: "03",
-                                tag: "#AnalogPrintPreservation",
-                                disc: "950 discussions",
-                              },
-                            ].map((t) => (
-                              <div
-                                key={t.num}
-                                className="p-2 flex items-center justify-between hover:bg-neutral-900 cursor-pointer"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <span className="text-neutral-500 font-bold">
-                                    {t.num}
-                                  </span>
-                                  <div>
-                                    <div className="text-white font-medium">
-                                      {t.tag}
-                                    </div>
-                                    <div className="text-[9px] text-neutral-500 font-sans">
-                                      {t.disc}
-                                    </div>
-                                  </div>
+                        <div className="divide-y divide-neutral-800 border border-neutral-800 rounded-lg bg-[#161618] text-[11px]">
+                          {[
+                            { num: "01", tag: "#DesignSystems", disc: "420 conversas" },
+                            { num: "02", tag: "#PesquisaUX", disc: "310 conversas" },
+                            { num: "03", tag: "#ArquiteturaWeb", disc: "195 conversas" },
+                          ].map((t) => (
+                            <div
+                              key={t.num}
+                              onClick={() => setSelectedScreenId("community_page")}
+                              className="p-2.5 flex items-center justify-between hover:bg-neutral-900 cursor-pointer"
+                            >
+                              <div>
+                                <div className="text-white font-medium">{t.tag}</div>
+                                <div className="text-[10px] text-neutral-500 font-sans">
+                                  {t.disc}
                                 </div>
-                                <ArrowRight className="w-3 h-3 text-neutral-500" />
                               </div>
-                            ))}
-                          </div>
+                              <ArrowRight className="w-3 h-3 text-neutral-500" />
+                            </div>
+                          ))}
                         </div>
                       </div>
                     )}
 
-                    {/* SCREEN 03: COMMUNITY */}
+                    {/* 03: COMMUNITY */}
                     {selectedScreenId === "community_page" && (
                       <div className="flex-1 flex flex-col font-mono text-xs">
-                        <div className="h-24 bg-neutral-900 border-b border-neutral-800 p-3 flex flex-col justify-between">
-                          <span className="text-[9px] text-neutral-500">
-                            INDEX // ARCH-01
+                        <div className="h-20 bg-neutral-900 border-b border-neutral-800 p-3 flex flex-col justify-end">
+                          <h4 className="text-sm font-bold text-white font-sans">
+                            c/BrutalistForm
+                          </h4>
+                          <span className="text-[10px] text-neutral-400">
+                            Comunidade de Arquitetura &amp; Forma
                           </span>
-                          <div>
-                            <h4 className="text-sm font-bold text-white font-sans">
-                              c/BrutalistForm
-                            </h4>
-                            <span className="text-[9px] text-neutral-400">
-                              EST. 2021 · MONOLITHIC DISCOURSE
-                            </span>
-                          </div>
                         </div>
                         <div className="p-3 space-y-2.5">
                           <div className="flex items-center justify-between text-[10px]">
-                            <span className="text-white font-bold">
-                              42.8k membros · 1.2k online
-                            </span>
+                            <span className="text-white font-bold">12.4k membros</span>
                             <button
-                              onClick={() =>
-                                handleToggleCommunity("c/BrutalistForm")
-                              }
-                              className="px-2.5 py-1 bg-white text-black font-bold rounded"
+                              onClick={() => handleToggleCommunity("c/BrutalistForm")}
+                              className="px-2.5 py-1 bg-white text-black font-bold rounded cursor-pointer"
                             >
                               {joinedCommunities.includes("c/BrutalistForm")
-                                ? "Joined"
-                                : "Join"}
+                                ? "Participando"
+                                : "Participar"}
                             </button>
                           </div>
                           <div className="p-2.5 bg-[#161618] border border-neutral-800 rounded space-y-1">
-                            <span className="text-[9px] text-white font-bold block">
-                              PINNED MANIFESTO
+                            <span className="text-[9px] text-neutral-400 font-bold block">
+                              PROPÓSITO DO GRUPO
                             </span>
-                            <h5 className="text-xs text-white font-sans font-semibold">
-                              On the permanence of raw materials: Why digital design is experiencing its own brutalist resurgence.
-                            </h5>
+                            <p className="text-xs text-white font-sans">
+                              Espaço para trocar referências visuais, livros e análises sem autopromoção.
+                            </p>
                           </div>
                         </div>
                       </div>
                     )}
 
-                    {/* SCREEN 04: POST DETAIL */}
+                    {/* 04: POST DETAIL */}
                     {selectedScreenId === "post_detail" && (
                       <div className="flex-1 flex flex-col p-3 space-y-3 font-sans">
                         <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
                           <button
                             onClick={() => setSelectedScreenId("home_feed")}
-                            className="text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1"
+                            className="text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1 cursor-pointer"
                           >
                             <ArrowLeft className="w-3.5 h-3.5" /> Voltar
                           </button>
@@ -1003,27 +714,27 @@ export default function PulseMobileShowcase() {
                           </span>
                         </div>
                         <h3 className="text-sm font-bold text-white">
-                          Are we losing the tactile grain in computational art?
+                          Como manter consistência visual sem engessar o time?
                         </h3>
-                        <p className="text-[11px] text-neutral-300 leading-relaxed font-light">
-                          Why the return to monochromatic physical print holds lessons for digital canvas tools.
+                        <p className="text-[11px] text-neutral-300 leading-relaxed">
+                          Padronizar botões, tabelas e estados de erro economiza horas da engenharia e deixa mais tempo para ouvir o usuário.
                         </p>
                         <div className="flex items-center justify-between pt-2 border-t border-neutral-800 text-[10px] font-mono">
                           <button
                             onClick={handlePulseToggle}
-                            className={`flex items-center gap-1 ${
+                            className={`flex items-center gap-1 cursor-pointer ${
                               isPulsed ? "text-white font-bold" : "text-neutral-400"
                             }`}
                           >
                             <Zap className="w-3.5 h-3.5" />
-                            <span>{pulsedCount}</span>
+                            <span>{pulsedCount} recomendações</span>
                           </button>
                           <span className="text-neutral-400">38 respostas</span>
                         </div>
                       </div>
                     )}
 
-                    {/* SCREEN 05: CREATE POST */}
+                    {/* 05: CREATE POST */}
                     {selectedScreenId === "create_post" && (
                       <form
                         onSubmit={handlePublish}
@@ -1033,30 +744,31 @@ export default function PulseMobileShowcase() {
                           <button
                             type="button"
                             onClick={() => setSelectedScreenId("home_feed")}
-                            className="text-neutral-400 hover:text-white"
+                            className="text-neutral-400 hover:text-white cursor-pointer"
                           >
                             Cancelar
                           </button>
-                          <span className="font-bold text-white text-xs">
-                            Novo Sinal
-                          </span>
+                          <span className="font-bold text-white text-xs">Novo Post</span>
                           <button
                             type="submit"
-                            className="px-3 py-1 bg-white text-black font-bold rounded-full text-[10px]"
+                            className="px-3 py-1 bg-white text-black font-bold rounded-full text-[10px] cursor-pointer"
                           >
                             Publicar
                           </button>
                         </div>
+                        <div className="text-[10px] text-neutral-400">
+                          Comunidade: <strong className="text-white">c/DesignEthics</strong>
+                        </div>
                         <input
                           type="text"
-                          placeholder="Título da Tese (opcional)"
+                          placeholder="Título do post"
                           value={composerTitle}
                           onChange={(e) => setComposerTitle(e.target.value)}
-                          className="w-full bg-transparent border-b border-neutral-800 py-1 text-white font-bold focus:outline-none text-xs"
+                          className="w-full bg-transparent border-b border-neutral-800 py-1 text-white font-bold focus:outline-none text-xs font-sans"
                         />
                         <textarea
                           rows={4}
-                          placeholder="Desenvolva sua tese com rigor reflexivo..."
+                          placeholder="Escreva sua ideia ou pergunta..."
                           value={composerBody}
                           onChange={(e) => setComposerBody(e.target.value)}
                           className="w-full bg-transparent text-[11px] text-neutral-200 focus:outline-none resize-none font-sans"
@@ -1064,28 +776,27 @@ export default function PulseMobileShowcase() {
                       </form>
                     )}
 
-                    {/* SCREEN 06: ONBOARDING */}
+                    {/* 06: ONBOARDING */}
                     {selectedScreenId === "onboarding_experience" && (
                       <div className="flex-1 flex flex-col p-3 space-y-3 font-sans">
-                        <div className="flex justify-between font-mono text-[10px] text-neutral-400 border-b border-neutral-800 pb-1">
-                          <span className="text-white font-bold">PULSE // CURATION</span>
-                          <span>STEP 03 / 04</span>
-                        </div>
-                        <h4 className="text-base font-bold text-white font-mono">
-                          Tune your signal.
+                        <span className="font-mono text-[10px] text-neutral-400">
+                          PASSO 1 DE 2
+                        </span>
+                        <h4 className="text-sm font-bold text-white">
+                          Sobre o que você gosta de ler?
                         </h4>
                         <div className="flex flex-wrap gap-1.5 text-[10px] font-mono">
                           {[
-                            "Architecture & Brutalism",
-                            "Generative Systems",
-                            "Typography & Print",
-                            "Sound Design & Ambient",
-                            "Cognitive Science",
+                            "Design Systems",
+                            "Arquitetura",
+                            "Tipografia",
+                            "Inteligência Artificial",
+                            "Pesquisa UX",
                           ].map((t) => (
                             <button
                               key={t}
                               onClick={() => handleToggleTopic(t)}
-                              className={`px-2 py-0.5 rounded-full border ${
+                              className={`px-2.5 py-1 rounded-full border cursor-pointer ${
                                 onboardingSelectedTopics.includes(t)
                                   ? "bg-white text-black font-bold border-white"
                                   : "bg-[#161618] border-neutral-800 text-neutral-400"
@@ -1098,348 +809,226 @@ export default function PulseMobileShowcase() {
                         <button
                           onClick={() => {
                             setSelectedScreenId("home_feed");
-                            showToast("Feed calibrado com sucesso.");
+                            showToast("Feed montado com seus temas!");
                           }}
-                          className="w-full py-2 bg-white text-black font-mono font-bold text-xs rounded mt-auto"
+                          className="w-full py-2 bg-white text-black font-mono font-bold text-xs rounded mt-auto cursor-pointer"
                         >
-                          Enter PULSE →
+                          Abrir meu feed →
                         </button>
                       </div>
                     )}
 
-                    {/* SCREEN 07: NOTIFICATIONS */}
+                    {/* 07: NOTIFICATIONS */}
                     {selectedScreenId === "notifications_hub" && (
                       <div className="flex-1 flex flex-col p-3 space-y-2 font-mono text-xs">
-                        <h4 className="font-bold text-white text-sm border-b border-neutral-800 pb-1">
-                          NOTIFICATIONS (4 NEW)
+                        <h4 className="font-bold text-white text-xs border-b border-neutral-800 pb-1.5">
+                          AVISOS RECENTES
                         </h4>
-                        <div className="p-2 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
-                          c/BrutalistForm pinned a new manifesto: &ldquo;On the permanence of raw materials...&rdquo;
+                        <div className="p-2.5 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
+                          Lara respondeu ao seu tópico em <strong>c/DesignEthics</strong>.
                         </div>
-                        <div className="p-2 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
-                          Your essay &ldquo;Spatial hierarchy inside concrete vaults&rdquo; surpassed 500 echoes.
+                        <div className="p-2.5 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
+                          Novo guia fixado na comunidade <strong>c/BrutalistForm</strong>.
                         </div>
                       </div>
                     )}
 
-                    {/* SCREEN 08: SAVED */}
+                    {/* 08: SAVED */}
                     {selectedScreenId === "saved_library" && (
                       <div className="flex-1 flex flex-col p-3 space-y-2 font-mono text-xs">
-                        <h4 className="font-bold text-white text-sm border-b border-neutral-800 pb-1">
-                          LIBRARY &amp; SAVED
+                        <h4 className="font-bold text-white text-xs border-b border-neutral-800 pb-1.5">
+                          SALVOS PARA LER DEPOIS
                         </h4>
-                        <div className="p-2 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
-                          O Fim dos Contadores Públicos de Vaidade · 5 min de leitura
+                        <div className="p-2.5 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
+                          Boas práticas em tabelas B2B · 4 min de leitura
                         </div>
-                        <div className="p-2 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
-                          Tipografia Suíça no Contexto de Software B2B · 8 min de leitura
+                        <div className="p-2.5 bg-[#161618] border border-neutral-800 rounded font-sans text-[11px]">
+                          Tipografia legível no mobile · 6 min de leitura
                         </div>
                       </div>
                     )}
 
-                    {/* SCREEN 09: PROFILE */}
+                    {/* 09: PROFILE */}
                     {selectedScreenId === "user_profile" && (
                       <div className="flex-1 flex flex-col p-3 space-y-2.5 font-sans text-xs">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-neutral-800 border-2 border-white flex items-center justify-center font-mono font-bold text-white">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-9 h-9 rounded-full bg-neutral-800 border border-white flex items-center justify-center font-mono font-bold text-white">
                             KV
                           </div>
                           <div>
-                            <h4 className="font-bold text-white text-sm">
-                              Kaelen Vance
-                            </h4>
+                            <h4 className="font-bold text-white text-sm">Kaelen Vance</h4>
                             <p className="text-[10px] text-neutral-400 font-mono">
-                              @kaelenvance · Fellow AA
+                              @kaelen · Product &amp; Systems
                             </p>
                           </div>
                         </div>
-                        <p className="text-[11px] text-neutral-300 font-light">
-                          Architect &amp; Computational Theorist. Investigating monolithic structures.
+                        <p className="text-[11px] text-neutral-300">
+                          Escrevendo sobre interfaces limpas, comunidades e arquitetura da informação.
                         </p>
-                        <div className="grid grid-cols-4 gap-1 p-2 bg-[#161618] border border-neutral-800 rounded text-center font-mono text-[9px]">
-                          <div>
-                            <span className="text-white font-bold block">14.2k</span>
-                            <span className="text-neutral-500">Signal</span>
-                          </div>
-                          <div>
-                            <span className="text-white font-bold block">18</span>
-                            <span className="text-neutral-500">Nodes</span>
-                          </div>
-                          <div>
-                            <span className="text-white font-bold block">842</span>
-                            <span className="text-neutral-500">Curations</span>
-                          </div>
-                          <div>
-                            <span className="text-white font-bold block">3.1k</span>
-                            <span className="text-neutral-500">Peers</span>
-                          </div>
-                        </div>
                       </div>
                     )}
 
-                    {/* SCREEN 10: EDGE STATES */}
+                    {/* 10: EMPTY / OFFLINE */}
                     {selectedScreenId === "empty_error_states" && (
-                      <div className="flex-1 flex flex-col p-4 items-center justify-center text-center space-y-3 font-mono">
-                        <Radio className="w-6 h-6 animate-pulse text-white" />
-                        <h4 className="text-xs font-bold text-white uppercase">
-                          No signal in this frequency
+                      <div className="flex-1 flex flex-col p-4 items-center justify-center text-center space-y-2.5 font-mono">
+                        <Radio className="w-6 h-6 text-neutral-400" />
+                        <h4 className="text-xs font-bold text-white">
+                          Ainda sem posts neste tema hoje
                         </h4>
-                        <p className="text-[10px] text-neutral-500 font-sans">
-                          Nenhum sinal ativo sintonizado.
+                        <p className="text-[10px] text-neutral-400 font-sans">
+                          Que tal puxar a primeira conversa nesta comunidade?
                         </p>
                         <button
                           onClick={() => setSelectedScreenId("create_post")}
-                          className="px-3 py-1 bg-white text-black font-bold text-[10px] rounded"
+                          className="px-3 py-1.5 bg-white text-black font-bold text-[10px] rounded cursor-pointer"
                         >
-                          Emitir Sinal
+                          Criar primeiro post
                         </button>
                       </div>
                     )}
                   </div>
 
-                  {/* Simulator Bottom Navigation Bar */}
+                  {/* Bottom Tab Bar */}
                   <div className="px-4 py-2 border-t border-[#2C2C2E] bg-[#131313] flex items-center justify-between text-neutral-400 shrink-0">
                     <button
                       onClick={() => setSelectedScreenId("home_feed")}
-                      className={`flex flex-col items-center gap-0.5 transition-colors ${
-                        selectedScreenId === "home_feed"
-                          ? "text-white font-bold"
-                          : "hover:text-neutral-200"
+                      className={`flex flex-col items-center gap-0.5 cursor-pointer ${
+                        selectedScreenId === "home_feed" ? "text-white font-bold" : ""
                       }`}
                     >
                       <Compass className="w-4 h-4" />
-                      <span className="text-[8px] font-mono">Home</span>
+                      <span className="text-[8px] font-mono">Início</span>
                     </button>
-
                     <button
                       onClick={() => setSelectedScreenId("discover_search")}
-                      className={`flex flex-col items-center gap-0.5 transition-colors ${
-                        selectedScreenId === "discover_search"
-                          ? "text-white font-bold"
-                          : "hover:text-neutral-200"
+                      className={`flex flex-col items-center gap-0.5 cursor-pointer ${
+                        selectedScreenId === "discover_search" ? "text-white font-bold" : ""
                       }`}
                     >
                       <Search className="w-4 h-4" />
-                      <span className="text-[8px] font-mono">Discover</span>
+                      <span className="text-[8px] font-mono">Buscar</span>
                     </button>
-
                     <button
                       onClick={() => setSelectedScreenId("create_post")}
-                      className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm shadow-md transition-all ${
-                        selectedScreenId === "create_post"
-                          ? "bg-white text-black ring-2 ring-white scale-105"
-                          : "bg-white text-black hover:bg-neutral-200"
-                      }`}
-                      title="Create Post"
+                      className="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center font-bold text-sm cursor-pointer"
+                      title="Novo Post"
                     >
                       +
                     </button>
-
                     <button
                       onClick={() => setSelectedScreenId("community_page")}
-                      className={`flex flex-col items-center gap-0.5 transition-colors ${
-                        selectedScreenId === "community_page"
-                          ? "text-white font-bold"
-                          : "hover:text-neutral-200"
+                      className={`flex flex-col items-center gap-0.5 cursor-pointer ${
+                        selectedScreenId === "community_page" ? "text-white font-bold" : ""
                       }`}
                     >
                       <Users className="w-4 h-4" />
-                      <span className="text-[8px] font-mono">Guilds</span>
+                      <span className="text-[8px] font-mono">Grupos</span>
                     </button>
-
                     <button
                       onClick={() => setSelectedScreenId("user_profile")}
-                      className={`flex flex-col items-center gap-0.5 transition-colors ${
-                        selectedScreenId === "user_profile"
-                          ? "text-white font-bold"
-                          : "hover:text-neutral-200"
+                      className={`flex flex-col items-center gap-0.5 cursor-pointer ${
+                        selectedScreenId === "user_profile" ? "text-white font-bold" : ""
                       }`}
                     >
                       <User className="w-4 h-4" />
-                      <span className="text-[8px] font-mono">Profile</span>
+                      <span className="text-[8px] font-mono">Perfil</span>
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Home Indicator bar */}
-              <div className="w-32 h-1 bg-neutral-700 rounded-full mx-auto mt-2.5" />
-            </div>
-
-            <div className="mt-4 flex items-center gap-3 text-xs font-mono text-neutral-400">
-              <button
-                onClick={() => setFullscreenImage(selectedScreen.image)}
-                className="hover:text-white flex items-center gap-1.5 underline underline-offset-4"
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-                <span>Ver em Alta Resolução</span>
-              </button>
-              <span>•</span>
-              <span>Escala: Mobile 380×820</span>
+              <div className="w-28 h-1 bg-neutral-700 rounded-full mx-auto mt-2.5" />
             </div>
           </div>
 
-          {/* Right Column: Architectural Breakdown & Screen Details */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Active Screen Overview Card */}
-            <div className="p-6 border border-surface-border bg-neutral-900/50 rounded-xl space-y-4">
+          {/* Right Column: Short, Direct Summary of Selected Screen */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="p-6 border border-neutral-800 bg-neutral-900/50 rounded-lg space-y-4">
               <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="px-2 py-0.5 text-xs font-mono bg-white text-black font-semibold rounded">
                     TELA {selectedScreen.number}
                   </span>
-                  <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider">
+                  <span className="text-xs font-mono text-neutral-400 uppercase">
                     {selectedScreen.category}
                   </span>
                 </div>
-                <span className="text-xs font-mono text-neutral-500">
-                  PULSE Design System
-                </span>
+                <button
+                  onClick={() => setFullscreenImage(selectedScreen.image)}
+                  className="text-xs font-mono text-neutral-300 hover:text-white flex items-center gap-1 cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Ampliar imagem</span>
+                </button>
               </div>
 
-              <div className="space-y-1">
-                <h4 className="text-xl sm:text-2xl font-medium text-white tracking-tight">
-                  {selectedScreen.name}
-                </h4>
-                <p className="text-xs font-mono text-neutral-400">
-                  {selectedScreen.tagline}
-                </p>
-              </div>
+              <h4 className="text-xl sm:text-2xl font-semibold text-white">
+                {selectedScreen.name}
+              </h4>
 
-              <p className="text-sm text-neutral-300 leading-relaxed font-normal">
-                {selectedScreen.description}
+              <p className="text-sm text-neutral-300 leading-relaxed">
+                {selectedScreen.summary}
               </p>
 
-              {/* Key Screen Elements */}
-              <div className="space-y-2 pt-2 border-t border-neutral-800">
-                <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-                  Elementos Chave da Tela:
-                </span>
-                <ul className="space-y-2 font-mono text-xs text-neutral-300">
-                  {selectedScreen.keyElements.map((elem, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <span className="text-white font-bold select-none">›</span>
-                      <span>{elem}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="space-y-2 pt-2 border-t border-neutral-800 text-xs text-neutral-300">
+                {selectedScreen.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-[#13E1BC] font-bold">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-              {/* Design Rationale */}
-              <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1.5">
-                <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest block">
-                  Racional de Product Design:
-                </span>
-                <p className="text-xs text-neutral-300 font-mono leading-relaxed">
-                  {selectedScreen.designRationale}
-                </p>
-              </div>
-
-              {/* System Tokens for this screen */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-[11px] font-mono">
-                <div className="p-3 bg-neutral-950/80 border border-neutral-850 rounded">
-                  <span className="text-neutral-500 block uppercase">
-                    Tipografia:
-                  </span>
-                  <span className="text-neutral-200">
-                    {selectedScreen.systemTokens.typography}
-                  </span>
-                </div>
-                <div className="p-3 bg-neutral-950/80 border border-neutral-850 rounded">
-                  <span className="text-neutral-500 block uppercase">
-                    Superfície:
-                  </span>
-                  <span className="text-neutral-200">
-                    {selectedScreen.systemTokens.surface}
-                  </span>
-                </div>
-                <div className="p-3 bg-neutral-950/80 border border-neutral-850 rounded">
-                  <span className="text-neutral-500 block uppercase">Bordas:</span>
-                  <span className="text-neutral-200">
-                    {selectedScreen.systemTokens.border}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Design System Foundations Sheet */}
-            <div className="p-6 border border-surface-border bg-neutral-900/30 rounded-xl space-y-4">
-              <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 uppercase tracking-wider">
-                <Palette className="w-3.5 h-3.5 text-white" />
-                <span>Diretrizes Fundamentais do Design System</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="space-y-1.5 p-3.5 bg-neutral-950 border border-neutral-800 rounded-lg">
-                  <span className="text-xs font-medium text-white block">
-                    01. Restrição Monocromática
-                  </span>
-                  <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-                    Elimina gradientes saturados e tons de alerta apelativos. A hierarquia se dá por luminância (Obsidian #050505 a Pure White #FFFFFF).
-                  </p>
-                </div>
-
-                <div className="space-y-1.5 p-3.5 bg-neutral-950 border border-neutral-800 rounded-lg">
-                  <span className="text-xs font-medium text-white block">
-                    02. Autoridade Editorial
-                  </span>
-                  <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-                    Títulos pesados em Space Grotesk com tracking fechado transmitem a gravidade de periódicos impressos e ensaios acadêmicos.
-                  </p>
-                </div>
-
-                <div className="space-y-1.5 p-3.5 bg-neutral-950 border border-neutral-800 rounded-lg">
-                  <span className="text-xs font-medium text-white block">
-                    03. Calm Technology
-                  </span>
-                  <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-                    Contadores públicos de vaidade são substituídos por métricas de profundidade (volume de discussões substantivas e leituras salvas).
-                  </p>
-                </div>
+              <div className="pt-2 flex flex-wrap gap-2">
+                {viewMode !== "simulator" ? (
+                  <button
+                    onClick={() => setViewMode("simulator")}
+                    className="px-4 py-2 bg-white text-black text-xs font-mono font-semibold rounded hover:bg-neutral-200 transition-colors cursor-pointer"
+                  >
+                    Testar esta tela no Simulador →
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setViewMode("render")}
+                    className="px-4 py-2 bg-neutral-800 text-white text-xs font-mono font-semibold rounded hover:bg-neutral-700 transition-colors cursor-pointer"
+                  >
+                    Ver arte em Alta Resolução
+                  </button>
+                )}
               </div>
             </div>
           </div>
         </div>
       ) : (
-        /* MODE 3: BENTO GRID DAS 10 TELAS (Visão Panorâmica de Sistema) */
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
-            <div>
-              <h4 className="text-xl font-medium text-white">
-                Visão Panorâmica do Sistema: 10 Telas Projetadas
-              </h4>
-              <p className="text-xs font-mono text-neutral-400 mt-1">
-                Inspeção lado a lado da linguagem visual, ritmo espacial e consistência dos tokens em todo o ecossistema móvel.
-              </p>
-            </div>
+        /* MODE 3: 10-SCREEN CLEAN GRID */
+        <div className="space-y-5">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
+            <h4 className="text-base sm:text-lg font-medium text-white">
+              Visão Geral das 10 Telas do Aplicativo
+            </h4>
             <button
               onClick={() => setViewMode("simulator")}
-              className="px-4 py-2 bg-white text-black font-mono text-xs font-semibold rounded hover:bg-neutral-200 transition-colors"
+              className="px-3 py-1.5 bg-white text-black font-mono text-xs font-semibold rounded hover:bg-neutral-200 transition-colors cursor-pointer"
             >
               Voltar ao Simulador
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {SCREENS.map((screen) => (
               <div
                 key={screen.id}
-                className="p-4 bg-neutral-900/50 border border-neutral-800 rounded-xl space-y-3 flex flex-col justify-between hover:border-neutral-600 transition-all group"
+                className="p-3 bg-neutral-900/50 border border-neutral-800 rounded-lg space-y-2.5 flex flex-col justify-between hover:border-neutral-600 transition-all group"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between font-mono text-[10px]">
-                    <span className="px-1.5 py-0.5 bg-neutral-800 text-white font-bold rounded">
-                      TELA {screen.number}
-                    </span>
-                    <span className="text-neutral-500 uppercase">
-                      {screen.category}
-                    </span>
+                    <span className="text-white font-bold">{screen.number}</span>
+                    <span className="text-neutral-500 uppercase">{screen.category}</span>
                   </div>
 
-                  {/* Thumbnail Image with Zoom Trigger */}
                   <div
                     onClick={() => setFullscreenImage(screen.image)}
-                    className="relative aspect-[9/19] w-full rounded-lg overflow-hidden border border-neutral-800 bg-black cursor-zoom-in"
+                    className="relative aspect-[9/19] w-full rounded overflow-hidden border border-neutral-800 bg-black cursor-zoom-in"
                   >
                     <Image
                       src={screen.image}
@@ -1448,29 +1037,18 @@ export default function PulseMobileShowcase() {
                       className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       sizes="220px"
                     />
-                    <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="px-2.5 py-1 bg-black/80 text-white text-[10px] font-mono rounded-full border border-neutral-700 flex items-center gap-1">
-                        <Maximize2 className="w-3 h-3" /> Zoom
-                      </span>
-                    </div>
                   </div>
 
-                  <div>
-                    <h5 className="font-medium text-white text-xs leading-snug">
-                      {screen.name}
-                    </h5>
-                    <p className="text-[10px] text-neutral-400 font-mono line-clamp-2 mt-0.5">
-                      {screen.tagline}
-                    </p>
-                  </div>
+                  <h5 className="font-medium text-white text-xs truncate">
+                    {screen.name}
+                  </h5>
                 </div>
 
-                {/* Card Action */}
                 <button
                   onClick={() => jumpToSimulatorScreen(screen.id)}
-                  className="w-full py-1.5 bg-neutral-950 border border-neutral-800 hover:border-white text-neutral-300 hover:text-white font-mono text-[10px] rounded transition-colors flex items-center justify-center gap-1"
+                  className="w-full py-1.5 bg-neutral-950 border border-neutral-800 hover:border-white text-neutral-300 hover:text-white font-mono text-[10px] rounded transition-colors flex items-center justify-center gap-1 cursor-pointer"
                 >
-                  <span>Testar no Simulador</span>
+                  <span>Abrir</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
@@ -1479,658 +1057,24 @@ export default function PulseMobileShowcase() {
         </div>
       )}
 
-      {/* SECTION 2: ANATOMIA DE COMPONENTES CRÍTICOS (UI Deep-Dive) */}
-      <div className="p-6 sm:p-8 border border-neutral-800 bg-neutral-900/40 rounded-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-800 pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Crosshair className="w-4 h-4 text-white" />
-              <span className="text-xs font-mono uppercase tracking-widest text-white font-semibold">
-                Anatomia de Componentes Críticos // UI Deep-Dive
-              </span>
-            </div>
-            <h4 className="text-lg sm:text-xl font-medium text-white">
-              Dissecação Microscópica das Peças Centrais
-            </h4>
-          </div>
-
-          {/* Toggle between Essay and Composer Anatomy */}
-          <div className="flex items-center gap-2 bg-neutral-950 p-1.5 border border-neutral-800 rounded-lg self-start sm:self-auto">
-            <button
-              onClick={() => setSelectedAnatomy("essay")}
-              className={`px-3 py-1.5 text-xs font-mono rounded transition-all ${
-                selectedAnatomy === "essay"
-                  ? "bg-white text-black font-semibold shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              Card de Ensaio Editorial
-            </button>
-            <button
-              onClick={() => setSelectedAnatomy("composer")}
-              className={`px-3 py-1.5 text-xs font-mono rounded transition-all ${
-                selectedAnatomy === "composer"
-                  ? "bg-white text-black font-semibold shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              Composer de Fricção Positiva
-            </button>
-          </div>
-        </div>
-
-        {selectedAnatomy === "essay" ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Visual Mock Card of Essay */}
-            <div className="lg:col-span-6 p-5 bg-[#161618] border border-neutral-700 rounded-2xl space-y-3 relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-2 text-[10px] font-mono text-neutral-400">
-                <span className="text-white font-bold">
-                  c/DesignEthics in #GenerativeDesign
-                </span>
-                <span>24m ago</span>
-              </div>
-              <h4 className="text-sm sm:text-base font-bold text-white leading-tight font-sans">
-                Are we losing the tactile grain in computational art?
-              </h4>
-              <p className="text-xs text-neutral-300 font-sans leading-relaxed font-light">
-                Why the return to monochromatic physical print holds lessons for digital canvas tools. The smooth vectors of modern raster engines eliminate the friction that historically disciplined our aesthetic choices.
-              </p>
-              <div className="pt-2 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-                <div className="flex items-center gap-4">
-                  <span>142 echoes</span>
-                  <span>38 reflexões</span>
-                </div>
-                <span>Salvo na Biblioteca</span>
-              </div>
-            </div>
-
-            {/* Microscopic Callout Points */}
-            <div className="lg:col-span-6 space-y-3 font-mono text-xs">
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  01. Título em Space Grotesk (700) com Tracking Fechado
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  Transmite autoridade de periódico impresso e evita a esterilidade das fontes de sistema comuns.
-                </p>
-              </div>
-
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  02. Corpo em Hanken Grotesk 17px com Entrelinha 26px
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  Calculado para leitura imersiva e sustentada sem fadiga visual em telas OLED pretas (#050505).
-                </p>
-              </div>
-
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  03. Ausência Intencional de Curtidas Públicas
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  Substitui contadores apelativos de vaidade por &ldquo;ecos&rdquo; e arquivamentos intelectuais duradouros.
-                </p>
-              </div>
-
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  04. Alvos de Toque Mínimos de 44×44px
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  Área de toque rigorosamente em conformidade com WCAG AAA e diretrizes de acessibilidade tátil móvel.
-                </p>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Visual Mock of Composer */}
-            <div className="lg:col-span-6 p-5 bg-[#161618] border border-neutral-700 rounded-2xl space-y-3 font-mono text-xs">
-              <div className="p-2 bg-neutral-900 border border-neutral-800 rounded text-[10px] text-neutral-300">
-                <span className="text-white font-bold">Fricção Construtiva Ativa:</span> Todo sinal exige vínculo de comunidade e formato declarado.
-              </div>
-              <div className="flex gap-2 text-[10px]">
-                <span className="px-2 py-1 bg-black border border-white text-white rounded">
-                  Posting to c/DesignEthics
-                </span>
-                <span className="px-2 py-1 bg-black border border-neutral-700 text-neutral-400 rounded">
-                  #GenerativeDesign
-                </span>
-              </div>
-              <div className="p-2 bg-neutral-950 border border-neutral-800 rounded text-neutral-500 text-[11px]">
-                Título da Tese e corpo estruturado em Markdown...
-              </div>
-              <div className="flex justify-between items-center text-[10px] pt-1">
-                <span className="text-neutral-500">280 palavras · 1.5 min read</span>
-                <span className="px-3 py-1 bg-white text-black font-bold rounded">
-                  Emitir Sinal
-                </span>
-              </div>
-            </div>
-
-            {/* Microscopic Callout Points */}
-            <div className="lg:col-span-6 space-y-3 font-mono text-xs">
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  01. Seleção Obrigatória de Comunidade &amp; Tópico
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  Impede que publicações caiam no vácuo de timelines desordenadas. Todo conteúdo tem destino contextual claro.
-                </p>
-              </div>
-
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  02. Declaração Prévia de Formato (Ensaio, Debate, Referência)
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  Define a expectativa do leitor antes da leitura, permitindo filtrar por profundidade pretendida.
-                </p>
-              </div>
-
-              <div className="p-3 bg-neutral-950 border border-neutral-800 rounded-lg space-y-1">
-                <span className="text-white font-bold block">
-                  03. Eliminação da Impulsividade (&ldquo;Positive Friction&rdquo;)
-                </span>
-                <p className="text-[11px] text-neutral-400 font-sans">
-                  A fricção estruturada educa o membro a pensar na utilidade do sinal antes de publicá-lo, elevando o S/N Ratio da rede.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* SECTION 3: ARQUITETURA DA INFORMAÇÃO & GRAFO RELACIONAL (5 Eixos) */}
-      <div className="p-6 sm:p-8 border border-neutral-800 bg-neutral-900/30 rounded-xl space-y-6">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Network className="w-4 h-4 text-white" />
-            <span className="text-xs font-mono uppercase tracking-widest text-white font-semibold">
-              Arquitetura da Informação // Grafo de Conhecimento
-            </span>
-          </div>
-          <h4 className="text-lg sm:text-xl font-medium text-white">
-            O Modelo de 5 Eixos que Elimina a Dependência de Seguidores
-          </h4>
-          <p className="text-xs text-neutral-400 font-mono leading-relaxed max-w-3xl">
-            Em redes tradicionais, o alcance depende do número bruto de seguidores. No PULSE, o conteúdo navega através de uma matriz semântica de 5 nós interconectados.
-          </p>
-        </div>
-
-        {/* 5 Eixos Interativos */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-xs">
-          {[
-            {
-              id: "comunidades",
-              name: "01. Comunidades",
-              badge: "Guildas",
-              desc: "Espaços com manifesto e moderação soberana.",
-            },
-            {
-              id: "topicos",
-              name: "02. Tópicos",
-              badge: "#Hashtags",
-              desc: "Nós temáticos de frequência pura.",
-            },
-            {
-              id: "pessoas",
-              name: "03. Autores",
-              badge: "Curadores",
-              desc: "Perfis com foco em contribuição duradoura.",
-            },
-            {
-              id: "interesses",
-              name: "04. Interesses",
-              badge: "Macro-Eixos",
-              desc: "Afinidades calibradas no onboarding.",
-            },
-            {
-              id: "eventos",
-              name: "05. Salons",
-              badge: "Ao Vivo",
-              desc: "Debates e simpósios em tempo real.",
-            },
-          ].map((node) => (
-            <button
-              key={node.id}
-              onClick={() => setSelectedGraphNode(node.id as any)}
-              className={`p-3 text-left rounded-lg border transition-all flex flex-col justify-between gap-1.5 ${
-                selectedGraphNode === node.id
-                  ? "bg-white text-black border-white shadow-lg"
-                  : "bg-neutral-950 border-neutral-800 text-neutral-400 hover:border-neutral-700"
-              }`}
-            >
-              <div className="flex justify-between items-center w-full">
-                <span className="font-bold text-[11px]">{node.name}</span>
-                <span
-                  className={`text-[8px] px-1 py-0.2 rounded uppercase ${
-                    selectedGraphNode === node.id
-                      ? "bg-black text-white"
-                      : "bg-neutral-900 text-neutral-500"
-                  }`}
-                >
-                  {node.badge}
-                </span>
-              </div>
-              <p className="text-[10px] font-sans leading-tight">
-                {node.desc}
-              </p>
-            </button>
-          ))}
-        </div>
-
-        {/* Dynamic Relational Flow Simulation */}
-        <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-3 font-mono text-xs">
-          <span className="text-[11px] text-neutral-400 uppercase tracking-wider block">
-            Jornada do Sinal no Grafo: Como um Autor com Zero Seguidores é Lido por 5.000 Especialistas
-          </span>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-[11px]">
-            <div className="p-3 bg-[#161618] border border-neutral-850 rounded space-y-1">
-              <span className="text-white font-bold block">1. Criação com Destino</span>
-              <p className="text-neutral-400 font-sans text-[11px]">
-                O autor vincula a tese diretamente à guilda <strong className="text-white">c/DesignEthics</strong>.
-              </p>
-            </div>
-            <div className="p-3 bg-[#161618] border border-neutral-850 rounded space-y-1">
-              <span className="text-white font-bold block">2. Indexação Semântica</span>
-              <p className="text-neutral-400 font-sans text-[11px]">
-                A tag <strong className="text-white">#GenerativeDesign</strong> indexa o ensaio na frequência global do tópico.
-              </p>
-            </div>
-            <div className="p-3 bg-[#161618] border border-neutral-850 rounded space-y-1">
-              <span className="text-white font-bold block">3. Inclusão na Edição</span>
-              <p className="text-neutral-400 font-sans text-[11px]">
-                Os moderadores e curadores humanos compilam o sinal na <strong className="text-white">Edition 042</strong>.
-              </p>
-            </div>
-            <div className="p-3 bg-[#161618] border border-neutral-850 rounded space-y-1">
-              <span className="text-white font-bold block">4. Entrega Focada</span>
-              <p className="text-neutral-400 font-sans text-[11px]">
-                O leitor recebe o ensaio na sua leitura matinal, sem ruído de viralidade ou algoritmos opacos.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 4: CONEXÃO COM AS PERSONAS (Lara vs. Rodrigo) */}
-      <div className="p-6 sm:p-8 border border-neutral-800 bg-neutral-900/40 rounded-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-800 pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Target className="w-4 h-4 text-white" />
-              <span className="text-xs font-mono uppercase tracking-widest text-white font-semibold">
-                Jornadas por Persona // Resolução de Problemas Reais
-              </span>
-            </div>
-            <h4 className="text-lg sm:text-xl font-medium text-white">
-              Como o Produto Resolve as Dores Específicas de Cada Usuário
-            </h4>
-          </div>
-
-          <div className="flex items-center gap-2 bg-neutral-950 p-1.5 border border-neutral-800 rounded-lg self-start sm:self-auto">
-            <button
-              onClick={() => setSelectedPersona("lara")}
-              className={`px-3 py-1.5 text-xs font-mono rounded transition-all ${
-                selectedPersona === "lara"
-                  ? "bg-white text-black font-semibold shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              Persona 01: Lara (Leitora Focada)
-            </button>
-            <button
-              onClick={() => setSelectedPersona("rodrigo")}
-              className={`px-3 py-1.5 text-xs font-mono rounded transition-all ${
-                selectedPersona === "rodrigo"
-                  ? "bg-white text-black font-semibold shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              Persona 02: Rodrigo (Criador)
-            </button>
-          </div>
-        </div>
-
-        {selectedPersona === "lara" ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-            <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-              <span className="text-[10px] text-neutral-500 uppercase block">
-                A Dor Central da Lara
-              </span>
-              <h5 className="font-bold text-white text-sm">
-                Exaustão por Ruído e Feeds Infinitos
-              </h5>
-              <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
-                Frustração com algoritmos de recomendação baseados em controvérsias que mudam de assunto a cada swipe e geram ansiedade e perda de tempo.
-              </p>
-            </div>
-
-            <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-              <span className="text-[10px] text-neutral-500 uppercase block">
-                Como o PULSE Resolve
-              </span>
-              <h5 className="font-bold text-white text-sm">
-                Edições Fechadas com Conclusão
-              </h5>
-              <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
-                O feed tem início e fim delimitado (Edition 042). Lara conclui sua leitura, salva ensaios na biblioteca e fecha o app sem sensação de FOMO.
-              </p>
-            </div>
-
-            <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2 flex flex-col justify-between">
-              <div className="space-y-1">
-                <span className="text-[10px] text-neutral-500 uppercase block">
-                  Telas Envolvidas na Jornada
-                </span>
-                <span className="text-white font-bold block text-sm">
-                  Tela 01 (Feed) · Tela 06 (Onboarding) · Tela 08 (Biblioteca)
-                </span>
-              </div>
-              <button
-                onClick={() => jumpToSimulatorScreen("home_feed")}
-                className="w-full py-1.5 bg-white text-black font-bold text-[10px] rounded hover:bg-neutral-200 transition-colors"
-              >
-                Experimentar Jornada da Lara →
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
-            <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-              <span className="text-[10px] text-neutral-500 uppercase block">
-                A Dor Central do Rodrigo
-              </span>
-              <h5 className="font-bold text-white text-sm">
-                Barreira de Distribuição para Conteúdo Denso
-              </h5>
-              <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
-                Incapacidade de atingir leitores em plataformas tradicionais sem precisar produzir posts sensacionalistas ou acumular milhares de seguidores prévios.
-              </p>
-            </div>
-
-            <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-              <span className="text-[10px] text-neutral-500 uppercase block">
-                Como o PULSE Resolve
-              </span>
-              <h5 className="font-bold text-white text-sm">
-                Composer com Fricção &amp; Indexação por Guilda
-              </h5>
-              <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
-                Rodrigo vincula seu ensaio diretamente a c/DesignEthics. Seu texto chega instantaneamente a todos os interessados no assunto, independentemente de sua popularidade.
-              </p>
-            </div>
-
-            <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2 flex flex-col justify-between">
-              <div className="space-y-1">
-                <span className="text-[10px] text-neutral-500 uppercase block">
-                  Telas Envolvidas na Jornada
-                </span>
-                <span className="text-white font-bold block text-sm">
-                  Tela 03 (Comunidade) · Tela 04 (Thread) · Tela 05 (Composer)
-                </span>
-              </div>
-              <button
-                onClick={() => jumpToSimulatorScreen("create_post")}
-                className="w-full py-1.5 bg-white text-black font-bold text-[10px] rounded hover:bg-neutral-200 transition-colors"
-              >
-                Experimentar Jornada do Rodrigo →
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* SECTION 5: COMPARATIVE STRATEGY MATRIX */}
-      <div className="p-6 sm:p-8 border border-neutral-800 bg-neutral-900/40 rounded-xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-800 pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Scale className="w-4 h-4 text-white" />
-              <span className="text-xs font-mono uppercase tracking-widest text-white font-semibold">
-                Matriz de Estratégia de Produto // Design Ético
-              </span>
-            </div>
-            <h4 className="text-lg sm:text-xl font-medium text-white">
-              Rede Algorítmica Convencional vs. Protocolo PULSE (Calm Design)
-            </h4>
-          </div>
-
-          <div className="flex items-center gap-2 bg-neutral-950 p-1.5 border border-neutral-800 rounded-lg self-start sm:self-auto">
-            <button
-              onClick={() => setComparisonMode("pulse")}
-              className={`px-3 py-1.5 text-xs font-mono rounded transition-all ${
-                comparisonMode === "pulse"
-                  ? "bg-white text-black font-semibold shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              Protocolo PULSE (Ativo)
-            </button>
-            <button
-              onClick={() => setComparisonMode("traditional")}
-              className={`px-3 py-1.5 text-xs font-mono rounded transition-all ${
-                comparisonMode === "traditional"
-                  ? "bg-white text-black font-semibold shadow-sm"
-                  : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              Rede Convencional (Legado)
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
-            className={`p-5 rounded-lg border transition-all ${
-              comparisonMode === "pulse"
-                ? "bg-neutral-950 border-neutral-700 text-white shadow-lg"
-                : "bg-neutral-900/20 border-neutral-800/60 text-neutral-400"
-            }`}
-          >
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
-              01 // Modelo de Consumo
-            </span>
-            <h5 className="font-medium text-sm text-white mb-2">
-              {comparisonMode === "pulse"
-                ? "Edições Delimitadas (Edition 042)"
-                : "Feed Infinito Sem Fim (Infinite Scroll)"}
-            </h5>
-            <p className="text-xs font-mono text-neutral-300 leading-relaxed">
-              {comparisonMode === "pulse"
-                ? "O feed tem início e fim. O usuário completa a leitura e desliga o app sem sensação de FOMO (Fear of Missing Out)."
-                : "Padrão caça-níqueis (pull-to-refresh) desenhado para retenção passiva e anestesiamento visual via dopamina rápida."}
-            </p>
-          </div>
-
-          <div
-            className={`p-5 rounded-lg border transition-all ${
-              comparisonMode === "pulse"
-                ? "bg-neutral-950 border-neutral-700 text-white shadow-lg"
-                : "bg-neutral-900/20 border-neutral-800/60 text-neutral-400"
-            }`}
-          >
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
-              02 // Psicologia &amp; Validação
-            </span>
-            <h5 className="font-medium text-sm text-white mb-2">
-              {comparisonMode === "pulse"
-                ? "Métricas Anti-Vaidade Privadas"
-                : "Contadores Públicos de Likes e Seguidores"}
-            </h5>
-            <p className="text-xs font-mono text-neutral-300 leading-relaxed">
-              {comparisonMode === "pulse"
-                ? "Substitui números inflados por tempo de leitura efetiva, densidade de citação e retenção em bibliotecas pessoais."
-                : "Alimenta ansiedade social de aprovação e incentiva a produção de controvérsias polarizadoras para ganhar tração."}
-            </p>
-          </div>
-
-          <div
-            className={`p-5 rounded-lg border transition-all ${
-              comparisonMode === "pulse"
-                ? "bg-neutral-950 border-neutral-700 text-white shadow-lg"
-                : "bg-neutral-900/20 border-neutral-800/60 text-neutral-400"
-            }`}
-          >
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
-              03 // Arquitetura de Postagem
-            </span>
-            <h5 className="font-medium text-sm text-white mb-2">
-              {comparisonMode === "pulse"
-                ? "Fricção Construtiva Obrigatória"
-                : "Composer Vazio sem Contexto"}
-            </h5>
-            <p className="text-xs font-mono text-neutral-300 leading-relaxed">
-              {comparisonMode === "pulse"
-                ? "Todo post exige seleção prévia de Comunidade, Formato do Sinal (Ensaio/Debate) e validação sintática do argumento."
-                : "Caixa de texto 'O que você está pensando?' incentivando desabafos impulsivos e tweets fragmentados soltos no vácuo."}
-            </p>
-          </div>
-
-          <div
-            className={`p-5 rounded-lg border transition-all ${
-              comparisonMode === "pulse"
-                ? "bg-neutral-950 border-neutral-700 text-white shadow-lg"
-                : "bg-neutral-900/20 border-neutral-800/60 text-neutral-400"
-            }`}
-          >
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block mb-2">
-              04 // Política de Notificações
-            </span>
-            <h5 className="font-medium text-sm text-white mb-2">
-              {comparisonMode === "pulse"
-                ? "Calm Delivery &amp; Respeito ao Foco"
-                : "Bombardeio de Gatilhos de Reengajamento"}
-            </h5>
-            <p className="text-xs font-mono text-neutral-300 leading-relaxed">
-              {comparisonMode === "pulse"
-                ? "Notificações são compiladas em lotes diários calmos. Nenhuma mensagem apelativa sobre quem visitou o perfil."
-                : "Spam diário com banners vermelhos invasivos para forçar a abertura do app durante horas de sono ou trabalho."}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 6: PRODUCT STRATEGY & NORTH STAR METRICS FRAMEWORK */}
-      <div className="p-6 sm:p-8 border border-neutral-800 bg-neutral-900/30 rounded-xl space-y-6">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-white" />
-            <span className="text-xs font-mono uppercase tracking-widest text-white font-semibold">
-              Product Strategy // Métricas de Qualidade
-            </span>
-          </div>
-          <h4 className="text-lg sm:text-xl font-medium text-white">
-            Como Medir o Sucesso Sem Contadores de Vaidade
-          </h4>
-          <p className="text-xs text-neutral-400 font-mono leading-relaxed max-w-3xl">
-            Framework de métricas desenhado para avaliar a saúde intelectual da rede, qualidade do discurso e retenção de longo prazo sem recorrer a métricas de vaidade.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-            <span className="text-[10px] font-mono uppercase text-neutral-500 block">
-              Métrica North Star 01
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold font-mono text-white">
-                &gt;85%
-              </span>
-              <span className="text-[10px] font-mono text-neutral-400">
-                Meta do Sistema
-              </span>
-            </div>
-            <h6 className="text-xs font-medium text-white">
-              DPI — Debate Profundity Index
-            </h6>
-            <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-              Percentual de respostas que possuem mais de 100 caracteres e citam argumentos estruturados vs. reações monossilábicas.
-            </p>
-          </div>
-
-          <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-            <span className="text-[10px] font-mono uppercase text-neutral-500 block">
-              Métrica North Star 02
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold font-mono text-white">
-                &gt;72%
-              </span>
-              <span className="text-[10px] font-mono text-neutral-400">
-                Scroll Depth
-              </span>
-            </div>
-            <h6 className="text-xs font-medium text-white">
-              SCR — Scroll Completion Rate
-            </h6>
-            <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-              Taxa de leitura integral em ensaios longos (&gt;5 minutos), medindo a atenção concentrada sem skimming superficial.
-            </p>
-          </div>
-
-          <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-            <span className="text-[10px] font-mono uppercase text-neutral-500 block">
-              Métrica North Star 03
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold font-mono text-white">
-                &gt;90%
-              </span>
-              <span className="text-[10px] font-mono text-neutral-400">
-                S/N Ratio
-              </span>
-            </div>
-            <h6 className="text-xs font-medium text-white">
-              Signal-to-Noise Ratio
-            </h6>
-            <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-              Proporção de publicações que são salvas em bibliotecas temáticas e exportadas como referências acadêmicas e profissionais.
-            </p>
-          </div>
-
-          <div className="p-4 bg-neutral-950 border border-neutral-800 rounded-lg space-y-2">
-            <span className="text-[10px] font-mono uppercase text-neutral-500 block">
-              Métrica North Star 04
-            </span>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-bold font-mono text-white">
-                &lt;60s
-              </span>
-              <span className="text-[10px] font-mono text-neutral-400">
-                Cold Start
-              </span>
-            </div>
-            <h6 className="text-xs font-medium text-white">
-              Day-1 Activation Velocity
-            </h6>
-            <p className="text-[11px] font-mono text-neutral-400 leading-relaxed">
-              Tempo até o primeiro sinal útil consumido através do grafo de tópicos sem exigir sincronização invasiva da agenda de contatos.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Fullscreen High-Res Image Modal */}
+      {/* Fullscreen Image Zoom Modal */}
       {fullscreenImage && (
         <div
           onClick={() => setFullscreenImage(null)}
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
         >
-          <div className="relative max-w-md w-full h-[90vh] flex flex-col items-center">
+          <div className="relative max-w-md w-full h-[88vh] flex flex-col items-center">
             <button
               onClick={() => setFullscreenImage(null)}
-              className="absolute -top-10 right-0 text-white font-mono text-xs flex items-center gap-1.5 hover:text-neutral-300"
+              className="absolute -top-9 right-0 text-white font-mono text-xs flex items-center gap-1.5 hover:text-neutral-300 cursor-pointer"
             >
               <Minimize2 className="w-4 h-4" />
-              <span>Fechar Visualização [ESC]</span>
+              <span>Fechar [ESC]</span>
             </button>
             <div className="relative w-full h-full rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl">
               <Image
                 src={fullscreenImage}
-                alt="Fullscreen Screen Preview"
+                alt="Tela ampliada"
                 fill
                 className="object-contain"
                 sizes="100vw"

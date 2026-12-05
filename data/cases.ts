@@ -8,698 +8,697 @@ export const casesData: CaseStudy[] = [
     slug: "erp-enterprise-redesign",
     coverImage: "/cases/erp-enterprise-cover.jpg",
     number: "01",
-    title: "ERP Corporativo B2B — Arquitetura & Antes/Depois (NDA-Safe)",
+    title: "ALFA ERP: Evolução da experiência de um sistema de gestão para autopeças",
     subtitle:
-      "Evolução de fluxos críticos de Compras, Vendas, Estoque e Faturamento unindo 15+ implantações em campo e Product Design padronizado.",
-    category: "ERP Corporativo / B2B SaaS",
-    year: "2020 — Presente",
-    company: "ALFA Software (Reconstrução Anonimizada)",
-    role: "Product Designer & Ex-Analista de Negócios ERP",
-    duration: "Atuação Contínua em Produção (NDA-Safe)",
+      "Como redesenhei fluxos de vendas, fechamento de pedidos e reposição de estoque para deixar um sistema real mais claro, rápido e seguro no dia a dia.",
+    category: "ERP Corporativo • Setor de Autopeças (Case Real)",
+    year: "2020 - Atual",
+    company: "ALFA Software (Versão Anonimizada • NDA-Safe)",
+    role: "Product Designer",
+    duration: "Atuação Contínua em Produto Real",
     tags: [
-      "REAL PRODUCT",
+      "CASE REAL",
       "NDA-Safe",
-      "ERP B2B",
+      "ERP Autopeças",
+      "Pesquisa & Fluxos",
       "Design System",
-      "Go-Live & QA",
-      "Progressive Disclosure",
+      "Implantação & QA",
     ],
     featured: true,
     isConcept: false,
     conceptBadge: "NDA-SAFE",
 
     overview:
-      "Atuação de ponta a ponta no ERP corporativo da ALFA Software desde 2020: primeiro conduzindo 15+ implantações em campo como Analista de Negócios e, desde 2023, liderando pesquisa contínua, prototipação no Figma, Design System e validação funcional com PMs, engenharia e QA.",
+      "O ALFA ERP é um sistema de gestão usado diariamente por distribuidoras e lojas de autopeças. Na ALFA Software, participei de perto da evolução do produto: entendi as dores dos clientes, organizei fluxos, desenhei telas no Figma e acompanhei a entrega junto aos desenvolvedores em frentes como vendas, fechamento de pedidos e compras.",
     context:
-      "Entre 2020 e 2023, a condução de implantações completas do levantamento ao go-live expôs onde operadores de balcão, compradores e times fiscais travavam no dia a dia: filtros fragmentados em excesso, micro-ações sem rótulo claro e modais de fechamento sobrecarregados. A transição para Product Designer trouxe método estruturado para evoluir essas rotinas sem romper regras fiscais complexas.",
+      "Meu trabalho conectava o que o cliente precisava na operação, as regras fiscais e comerciais do negócio e o que fazia sentido construir com o time técnico.",
     problem:
-      "Como simplificar fluxos densos de Compras, Balcão de Vendas e Fechamento de Pedido em um ERP corporativo B2B, preservando todas as regras tributárias e de negócio enquanto reduz a curva de aprendizado de novas equipes?",
+      "O estudo mostra 3 frentes práticas (1. Balcão de vendas, 2. Fechamento de pedidos e 3. Sugestão de compras), onde telas antigas e cheias de campos faziam o usuário perder tempo e cometer erros.",
 
     users: [
       {
-        target: "Operador de Balcão & Vendedor B2B",
+        target: "Vendedor de Balcão e Televendas",
         needs:
-          "Localizar itens por código, referência ou aplicação sem preencher dezenas de filtros separados e fechar pedidos sem erros de pagamento ou frete.",
+          "Achar peças rápido por código, nome ou veículo e fechar o pedido sem errar pagamento ou entrega.",
         behaviors:
-          "Atende múltiplos clientes sob pressão de tempo e depende de atalhos previsíveis e confirmação clara de estoque disponível.",
+          "Atende vários clientes ao mesmo tempo, usa muito o teclado e precisa bater o olho no estoque livre.",
         painPoints:
-          "Telas legadas com excesso de parâmetros simultâneos e ícones crípticos sem legenda exigem memorização prolongada.",
+          "Telas antigas com dezenas de filtros soltos e botões sem nome claro dificultavam o atendimento.",
       },
       {
-        target: "Comprador & Gestor de Estoque",
+        target: "Comprador e Gestor de Estoque",
         needs:
-          "Identificar risco de ruptura rapidamente e ajustar quantidades sugeridas antes de emitir cotações e ordens de compra.",
+          "Ver logo quais peças estão acabando e ajustar quantidades antes de gerar o pedido de compra.",
         behaviors:
-          "Analisa giro, saldo entre filiais e custo histórico em lotes densos.",
+          "Analisa giro de vendas, saldo das lojas e último preço pago em listas grandes.",
         painPoints:
-          "Painéis com dezenas de checkboxes e siglas técnicas tornam o treinamento de novos compradores lento e sujeito a retrabalho.",
+          "Painéis cheios de siglas técnicas deixavam o treinamento demorado e geravam retrabalho.",
       },
     ],
 
     research: {
       approach:
-        "Pesquisa contínua em ambiente real através de entrevistas em profundidade, observação presencial durante implantações assistidas (go-live), testes de usabilidade e método proprietário de coleta de feedbacks em campo.",
+        "Contato direto com usuários reais durante implantações em clientes, conversas com suporte e acompanhamento da rotina nas lojas.",
       keyQuestions: [
-        "Quais telas geram mais dúvidas recorrentes durante treinamentos de go-live com clientes novos?",
-        "Quais campos do fechamento de pedido e sugestão de compra são usados em 90% das operações vs. casos fiscais excepcionais?",
-        "Como conectar feedbacks de clientes diretamente aos critérios de aceite de engenharia e QA?",
+        "Quais telas geram mais dúvidas quando treinamos uma equipe nova?",
+        "Quais campos são usados em quase toda venda e quais só aparecem em exceções?",
+        "Como transformar reclamações do suporte em melhorias claras para desenvolvimento e testes?",
       ],
       activities: [
-        "Observação direta em 15+ implantações B2B completas",
-        "Criação de método proprietário de coleta e estruturação de feedbacks",
-        "Documentação técnica ilustrada com wireframes e base de conhecimento visual",
+        "Participação direta em mais de 15 implantações completas em clientes B2B",
+        "Criação de um roteiro simples para registrar e priorizar feedbacks reais",
+        "Criação de guias visuais ilustrados para ajudar no treinamento dos clientes",
       ],
     },
 
     hypotheses: [
       {
-        hypothesis: "Progressive Disclosure em Rotinas Críticas",
+        hypothesis: "Mostrar primeiro o essencial na rotina rápida",
         rationale:
-          "Ocultar parâmetros de exceção sob toggles contextuais mantém a tela limpa para 90% dos pedidos rápidos sem perder profundidade fiscal.",
+          "Deixar opções raras recolhidas mantém a tela limpa para 90% dos atendimentos sem tirar recursos avançados.",
       },
       {
-        hypothesis: "Design System + Critérios de Aceite com QA",
+        hypothesis: "Componentes padronizados + revisão de QA",
         rationale:
-          "Componentes padronizados no Figma combinados com validação funcional antes do deploy reduzem inconsistências entre módulos.",
+          "Usar os mesmos componentes no Figma e revisar a tela antes de ir ao ar evita diferenças visuais entre módulos.",
       },
     ],
 
     insights: [
       {
-        title: "Insight 01 — O go-live revela o que testes de laboratório escondem",
+        title: "Insight 01: A implantação real mostra onde a tela trava",
         description:
-          "Acompanhar implantações reais mostrou que a principal barreira não era falta de funcionalidade, mas excesso de informação competindo pela atenção no mesmo segundo.",
+          "Ver o cliente usando o sistema no balcão mostrou que o problema não era falta de função, mas excesso de informação disputando espaço.",
       },
       {
-        title: "Insight 02 — Feedback estruturado acelera Design e Engenharia",
+        title: "Insight 02: Feedback bem anotado vira melhoria rápida",
         description:
-          "Padronizar a coleta de feedbacks de clientes transformou relatos soltos de suporte em insumos acionáveis de produto e QA.",
+          "Organizar os relatos de suporte e implantação ajudou produto e engenharia a atacarem o problema certo sem retrabalho.",
       },
     ],
 
     opportunity:
-      "Unificar arquitetura de informação, componentes reutilizáveis e fluxos guiados por etapas para reduzir atrito operacional e acelerar novas entregas de engenharia.",
+      "Organizar as telas por ordem de uso, padronizar componentes no Figma e guiar o usuário passo a passo nas tarefas mais críticas.",
     goals: [
-      "Reduzir a curva de aprendizado de equipes operacionais ao utilizar fluxos críticos (Compras, Vendas, Financeiro e Estoque)",
-      "Padronizar componentes no Figma para acelerar a criação de novas telas do ERP",
-      "Integrar pesquisa com usuários e critérios de aceite com QA na rotina ágil de desenvolvimento",
+      "Facilitar o aprendizado de quem está começando a usar Vendas, Compras, Estoque e Financeiro",
+      "Criar componentes reutilizáveis no Figma para agilizar novas telas",
+      "Unir escuta de clientes e testes funcionais (QA) na rotina do time",
     ],
     constraints: [
-      "Sigilo comercial (NDA): todas as demonstrações públicas usam dados fictícios anonimizados",
-      "Alta complexidade tributária, multi-filial e compatibilidade com rotinas legadas em produção",
+      "Sigilo comercial (NDA): telas reconstruídas com marcas, códigos e valores fictícios",
+      "Regras fiscais, cálculo de impostos e múltiplos estoques que não podiam perder precisão",
     ],
 
     process: [
-      "01. Observação em Campo & 15+ Implantações B2B",
-      "02. Método Oficial de Coleta & Estruturação de Feedbacks",
-      "03. Wireframes, Fluxos & Protótipos Interativos no Figma",
-      "04. Padronização de Biblioteca de Componentes & Critérios de QA",
-      "05. Go-Live Assistido, Base Visual & Melhoria Contínua",
+      "01. Escuta em Campo & 15+ Implantações B2B",
+      "02. Organização dos Feedbacks dos Clientes",
+      "03. Rascunhos, Fluxos & Protótipos no Figma",
+      "04. Biblioteca de Componentes & Testes (QA)",
+      "05. Implantação Assistida & Guias Visuais",
     ],
 
     flows: {
-      title: "Ponte Campo → Feedback → Design System → QA",
+      title: "Ciclo Campo → Design → Código → Teste",
       description:
-        "Ciclo contínuo aplicado no ERP da ALFA Software para converter dores operacionais reais em entregas consistentes.",
+        "Fluxo contínuo aplicado na ALFA Software para transformar problemas reais de uso em telas melhores.",
       diagramSteps: [
-        "Campo: Levantamento em 15+ implantações e demonstrações B2B",
-        "Método: Coleta estruturada de feedbacks adotada como padrão oficial",
-        "Design: Wireframes, fluxos ponta a ponta e componentes no Figma",
-        "Entrega: Validação com PMs/Engenharia, testes de QA e treinamento",
+        "Campo: Observação real em mais de 15 implantações em clientes",
+        "Prioridade: Registro organizado das principais dores e dúvidas",
+        "Design: Fluxos claros e componentes padronizados no Figma",
+        "Entrega: Alinhamento com devs, testes de QA e apoio no treinamento",
       ],
     },
 
     wireframes: {
-      title: "Antes & Depois Estrutural (Anonimizado)",
+      title: "Comparativo Antes & Depois (Anonimizado)",
       description:
-        "Comparação interativa entre padrões legados de alta fricção e fluxos modulares reconstruídos sem expor dados reais.",
+        "Comparação prática entre o modelo antigo sobrecarregado e a nova organização limpa e guiada.",
       focusPoints: [
-        "Busca unificada e filtros avançados recolhíveis no Balcão de Vendas",
-        "Fechamento de pedido em 3 etapas guiadas com resumo financeiro fixo",
-        "Sugestão de compra orientada a risco de ruptura de estoque",
+        "Busca única e filtros extras recolhidos no Balcão de Vendas",
+        "Fechamento de pedido em 3 passos claros com resumo de valores fixo",
+        "Sugestão de compras destacando primeiro o que corre risco de faltar",
       ],
     },
 
     ui: {
-      title: "Padronização de Componentes & Documentação Visual",
+      title: "Biblioteca de Componentes & Guias Visuais",
       description:
-        "Criação de biblioteca de componentes no Figma acompanhada de documentação ilustrada e manuais práticos de operação.",
+        "Padronização de tabelas, botões e alertas no Figma acompanhada de manuais ilustrados para os clientes.",
       systemHighlights: [
-        "Padronização de componentes para acelerar a criação de novas telas",
-        "Base de conhecimento visual com manuais práticos e guias operacionais",
+        "Componentes prontos que aceleraram o desenho de novas telas do ERP",
+        "Base de apoio visual com passo a passo simples para reduzir chamados",
       ],
     },
 
     prototype: {
       description:
-        "Comparador interativo Antes & Depois em React (100% anonimizado / NDA-safe) cobrindo Balcão de Vendas, Fechamento de Pedido e Sugestão de Compra.",
-      type: "Interactive NDA-Safe ERP Redesign Sandbox",
-      linkPlaceholder: "Disponível na seção Comparador Interativo deste case",
+        "Comparador interativo Antes & Depois em React (100% anonimizado) mostrando Balcão de Vendas, Fechamento de Pedido e Sugestão de Compras.",
+      type: "Comparador Interativo Antes & Depois (NDA-Safe)",
+      linkPlaceholder: "Disponível logo abaixo nesta página",
     },
 
     validation: {
-      method: "Testes de Usabilidade, QA Funcional & Implantações Assistidas",
+      method: "Validação com Clientes, QA Funcional & Acompanhamento em Loja",
       description:
-        "Integração de testes com usuários na rotina ágil somada à validação funcional com perspectiva de QA e acompanhamento de go-live.",
+        "Revisão dos fluxos com usuários reais somada a testes detalhados antes da atualização e apoio no pós-entrega.",
       findings: [
-        "Integração contínua de testes com usuários à rotina ágil de desenvolvimento",
-        "Redução na curva de aprendizado de equipes operacionais em fluxos críticos",
+        "Menos dúvidas repetidas durante o treinamento de novos operadores",
+        "Fluxos críticos mais fáceis de entender sem depender de decorar códigos",
       ],
     },
 
     solution: {
       summary:
-        "Evolução prática de produto corporativo ancorada em vivência real de implantação, método oficial de feedbacks e padronização de Design System.",
+        "Evolução contínua de um ERP real baseada em vivência de campo, organização visual e parceria próxima com o desenvolvimento.",
       keyFeatures: [
         {
-          title: "15+ Implantações B2B em Produção",
+          title: "15+ Implantações B2B na Prática",
           description:
-            "Vivência direta do levantamento de regras de negócio ao go-live e treinamento de equipes nos módulos de Compras, Vendas, Financeiro e Estoque.",
+            "Contato direto com a operação real de Compras, Vendas, Estoque e Financeiro.",
         },
         {
-          title: "Método Oficial de Coleta de Feedbacks",
+          title: "Roteiro Oficial de Feedbacks",
           description:
-            "Desenvolvimento de método proprietário para estruturar feedbacks de campo, incorporado como padrão de melhoria contínua na empresa.",
+            "Método adotado internamente para organizar pedidos e dores reais dos clientes.",
         },
         {
-          title: "Biblioteca de Componentes & QA",
+          title: "Componentes no Figma & QA",
           description:
-            "Padronização de interfaces no Figma com definição clara de requisitos funcionais e critérios de aceite junto a PMs e engenharia.",
+            "Padrão visual consistente combinado com critérios claros de teste junto aos devs.",
         },
         {
-          title: "Base de Conhecimento Visual",
+          title: "Manuais Visuais Práticos",
           description:
-            "Estruturação de documentação ilustrada, manuais práticos e guias operacionais para autonomia do cliente no pós-implantação.",
+            "Documentação ilustrada que dá mais autonomia para a equipe do cliente no dia a dia.",
         },
       ],
     },
 
     results: {
       summary:
-        "Entregas e impactos reais documentados na trajetória na ALFA Software (2020 — Presente), sem extrapolações ou métricas fabricadas:",
+        "Entregas reais construídas na ALFA Software (2020 - Atual), respeitando o sigilo do projeto:",
       metrics: [
         {
-          label: "Experiência em Campo",
+          label: "Vivência Real",
           value: "15+ Implantações B2B",
           type: "real",
         },
         {
-          label: "Processo Institucionalizado",
+          label: "Processo Adotado",
           value: "Método Oficial de Feedbacks",
           type: "real",
         },
         {
-          label: "Impacto em Produto & Treinamento",
-          value: "Menor Curva de Aprendizado",
+          label: "Resultado Prático",
+          value: "Treinamento Mais Simples",
           type: "real",
         },
       ],
     },
 
     learnings: [
-      "Em sistemas ERP densos, reduzir atrito cognitivo exige respeitar profundamente regras fiscais e rotinas operacionais de quem usa a tela 8 horas por dia.",
-      "Unir a bagagem de Análise de Negócios ao Product Design elimina ruídos entre requisitos funcionais, engenharia, QA e experiência final do usuário.",
-      "Documentação ilustrada e padronização de componentes no Figma multiplicam a velocidade de entrega do time sem sacrificar consistência.",
+      "Em sistemas de gestão usados 8 horas por dia, clareza visual vale muito mais do que efeitos decorativos.",
+      "Conhecer bem as regras de negócio ajuda o designer a conversar de igual para igual com engenharia e QA.",
+      "Componentes organizados e bons guias visuais economizam tempo do time inteiro.",
     ],
 
     galleryPlaceholders: [],
   },
 
-  // CONCEPTUAL STUDIES (Estudos Autorais com Dados Sintéticos)
-  // 02 — Flow CRM: B2B Commercial Operations & Sales Pipeline
+  // CONCEPTUAL STUDIES (Estudos Autorais com Dados Fictícios)
+  // 02 — SUPPLYHUB: B2B Procurement
   {
     id: "case-02",
-    slug: "flow-crm-b2b",
-    coverImage: "/cases/flow-crm-cover.jpg",
+    slug: "supplyhub-procurement-b2b",
+    coverImage: "/cases/supplyhub-cover.jpg",
     number: "02",
-    title: "Flow CRM",
+    title: "SUPPLYHUB: Plataforma B2B de Compras & Cotações",
     subtitle:
-      "CRM comercial B2B para vendas consultivas e distribuição: gestão visual do funil, acompanhamento de leads, follow-ups de alta prioridade e visão 360° da operação.",
-    category: "B2B SaaS / CRM Comercial",
-    year: "2024 — Estudo Autoral",
-    company: "Projeto Conceitual / Autoral",
-    role: "Product Designer & Front-End Engineer (Product Discovery, Design System, UI/UX & React Implementation)",
-    duration: "4 semanas (Arquitetura de CRM B2B, Funil Comercial, Pipeline Kanban & React)",
+      "Estudo autoral para organizar compras corporativas: abertura de pedido, cotação com vários fornecedores, cálculo do custo real (com impostos e frete) e aprovação por valor.",
+    category: "Estudo Autoral B2B • Compras & Fornecedores",
+    year: "2024 (Estudo Autoral)",
+    company: "Projeto Autoral",
+    role: "Product Designer (Fluxos B2B, UX/UI & Protótipo em React)",
+    duration: "4 semanas (Pesquisa, Fluxos, Tabela Comparativa & Código)",
     tags: [
-      "Flow CRM",
-      "CRM B2B",
-      "Pipeline Kanban",
-      "Lead Management",
-      "Sales Operations",
-      "B2B SaaS",
+      "Compras B2B",
+      "Cotações",
+      "Comparação de Fornecedores",
+      "Custo Total",
+      "Fluxo de Aprovação",
+      "Estudo Autoral",
     ],
     featured: true,
     isConcept: true,
-    conceptBadge: "B2B SAAS / SALES PIPELINE",
+    conceptBadge: "ESTUDO AUTORAL B2B",
 
     overview:
-      "O Flow CRM é a central de operação comercial desenvolvida para empresas B2B com vendas consultivas e complexas (distribuidores, indústrias e serviços corporativos). O produto elimina planilhas paralelas e perda de negócios através de um funil estruturado (Lead → Qualificação → Oportunidade → Negociação → Proposta → Fechamento → Cliente).",
+      "O SUPPLYHUB é um estudo autoral criado para organizar o ciclo de compras entre empresas: do pedido interno à comparação justa entre fornecedores e aprovação da diretoria.",
     context:
-      "Em operações comerciais B2B, o processo de vendas envolve múltiplos canais (inbound, prospecção ativa, WhatsApp comercial e indicações). Sem um CRM estruturado, as equipes comerciais sofrem com leads parados, falta de follow-up estruturado, indefinição do próximo passo e desconhecimento dos reais motivos de perda de negócios.",
+      "Em muitas indústrias e distribuidoras, as cotações chegam por e-mail e PDFs diferentes. Fica difícil somar preço unitário, impostos e frete sem errar na planilha ou atrasar a aprovação.",
     problem:
-      "Como estruturar um CRM comercial que responda instantaneamente quem são os leads, quanto há em negociação, quais negócios estão estagnados e o que precisa ser feito hoje, reduzindo o esforço manual do vendedor e acelerando o fechamento?",
+      "Como colocar várias propostas lado a lado em uma tela simples de ler, que mostre o custo real da compra e destrave a aprovação dos gestores?",
 
     users: [
       {
-        target: "Persona Conceitual 01 — Vendedor Consultivo & Inside Sales (João, 31)",
+        target: "Perfil 01: Comprador Técnico (Lucas, 35)",
         needs:
-          "Saber exatamente quem atender primeiro no dia, histórico de WhatsApp e ligações na mesma tela, envio ágil de orçamentos e registro rápido de follow-up sem burocracia.",
+          "Pedir orçamento para vários fornecedores de uma vez e comparar preço, impostos e prazo lado a lado.",
         behaviors:
-          "Trabalha em ritmo acelerado com múltiplos chats de WhatsApp e ligações simultâneas; precisa de destaque visual imediato para 'Próxima ação'.",
+          "Negocia descontos por lote e precisa mostrar números claros para justificar de quem comprou.",
         painPoints:
-          "Esquecer de retornar contatos de clientes corporativos e perder tempo preenchendo formulários lentos.",
+          "Perde horas copiando valores de PDFs diferentes para montar planilhas na mão.",
       },
       {
-        target: "Persona Conceitual 02 — Gestor Comercial & Head de Vendas B2B (Marcus, 35)",
+        target: "Perfil 02: Diretora Financeira (Cláudia, 48)",
         needs:
-          "Visão panorâmica do funil comercial, valor total do pipeline ponderado por probabilidade, taxas de conversão por vendedor e motivos reais de perda de negócios.",
+          "Aprovar compras grandes com rapidez, vendo quanto foi economizado e por que aquele fornecedor foi escolhido.",
         behaviors:
-          "Analisa métricas semanais e diárias; cobra follow-up da equipe e redistribui leads estagnados.",
+          "Analisa pedidos entre reuniões e precisa bater o olho no resumo sem abrir vários anexos.",
         painPoints:
-          "Falta de visibilidade sobre o motivo de perda de negócios (preço, concorrente, falta de orçamento ou timing).",
-      },
-      {
-        target: "Persona Conceitual 03 — Diretor de Operações B2B / Cliente Comprador (Carlos, 44)",
-        needs:
-          "Proposta comercial clara com implantação, módulos inclusos (Gestão de Pedidos, Faturamento, Fiscal) e suporte ágil na integração.",
-        behaviors:
-          "Compara custos de setup e mensalidades SaaS por quantidade de licenças e filiais.",
-        painPoints:
-          "Sistemas legados lentos que travam na emissão de pedidos e causam atrasos operacionais.",
+          "Pedidos parados porque faltam informações básicas ou comparativos confiáveis.",
       },
     ],
 
     research: {
       approach:
-        "Análise conceitual da jornada comercial de vendas B2B, benchmarking de CRMs de alta densidade (Pipedrive, HubSpot, Salesforce e Attio) e consolidação de padrões observados em operações comerciais de clientes ERP.",
+        "Estudo de ferramentas de compras corporativas (como SAP Ariba, Coupa e Mercado Eletrônico) para entender onde os compradores mais perdem tempo ao comparar propostas.",
       keyQuestions: [
-        "Quais informações o vendedor B2B precisa enxergar logo ao abrir o sistema?",
-        "Como sinalizar visualmente quando um lead ultrapassa 3 dias sem contato no estágio?",
-        "De que forma associar os módulos corporativos à oportunidade comercial?",
+        "Como mostrar impostos e frete de um jeito claro sem esconder o preço unitário do item?",
+        "Como agilizar a aprovação da gerência sem perder o controle do orçamento?",
       ],
       activities: [
-        "Mapeamento do funil comercial: Novo Lead → Qualificação → Contato Realizado → Oportunidade → Proposta → Negociação → Fechamento (Ganho)",
-        "Desenvolvimento do design system com tokens corporativos (#1683E8, #123B63, #F5F7FA, #E4E7EC)",
-        "Construção de componentes funcionais em sandbox React: Pipeline Kanban com drag-and-drop, Drawer 360° do Lead, Call Logger e Simulador de WhatsApp",
-      ],
-      benchmarkingNotes: [
-        "CRMs genéricos exigem dezenas de campos irrelevantes e não contemplam regras comerciais de faturamento corporativo.",
-        "Hipótese central: dar visibilidade imediata à 'Próxima Ação' ajuda a priorizar follow-ups e reduzir esquecimento de leads.",
+        "Mapeamento das etapas desde a solicitação interna até o envio da Ordem de Compra",
+        "Desenho da tabela comparativa com cálculo automático do custo final",
       ],
     },
 
-    hypotheses: [
-      {
-        hypothesis: "Destaque Obrigatório da 'Próxima Ação'",
-        rationale:
-          "Hipótese projetada: exibir visualmente 'O que fazer' e 'Quando' diretamente no card do funil busca reduzir a taxa de negócios estagnados em validação futura.",
-      },
-      {
-        hypothesis: "Integração Conceitual com Módulos Corporativos",
-        rationale:
-          "Hipótese projetada: vincular módulos específicos (Core, Faturamento, Fiscal) desde a qualificação tende a agilizar a montagem de propostas.",
-      },
-    ],
-
     insights: [
       {
-        title: "Insight 01 — O vendedor precisa de velocidade tática",
+        title: "Insight 01: O menor preço unitário pode sair mais caro",
         description:
-          "Botões de ação direta (Ligar com 1 clique, disparar template de WhatsApp comercial) mantêm o vendedor operando dentro da mesma tela sem alternar abas.",
-      },
-      {
-        title: "Insight 02 — Motivo de Perda é ativo estratégico",
-        description:
-          "Tornar obrigatória a seleção do motivo de perda ao fechar um negócio perdido alimenta relatórios que orientam a política de preços e desenvolvimento de produto.",
-      },
-      {
-        title: "Insight 03 — Design predominantemente neutro com acentos estratégicos em azul",
-        description:
-          "Fundo neutro claro (#F5F7FA) com cartões brancos (#FFFFFF) e azul corporativo (#1683E8) como cor de ação gera alto conforto visual e autoridade corporativa.",
+          "Um fornecedor com preço baixo na peça muitas vezes cobra frete alto ou demora demais para entregar. A tela precisa somar tudo automaticamente.",
       },
     ],
 
     opportunity:
-      "Construir o CRM comercial definitivo para empresas e distribuidores B2B, unindo simplicidade operacional para o vendedor, controle analítico para o gestor e visibilidade completa do pipeline.",
+      "Criar uma tabela comparativa limpa que some impostos e frete sozinha, destaque a melhor opção e encaminhe para aprovação em poucos cliques.",
     goals: [
-      "Criar visão comercial executiva com 8 KPIs em tempo real e funil progressivo",
-      "Implementar pipeline Kanban interativo com drag-and-drop e destaque de próxima ação",
-      "Estruturar gestão de leads com filtros por segmento de mercado e drawer 360° com timeline",
-      "Integrar templates comerciais de WhatsApp e registro de ligações com resultados",
-      "Consolidar a linguagem visual alinhada a padrões modernos de B2B SaaS",
+      "Desenhar a tabela de comparação entre fornecedores com alertas claros de preço e prazo",
+      "Organizar as regras de aprovação conforme o valor total do pedido",
     ],
     constraints: [
-      "Evitar excesso de azul: a interface deve ser predominantemente neutra e profissional",
-      "Priorizar desktop (1920x1080, 1440x900, 1366x768) mantendo responsividade fluida",
+      "Muitos números na mesma tela (impostos, frete, prazos e lotes) que precisam continuar fáceis de ler",
     ],
 
     process: [
-      "01. Imersão na rotina comercial de distribuidores e empresas B2B",
-      "02. Definição das etapas do funil comercial B2B (Lead → Fechamento)",
-      "03. Estruturação do Design System baseado em tokens corporativos neutros e azul primário",
-      "04. Desenvolvimento da arquitetura de componentes em React e TypeScript",
-      "05. Implementação do Kanban com Drag & Drop, modais de perda e drawer 360°",
-      "06. Validação dos fluxos de rotina diária (Tarefas, Follow-ups, Ligações e WhatsApp)",
+      "01. Mapeamento da Jornada de Compra",
+      "02. Rascunhos da Tabela Comparativa",
+      "03. Design Visual Limpo e Protótipo Funcional",
     ],
 
     flows: {
-      title: "Fluxo Comercial B2B: Lead → Qualificação → Negociação → Fechamento",
+      title: "Caminho do Pedido de Compra",
       description:
-        "Da entrada multicanal até a qualificação de contas, emissão da proposta e onboarding do novo cliente.",
+        "Desde o momento em que um setor pede o material até a escolha do fornecedor e liberação do pedido.",
       diagramSteps: [
-        "Entrada do Lead: Inbound, Prospecção Ativa, WhatsApp Comercial ou Indicação",
-        "Qualificação: Checagem de porte da empresa, segmento de atuação e software legado",
-        "Oportunidade & Demonstração: Apresentação da solução e alinhamento de escopo",
-        "Proposta Comercial: Orçamento de implantação e plano de assinatura",
-        "Negociação & Alinhamento: Follow-ups ativos de alta prioridade",
-        "Fechamento & Ganho: Sincronização automática para onboarding e faturamento",
+        "Solicitação: Setor informa o item, a quantidade e a urgência",
+        "Cotação: Disparo do pedido de orçamento para os fornecedores",
+        "Comparação: Tabela soma preço, impostos e frete lado a lado",
+        "Aprovação: Gestor confere a economia e libera a Ordem de Compra",
       ],
     },
 
     wireframes: {
-      title: "Arquitetura da Informação & App Shell do Flow CRM",
+      title: "Estrutura da Tabela Comparativa",
       description:
-        "Sidebar esquerda com navegação por domínio comercial, header superior com busca global (/) e ações rápidas (+), e área de trabalho central em grid flexível.",
+        "Colunas organizadas lado a lado para comparar fornecedores sem precisar rolar várias telas.",
       focusPoints: [
-        "Card Kanban de alta densidade com valor, probabilidade e próxima ação",
-        "Gaveta lateral (Drawer 360°) que preserva o contexto da tela anterior",
-        "Central de Follow-up com tarefas agrupadas por urgência e checklist",
+        "Selo verde destacando a proposta mais vantajosa no custo total",
+        "Detalhes de frete e impostos fáceis de conferir em cada proposta",
       ],
     },
 
     ui: {
-      title: "Linguagem Visual: Enterprise B2B Design Tokens",
+      title: "Visual Limpo para Tabelas de Números",
       description:
-        "Design sóbrio, limpo e corporativo. Superfícies brancas com bordas sutis (#E4E7EC), tipografia Inter com hierarquia precisa, azul corporativo (#1683E8) para ações primárias e azul escuro (#123B63) para ancoragem estrutural.",
+        "Cores claras, bom espaçamento e destaques pontuais para quem passa o dia analisando valores e prazos.",
       systemHighlights: [
-        "Funil comercial horizontal com percentuais de conversão progressiva",
-        "Kanban com colunas informativas de volume total e contadores em tempo real",
-        "Tabela de leads com ordenação e filtros multifacetados por segmento de mercado",
-        "Drawer 360° com timeline cronológica e ações de comunicação integradas",
+        "Destaques visuais rápidos para melhor custo final e menor prazo de entrega",
+        "Linha do tempo mostrando em qual etapa da aprovação o pedido está",
       ],
     },
-
-    systemStates: [
-      {
-        state: "Alerta de Estagnação (SLA de 3 Dias)",
-        scenario: "Oportunidade parada há mais de 3 dias sem nova atividade registrada.",
-        solution:
-          "Card recebe indicador de atenção e tarefa prioritária de follow-up é gerada para o vendedor.",
-      },
-      {
-        state: "Registro de Perda de Negócio",
-        scenario: "Vendedor move oportunidade para o estágio 'Perdido'.",
-        solution:
-          "Modal obrigatório solicita o motivo categorizado (Preço, Concorrente, Sem orçamento, etc.) e alimenta o dashboard de perdas.",
-      },
-      {
-        state: "Abertura Automática Pós-Cadastro",
-        scenario: "Novo lead é salvo através do formulário de entrada.",
-        solution:
-          "O sistema fecha o modal e abre imediatamente o perfil 360° do lead para início imediato do atendimento.",
-      },
-    ],
 
     prototype: {
       description:
-        "Sandbox interativo navegável do Flow CRM com dados demonstrativos sintéticos: App Shell, Dashboard comercial com KPIs simulados, Pipeline Kanban com Drag & Drop, Gestão de Leads com Drawer 360°, Simulador de WhatsApp/Ligações, Tarefas de Follow-up e Busca Interna (/).",
-      type: "Sandbox Navegável & Protótipo Funcional Interativo (Dados Demonstrativos)",
-      linkPlaceholder: "[Protótipo Navegável disponível na Seção 04 deste estudo]",
-      interactionPoints: [
-        "Arraste e solte de oportunidades simuladas entre as 7 colunas do Kanban",
-        "Cadastro demonstrativo de lead com abertura instantânea do perfil 360°",
-        "Simulação de envio de mensagem comercial no WhatsApp com templates B2B",
-        "Conclusão e reagendamento de tarefas de follow-up em memória local",
-        "Busca interna de leads, empresas e oportunidades com atalho de teclado (/)",
-      ],
+        "Painel interativo do SUPPLYHUB com tabela de cotações, comparação de fornecedores e fluxo de aprovação.",
+      type: "Protótipo Interativo de Compras B2B",
+      linkPlaceholder: "Disponível nesta página",
     },
 
     validation: {
-      method: "Avaliação Heurística & Plano para Testes Futuros",
+      method: "Revisão de Usabilidade e Regras de Negócio",
       description:
-        "Como estudo autoral sem testes empíricos em clientes reais, foram definidos critérios para validar clareza dos cards e agilidade de registro em sessões futuras.",
+        "Critérios criados para testar se a leitura lado a lado é mais rápida e segura do que usar abas separadas.",
       findings: [
-        "Hipótese a validar: redução do tempo gasto registrando interações após ligações",
-        "Critério de avaliação: clareza imediata da 'Próxima Ação' na triagem diária",
-        "Critério de avaliação: utilidade da categorização obrigatória de motivos de perda",
+        "Meta do desenho: mostrar frete e impostos juntos para evitar escolhas erradas",
       ],
     },
 
     solution: {
       summary:
-        "O estudo Flow CRM propõe uma operação comercial B2B mais estruturada, priorizando próximos passos visíveis e clareza em cada estágio do funil.",
+        "O SUPPLYHUB substitui planilhas soltas por uma tela única onde comprar bem e aprovar com segurança fica simples.",
       keyFeatures: [
         {
-          title: "Pipeline Kanban com Drag & Drop",
+          title: "Comparação Automática de Custo Total",
           description:
-            "Acompanhamento visual das 7 etapas com valores totais e destaque obrigatório do próximo passo.",
+            "Soma preço, impostos e frete para mostrar qual proposta realmente compensa.",
         },
         {
-          title: "Drawer 360° com Ações Rápidas",
+          title: "Aprovação por Limite de Valor",
           description:
-            "Perfil completo com ligação, WhatsApp, histórico cronológico e módulos corporativos de interesse.",
-        },
-        {
-          title: "Central de Follow-up & Alertas de SLA",
-          description:
-            "Tarefas com prioridade alta, prazos e conclusão com um clique para manter o funil em movimento.",
+            "Encaminha o pedido automaticamente para o gestor certo conforme o valor da compra.",
         },
       ],
     },
 
     results: {
       summary:
-        "Hipóteses de impacto projetadas para futura validação de implantação (estudo conceitual — não medido em produção):",
+        "Indicadores que seriam acompanhados em uma operação real (metas de estudo autoral):",
       metrics: [
         {
-          label: "Meta Conceitual: Estagnados",
-          value: "Reduzir leads sem contato",
+          label: "Agilidade na Compra",
+          value: "Tempo até fechar a cotação",
           type: "metric_goal",
         },
         {
-          label: "Meta Conceitual: SLA",
-          value: "Primeiro contato < 15 min",
-          type: "metric_goal",
-        },
-        {
-          label: "Meta Conceitual: Conversão",
-          value: "Meta +2,8 p.p. na taxa do funil",
-          type: "metric_goal",
-        },
-        {
-          label: "Meta Conceitual: Cadência",
-          value: "Aumentar follow-ups diários",
+          label: "Economia Real",
+          value: "% economizado no custo final",
           type: "metric_goal",
         },
       ],
     },
 
     learnings: [
-      "Em vendas B2B consultivas, um CRM não pode parecer burocrático; ele precisa ser a ferramenta que economiza tempo do vendedor.",
-      "A associação clara com os módulos corporativos cria sinergia imediata entre o time comercial e a operação da empresa.",
-      "O uso do design system com tokens neutros e acentos pontuais em azul gera autoridade e foco no que realmente importa: fechar negócios.",
+      "Em telas financeiras e de compras, mostrar claramente de onde vem cada valor gera confiança imediata no usuário.",
     ],
 
     galleryPlaceholders: [
       {
-        title: "Visão Geral do Pipeline Kanban no Flow CRM",
-        caption: "Colunas com valores, probabilidades e cards com próxima ação",
-        type: "interface",
-      },
-      {
-        title: "Perfil 360° do Lead com Linha do Tempo",
-        caption: "Histórico completo de interações e ações rápidas de WhatsApp e ligação",
-        type: "interface",
-      },
-      {
-        title: "Dashboard Comercial com KPIs e Funil",
-        caption: "Métricas de conversão, ticket médio e distribuição por canal de origem",
+        title: "Tabela Comparativa de Cotações",
+        caption: "Comparação direta de propostas somando impostos e frete",
         type: "interface",
       },
     ],
   },
 
-  // 03 — SUPPLYHUB: B2B Procurement
+  // 03 — Flow CRM: B2B Commercial Operations & Sales Pipeline
   {
     id: "case-03",
-    slug: "supplyhub-procurement-b2b",
-    coverImage: "/cases/supplyhub-cover.jpg",
+    slug: "flow-crm-b2b",
+    coverImage: "/cases/flow-crm-cover.jpg",
     number: "03",
-    title: "SUPPLYHUB — B2B Procurement & Supplier Network",
+    title: "FLOW CRM: Funil de Vendas & Rotina Comercial B2B",
     subtitle:
-      "Plataforma de cotação corporativa, gestão de compras e homologação de fornecedores para suprimentos industriais.",
-    category: "B2B Procurement / Supply Chain",
-    year: "2024 — Estudo Autoral",
-    company: "Projeto Conceitual / Autoral",
-    role: "Product Designer (Product Architecture, B2B Workflows, UX Research)",
-    duration: "4 semanas (Arquitetura de Suprimentos & Matriz de Cotação)",
+      "Estudo autoral de CRM para vendas entre empresas: visão clara do funil, alertas de clientes sem retorno e ações rápidas para o vendedor ganhar tempo.",
+    category: "Estudo Autoral CRM • Vendas B2B",
+    year: "2024 (Estudo Autoral)",
+    company: "Projeto Autoral",
+    role: "Product Designer (Fluxos Comerciais, UX/UI & Protótipo em React)",
+    duration: "4 semanas (Fluxo de Vendas, Quadro Kanban & Código)",
     tags: [
-      "Procurement",
-      "Supply Chain",
-      "B2B SaaS",
-      "Complex Workflows",
-      "Matrix Comparison",
-      "Concept Project",
+      "Flow CRM",
+      "CRM B2B",
+      "Quadro Kanban",
+      "Gestão de Clientes",
+      "Produtividade Comercial",
+      "Estudo Autoral",
     ],
     featured: true,
     isConcept: true,
-    conceptBadge: "CONCEPT",
+    conceptBadge: "ESTUDO AUTORAL CRM",
 
     overview:
-      "SUPPLYHUB é uma plataforma conceitual criada para simplificar cotações com múltiplos fornecedores e aprovações de compra em empresas e indústrias.",
+      "O Flow CRM foi pensado para equipes comerciais B2B que fazem vendas mais longas e consultivas. Ele substitui planilhas soltas por um quadro visual simples que acompanha desde o primeiro contato até o contrato fechado.",
     context:
-      "Compradores de grandes empresas costumam perder horas trocando e-mails, organizando planilhas diferentes e comparando preços na mão. Isso torna a escolha do fornecedor lenta e sujeita a erros de cálculo.",
+      "No dia a dia comercial, os contatos chegam por indicação, site, telefone e WhatsApp. Sem uma ferramenta prática, negócios esfriam por falta de retorno e ninguém sabe ao certo por que algumas vendas foram perdidas.",
     problem:
-      "Como reunir propostas de vários fornecedores em uma tabela comparativa automática e acelerar a aprovação dos pedidos?",
+      "Como criar um CRM que mostre logo de cara quem precisa de atenção hoje, quanto há em negociação e qual é o próximo passo, sem tomar o tempo do vendedor com cadastros longos?",
 
     users: [
       {
-        target: "Persona Conceitual 01 — Comprador Técnico Industrial (Lucas, 35)",
+        target: "Perfil 01: Vendedor Interno (João, 31)",
         needs:
-          "Criar RFQs detalhadas com especificações técnicas e comparar propostas de 5+ fornecedores lado a lado.",
+          "Saber para quem ligar primeiro hoje, ver o histórico de conversas na mesma tela e mandar mensagens rápidas.",
         behaviors:
-          "Negocia prazos e descontos por lote; precisa justificar a escolha do fornecedor com base em custo total (TCO).",
+          "Fala com dezenas de clientes por dia no WhatsApp e telefone; precisa de agilidade e poucos cliques.",
         painPoints:
-          "Planilhas recebidas em formatos diferentes exigindo compilação manual demorada.",
+          "Esquecer retornos importantes na correria e perder tempo preenchendo telas lentas.",
       },
       {
-        target: "Persona Conceitual 02 — Diretor de Suprimentos / CFO (Cláudia, 48)",
+        target: "Perfil 02: Gestor Comercial (Marcus, 35)",
         needs:
-          "Aprovação ágil de ordens de compra de alto valor com trilha de auditoria e conformidade de compliance.",
+          "Enxergar o valor total em negociação, destravar propostas paradas e saber por que negócios foram perdidos.",
         behaviors:
-          "Aprova compras pelo celular ou notebook entre reuniões; precisa de visão resumida de limites orçamentários.",
+          "Acompanha metas toda semana e ajuda a equipe a priorizar as melhores oportunidades.",
         painPoints:
-          "Processos de aprovação travados por falta de justificativas anexadas ou documentação incompleta.",
+          "Não saber se a equipe está perdendo vendas por preço, prazo ou concorrente.",
+      },
+      {
+        target: "Perfil 03: Cliente Comprador B2B (Carlos, 44)",
+        needs:
+          "Receber propostas claras, no prazo combinado e sem precisar repetir tudo o que já conversou.",
+        behaviors:
+          "Compara fornecedores com calma e valoriza atendimento organizado.",
+        painPoints:
+          "Vendedores que somem por dias ou mandam orçamentos confusos.",
       },
     ],
 
     research: {
       approach:
-        "Investigação conceitual de fluxos de procurement em sistemas ERP corporativos (SAP Ariba, Coupa e Mercado Eletrônico), mapeando os maiores pontos de fricção na fase de equalização de propostas.",
+        "Análise da rotina de equipes comerciais B2B e estudo de ferramentas conhecidas (Pipedrive, HubSpot, Salesforce e Attio) para identificar o que ajuda e o que atrapalha o vendedor.",
       keyQuestions: [
-        "Como apresentar custos adicionais (impostos, fretes CIF/FOB) sem ocultar o preço unitário da peça?",
-        "Qual o modelo ideal de aprovação multinível sem gerar filas de espera de dias?",
+        "O que o vendedor precisa bater o olho e entender nos primeiros 5 segundos ao abrir o CRM?",
+        "Como avisar de um jeito simples que um cliente está há mais de 3 dias esperando resposta?",
+        "Como ver o histórico completo de uma empresa sem perder a visão do quadro de vendas?",
       ],
       activities: [
-        "Mapeamento de 5 fluxos de RFQ industrial e equalização técnica de itens",
-        "Estruturação da Matriz Comparativa de Propostas com ranking automático",
+        "Desenho do funil em 7 etapas claras, do Novo Contato ao Fechamento",
+        "Criação de paleta visual limpa e descansada para uso diário",
+        "Construção do protótipo interativo em React: Kanban com arrastar e soltar, painel lateral do cliente, registro de ligações e modelos de WhatsApp",
+      ],
+      benchmarkingNotes: [
+        "Muitos CRMs pedem dezenas de campos obrigatórios logo na entrada, fazendo o vendedor abandonar o uso.",
+        "Ideia central: mostrar sempre a 'Próxima Ação' no card ajuda a manter o funil em movimento.",
       ],
     },
 
+    hypotheses: [
+      {
+        hypothesis: "'Próxima Ação' sempre visível no card",
+        rationale:
+          "Mostrar claramente 'o que fazer' e 'quando' direto no quadro ajuda a evitar clientes esquecidos.",
+      },
+      {
+        hypothesis: "Painel lateral sem sair do funil",
+        rationale:
+          "Consultar conversas e mandar WhatsApp em uma gaveta lateral evita abrir várias abas e economiza tempo.",
+      },
+    ],
+
     insights: [
       {
-        title: "Insight 01 — Preço unitário não define a melhor compra",
+        title: "Insight 01: O CRM precisa economizar tempo do vendedor",
         description:
-          "O menor valor de tabela muitas vezes é anulado por frete caro, prazo de entrega excessivo ou condições ruins de pagamento. A matriz precisa calcular o custo real consolidado.",
+          "Atalhos para registrar ligação e enviar mensagem pronta de WhatsApp fazem o sistema trabalhar a favor do vendedor, não contra ele.",
+      },
+      {
+        title: "Insight 02: Saber por que perdeu ajuda a vender melhor",
+        description:
+          "Perguntar de forma simples o motivo da perda (preço, prazo, concorrente) dá dados valiosos para a empresa ajustar sua oferta.",
+      },
+      {
+        title: "Insight 03: Visual limpo cansa menos ao longo do dia",
+        description:
+          "Fundo claro neutro com destaques em azul só nos botões principais deixa a leitura leve mesmo com dezenas de cards abertos.",
       },
     ],
 
     opportunity:
-      "Desenvolver uma matriz inteligente de equalização de propostas que calcule automaticamente o melhor cenário de compra e permita aprovação com 1 clique.",
+      "Criar um espaço de trabalho comercial direto ao ponto: fácil para quem vende atualizar e claro para quem gerencia acompanhar.",
     goals: [
-      "Projetar a Matriz de Cotação Multi-Fornecedor com filtros de prazo e pontuação de conformidade",
-      "Estruturar o fluxo de aprovação multinível com limites de alçada claros",
+      "Montar um painel inicial com os números principais do mês e visão do funil",
+      "Criar o quadro Kanban interativo onde é possível mover negociações e ver alertas de atraso",
+      "Desenhar o painel lateral do cliente com linha do tempo de conversas e tarefas",
+      "Incluir modelos rápidos de WhatsApp comercial e registro simples de ligações",
     ],
     constraints: [
-      "Complexidade de regras tributárias de compra (ICMS, IPI, Substituição Tributária)",
+      "Manter a tela limpa e organizada mesmo quando há muitas negociações abertas",
+      "Funcionar muito bem em telas de notebook e monitor comercial, mantendo boa leitura no celular",
     ],
 
     process: [
-      "01. Mapeamento de Jornada de Compra e Homologação",
-      "02. Wireframing da Matriz Comparativa",
-      "03. Design da Interface com Foco em Alta Densidade de Dados",
+      "01. Entendimento da rotina comercial B2B",
+      "02. Definição das 7 etapas do funil de vendas",
+      "03. Criação dos componentes visuais limpos",
+      "04. Construção do protótipo navegável em React e TypeScript",
+      "05. Implementação do arrastar e soltar, motivos de perda e painel lateral",
+      "06. Revisão das tarefas diárias (retornos, ligações e WhatsApp)",
     ],
 
     flows: {
-      title: "Fluxo de Requisição e Homologação de Compra",
+      title: "Jornada da Venda B2B no Flow CRM",
       description:
-        "Da abertura da requisição técnica pelo setor fabril até a homologação da proposta vencedora e envio da Ordem de Compra.",
+        "Da chegada do contato até o envio da proposta e o fechamento do negócio.",
       diagramSteps: [
-        "Requisição: Cadastro de especificações e quantidades demandadas",
-        "Disparo de RFQ: Envio automático de solicitação de cotação a fornecedores homologados",
-        "Equalização: Análise comparativa na Matriz com cálculo de impostos",
-        "Aprovação & OC: Assinatura eletrônica e envio da Ordem de Compra oficial",
+        "Entrada: Novo contato chega pelo site, indicação, telefone ou WhatsApp",
+        "Qualificação: Entendimento do perfil da empresa e do que ela precisa",
+        "Apresentação: Reunião ou demonstração da solução",
+        "Proposta: Envio de valores, prazos e condições comerciais",
+        "Negociação: Retornos acompanhados de perto com alerta de prazo",
+        "Fechamento: Venda ganha (ou registro rápido do motivo caso não feche)",
       ],
     },
 
     wireframes: {
-      title: "Matriz de Comparação de Cotações",
+      title: "Organização da Tela Principal",
       description:
-        "Layout em grade multi-colunas comparando fornecedores, prazos de entrega, SLAs e custos adicionais.",
+        "Menu simples à esquerda, busca rápida no topo (atalho /) e área central focada nas negociações do dia.",
       focusPoints: [
-        "Destaque visual da proposta mais vantajosa com badge de recomendação",
-        "Detalhamento expansível de taxas de frete e regras fiscais por estado",
+        "Card enxuto mostrando valor, chance de fechar e próxima ação",
+        "Painel lateral que abre os detalhes do cliente sem tirar o funil do fundo",
+        "Lista de retornos do dia separada por prioridade",
       ],
     },
 
     ui: {
-      title: "Direção Visual: Precision Data & Industrial Clarity",
+      title: "Visual Corporativo Leve e Direto",
       description:
-        "Estética sóbria e funcional voltada a compradores que passam o dia analisando números e especificações técnicas de materiais.",
+        "Cartões brancos bem divididos, letras fáceis de ler e cores usadas com intenção: azul para ações principais e âmbar para avisos de atraso.",
       systemHighlights: [
-        "Matriz comparativa com destaque cromático para melhor preço, melhor prazo e melhor SLA",
-        "Painel de trilha de aprovações com status em tempo real por gestor",
+        "Resumo do funil mostrando quanto avança em cada etapa",
+        "Colunas do Kanban somando valores automaticamente",
+        "Lista de clientes com busca rápida e filtros por setor",
+        "Painel lateral reunindo histórico, anotações, ligações e WhatsApp",
       ],
     },
 
+    systemStates: [
+      {
+        state: "Aviso de Negócio Parado (3 Dias)",
+        scenario: "A oportunidade ficou mais de 3 dias sem nenhum contato registrado.",
+        solution:
+          "O card ganha um aviso visível e gera uma tarefa prioritária de retorno para o vendedor.",
+      },
+      {
+        state: "Motivo de Venda Perdida",
+        scenario: "O vendedor move o card para 'Perdido'.",
+        solution:
+          "Uma janela rápida pede o motivo principal (Preço, Concorrente, Sem orçamento, Prazo) em apenas um clique.",
+      },
+      {
+        state: "Abertura Direta Após Cadastrar",
+        scenario: "Um novo cliente potencial acaba de ser salvo.",
+        solution:
+          "O sistema já abre o painel lateral desse cliente para o vendedor registrar o primeiro contato na hora.",
+      },
+    ],
+
     prototype: {
       description:
-        "Showcase completo do SUPPLYHUB apresentando a Matriz de Cotações interativa, comparador de fornecedores e painel de pedidos.",
-      type: "Interactive Procurement Matrix Showcase",
-      linkPlaceholder: "[Link para Protótipo do SUPPLYHUB no Figma]",
+        "Protótipo navegável do Flow CRM com dados fictícios: Dashboard comercial, Quadro Kanban com arrastar e soltar, Lista de Clientes com painel lateral, modelos de WhatsApp, Tarefas e Busca rápida (/).",
+      type: "Protótipo Interativo Navegável em Código",
+      linkPlaceholder: "Disponível logo abaixo nesta página",
+      interactionPoints: [
+        "Arraste cards de vendas entre as colunas do quadro Kanban",
+        "Cadastre um novo lead de teste e veja o painel lateral abrir na hora",
+        "Teste o envio de mensagens comerciais prontas para WhatsApp",
+        "Marque tarefas de retorno como concluídas na lista do dia",
+        "Use a busca rápida (/) para achar empresas ou contatos",
+      ],
     },
 
     validation: {
-      method: "Análise Heurística de Equalização de Propostas",
+      method: "Critérios de Uso e Plano de Teste",
       description:
-        "Critério planejado para avaliar velocidade de escolha de cenários comparando layout matricial versus abas convencionais.",
+        "Pontos definidos para avaliar rapidez de leitura e facilidade de uso com vendedores reais.",
       findings: [
-        "Hipótese de design: exibição simultânea de frete e preço tende a reduzir o tempo de análise comparativa",
+        "Avaliar se o vendedor leva menos segundos para registrar uma ligação",
+        "Conferir se a 'Próxima Ação' no card deixa claro quem atender primeiro",
+        "Testar se o modal de motivo de perda é rápido e não atrapalha a rotina",
       ],
     },
 
     solution: {
       summary:
-        "SUPPLYHUB elimina o caos das planilhas na cadeia de suprimentos B2B, entregando clareza analítica e conformidade em cada centavo investido.",
+        "O Flow CRM organiza o dia a dia comercial sem burocracia, deixando claro o que fazer agora para não perder vendas por falta de acompanhamento.",
       keyFeatures: [
         {
-          title: "Matriz Comparativa Equalizada",
+          title: "Quadro Kanban com Próximo Passo",
           description:
-            "Cálculo automático de custo consolidado considerando frete, impostos e prazos.",
+            "Visão clara das etapas com soma automática de valores e alerta de negócios parados.",
         },
         {
-          title: "Workflow de Aprovação por Alçadas",
+          title: "Painel Lateral Completo",
           description:
-            "Direcionamento inteligente da requisição com base no limite orçamentário do gestor.",
+            "Histórico de conversas, ligação e WhatsApp na mesma tela sem perder o filtro do funil.",
+        },
+        {
+          title: "Lista de Retornos do Dia",
+          description:
+            "Tarefas organizadas por urgência para manter todas as conversas em dia.",
         },
       ],
     },
 
     results: {
       summary:
-        "Framework de indicadores propostos para mensuração de valor em procurement:",
+        "Metas que este desenho busca alcançar em uma equipe comercial (estudo autoral):",
       metrics: [
         {
-          label: "Tempo do Ciclo de Compra",
-          value: "Lead Time de Cotação (RFQ)",
+          label: "Negócios Parados",
+          value: "Diminuir clientes esquecidos",
           type: "metric_goal",
         },
         {
-          label: "Economia Gerada",
-          value: "Saving Realizado (%)",
+          label: "Primeiro Atendimento",
+          value: "Resposta em menos de 15 min",
+          type: "metric_goal",
+        },
+        {
+          label: "Aproveitamento",
+          value: "Mais propostas virando venda",
+          type: "metric_goal",
+        },
+        {
+          label: "Ritmo Diário",
+          value: "Mais retornos feitos no prazo",
           type: "metric_goal",
         },
       ],
     },
 
     learnings: [
-      "Em sistemas de suprimentos, clareza nos cálculos fiscais é o fator número um para adoção por compradores experientes.",
+      "Um bom CRM não pode parecer trabalho extra; ele precisa ser o atalho que facilita o dia do vendedor.",
+      "Deixar o próximo passo sempre visível evita que boas oportunidades esfriem por esquecimento.",
+      "Visual limpo e sem excesso de cores ajuda muito quem passa o dia inteiro olhando para o funil.",
     ],
 
     galleryPlaceholders: [
       {
-        title: "Matriz de Comparação de Cotações",
-        caption: "Equalização simultânea de 5 propostas com cálculo de TCO",
+        title: "Quadro Kanban de Vendas",
+        caption: "Colunas com valores somados e próximo passo em cada negócio",
+        type: "interface",
+      },
+      {
+        title: "Painel Lateral do Cliente",
+        caption: "Histórico de contatos e atalhos de WhatsApp e ligação",
+        type: "interface",
+      },
+      {
+        title: "Painel de Indicadores Comerciais",
+        caption: "Resumo de vendas, metas e evolução do funil",
         type: "interface",
       },
     ],
@@ -711,282 +710,280 @@ export const casesData: CaseStudy[] = [
     slug: "frame-interactive-video",
     coverImage: "/cases/frame-cover.jpg",
     number: "04",
-    title: "FRAME — Interactive Video Platform",
+    title: "FRAME: Player de Vídeo Interativo para Estudo",
     subtitle:
-      "Plataforma de streaming e vídeo contextual, transformando a reprodução passiva em uma experiência ativa de aprendizado e descoberta.",
-    category: "Video Platform / Streaming / Content Product",
-    year: "2024 — Estudo Autoral",
-    company: "Projeto Conceitual / Autoral",
-    role: "Product Designer (Player UX, Arquitetura de Informação, Prototipagem)",
-    duration: "4 semanas (Conceito, Fluxos e Design do Player)",
+      "Plataforma conceitual de vídeo onde capítulos, materiais de apoio, transcrição e anotações funcionam ao lado da aula sem precisar pausar.",
+    category: "Estudo Autoral • Vídeo Interativo & Educação",
+    year: "2024 (Estudo Autoral)",
+    company: "Projeto Autoral",
+    role: "Product Designer (Experiência do Player, Fluxos & Protótipo)",
+    duration: "4 semanas (Conceito, Fluxos e Protótipo Interativo)",
     tags: [
-      "Video Platform",
-      "Interactive Streaming",
+      "Vídeo Interativo",
+      "Educação & Estudo",
       "Player UX",
-      "Information Architecture",
-      "Content Product",
-      "Concept Project",
+      "Notas Sincronizadas",
+      "Atalhos de Teclado",
+      "Estudo Autoral",
     ],
     featured: true,
     isConcept: true,
-    conceptBadge: "CONCEPT",
+    conceptBadge: "ESTUDO AUTORAL",
 
     overview:
-      "FRAME é uma plataforma conceitual de vídeo para quem estuda e pesquisa. O produto transforma o vídeo em um espaço interativo, permitindo consultar capítulos, links e notas ao mesmo tempo em que assiste, sem precisar pausar a reprodução.",
+      "O FRAME é um estudo de player de vídeo pensado para quem assiste aulas, palestras e conteúdos técnicos. Ele permite ver links citados, ler a fala do vídeo e anotar ideias no minuto exato sem precisar pausar a reprodução.",
     context:
-      "Nos sites de vídeo comuns, links e materiais complementares costumam ficar escondidos no texto abaixo do player. Quem quer consultar uma referência precisa pausar o vídeo, abrir outra aba e perder o foco.",
+      "Nos players comuns, materiais extras ficam escondidos lá embaixo na descrição. Quando a pessoa sai da tela cheia para procurar um link ou anotar algo, acaba abrindo outras abas e perdendo a concentração.",
     problem:
-      "Como permitir que as pessoas consultem materiais relacionados a um vídeo sem precisar pausar ou sair da tela?",
+      "Como consultar materiais citados em uma aula e fazer boas anotações sem interromper o vídeo nem sair da tela?",
 
     users: [
       {
-        target: "Persona Conceitual 01 — O Estudante / Aprendiz Autodidata (Felipe, 24)",
+        target: "Perfil 01: Estudante de Cursos Online (Felipe, 24)",
         needs:
-          "Consome palestras e tutoriais técnicos longos (40m+); precisa consultar referências, slides e links sem perder o raciocínio.",
+          "Assistir aulas longas (40 min ou mais) consultando slides, códigos e links sem perder o raciocínio.",
         behaviors:
-          "Gosta de assistir vídeos em tela cheia e tomar notas; odeia pausar áudio para caçar links na descrição.",
+          "Prefere estudar em tela ampla e fazer anotações rápidas pelo teclado.",
         painPoints:
-          "Perde o fio da meada ao alternar entre abas externas e desiste de vídeos com mais de 30 minutos.",
+          "Perde o foco toda vez que precisa pausar o vídeo e caçar links na descrição.",
       },
       {
-        target: "Persona Conceitual 02 — A Pesquisadora Técnica & Arquiteta (Marina, 36)",
+        target: "Perfil 02: Arquiteta e Pesquisadora (Marina, 36)",
         needs:
-          "Usa vídeos para benchmarking técnico e especificações de materiais; precisa navegar rapidamente por nós conceituais e localizar trechos na transcrição.",
+          "Achar rápido o minuto exato em que o palestrante fala sobre um material ou medida específica.",
         behaviors:
-          "Busca termos técnicos na transcrição para ir direto ao trecho exato onde o palestrante aborda parâmetros construtivos.",
+          "Usa a busca na transcrição para pular direto para a parte técnica que interessa.",
         painPoints:
-          "Barras de progresso opacas não revelam onde os conceitos começam e terminam.",
+          "Barras de tempo comuns não mostram onde começa cada assunto da palestra.",
       },
       {
-        target: "Persona Conceitual 03 — O Professor & Curador Monográfico (Dr. Kenzo, 52)",
+        target: "Perfil 03: Professor e Criador de Conteúdo (Kenzo, 52)",
         needs:
-          "Elaborar sínteses curriculares a partir de ensaios audiovisuais e arquivar referências estruturais com timecode exato.",
+          "Separar trechos importantes de vídeos com o minuto marcado e baixar um resumo organizado para seus alunos.",
         behaviors:
-          "Toma notas pontuais com timestamps e precisa exportar fichamentos organizados para compartilhamento com alunos.",
+          "Anota observações durante o vídeo e gosta de compartilhar resumos limpos.",
         painPoints:
-          "Necessidade de transcrever manualmente citações pausando o vídeo a cada 5 segundos.",
+          "Ter que pausar e voltar o vídeo a cada poucos segundos para copiar trechos na mão.",
       },
     ],
 
     research: {
       approach:
-        "Pesquisa exploratória conceitual baseada em benchmarking de plataformas audiovisuais (YouTube, Coursera, Loom, Twitch e Masterclass), analisando a sobrecarga cognitiva gerada por saltos constantes para fora do player.",
+        "Comparação prática de plataformas de vídeo e ensino (YouTube, Coursera, Loom e Masterclass) observando o que faz o aluno pausar, sair da tela ou desistir da aula.",
       keyQuestions: [
-        "Por que usuários abandonam vídeos educativos técnicos antes dos 50% de reprodução?",
-        "Qual o impacto cognitivo de pausar o áudio para ler um artigo citado versus consumir esse texto de forma integrada e não-bloqueante?",
-        "De que forma a barra de tempo pode se transformar em um índice semântico navegável em vez de um mero relógio geométrico?",
+        "Por que tanta gente abandona aulas em vídeo antes da metade?",
+        "Como mostrar um gráfico ou link citado pelo professor sem tampar o vídeo nem cortar o áudio?",
+        "Como transformar a barra de tempo em um guia visual fácil de navegar?",
       ],
       activities: [
-        "Mapeamento de atritos e quebras de foco na jornada de consumo de vídeos técnicos no YouTube e MOOCs",
-        "Análise de padrões de Split-Screen e gavetas de contexto laterais em ferramentas de mídia",
-        "Formulação dos princípios de 'Non-Blocking Playback' para o player do FRAME",
-        "Benchmark de ergonomia de atalhos de teclado (Vim/YouTube/NLEs profissionais) para navegação orientada a teclado",
+        "Levantamento dos principais momentos de distração ao estudar pelo YouTube e plataformas de curso",
+        "Estudo de telas divididas (vídeo + painel de apoio lateral)",
+        "Criação de atalhos simples de teclado para controlar o vídeo e anotar sem usar o mouse",
       ],
       benchmarkingNotes: [
-        "YouTube: Monopólio passivo em 16:9; descrição sepultada abaixo da dobra; pausas obrigatórias que quebram o fluxo de raciocínio.",
-        "Coursera / edX: Bom suporte a transcrição sincronizada, mas quebra o ritmo com bloqueios de tela rígidos.",
-        "Loom: Ágil para comunicação assíncrona corporativa, porém sem camada semântica estrutural ou dossiê exportável.",
-        "Masterclass: Alta cinematografia e requinte estético, porém com interatividade passiva e zero notas técnicas acopladas.",
-        "FRAME (Proposta Conceitual): Combinação de viewport 2.39:1 com trilha de dados contextual (Knowledge Rail) e transcrição sincronizada.",
+        "YouTube: Ótimo player, mas esconde links na descrição e tira a pessoa da tela cheia para ler.",
+        "Coursera: Tem boa transcrição, mas costuma separar o vídeo das anotações.",
+        "Loom: Rápido para recados de trabalho, mas não foi feito para organizar material de estudo.",
+        "Masterclass: Visual bonito de cinema, mas pouco interativo para quem quer pesquisar termos e exportar notas.",
+        "Proposta do FRAME: Vídeo limpo à esquerda + painel vivo à direita com capítulos, plantas, transcrição e notas.",
       ],
     },
 
     hypotheses: [
       {
-        hypothesis: "Hipótese de Split-Context sem Pausa",
+        hypothesis: "Painel lateral sem pausar a aula",
         rationale:
-          "Hipótese projetada: permitir que um painel lateral sincronize materiais ao áudio contínuo busca reduzir em ~45% a distração por abas externas.",
+          "Mostrar materiais citados ao lado do vídeo evita que a pessoa abra outras abas e se distraia.",
       },
       {
-        hypothesis: "Hipótese do Scrubber Semântico",
+        hypothesis: "Barra de tempo marcada por temas",
         rationale:
-          "Hipótese projetada: exibir nós categorizados com pré-visualização na barra de tempo busca reduzir o tempo para localizar momentos-chave.",
+          "Pequenos pontos visuais na barra ajudam a encontrar explicações importantes em segundos.",
       },
       {
-        hypothesis: "Hipótese da Exportação de Dossiê Monográfico",
+        hypothesis: "Resumo de notas pronto para baixar",
         rationale:
-          "Hipótese projetada: digitação de notas ao vivo com exportação em Markdown tende a elevar a retenção prática durante o estudo.",
+          "Anotar direto na tela já salvando o minuto do vídeo facilita revisar a matéria depois.",
       },
     ],
 
     insights: [
       {
-        title: "Insight 01 — A quebra de imersão é o maior vetor de abandono",
+        title: "Insight 01: Sair da tela cheia quebra o foco",
         description:
-          "Cada vez que o usuário precisa sair da tela cheia para procurar um link citado, a probabilidade de distração em abas concorrentes dispara.",
+          "Cada vez que o aluno minimiza a aula para procurar um arquivo externo, cresce a chance de ele se perder em outras abas.",
       },
       {
-        title: "Insight 02 — A barra de progresso convencional é uma caixa preta",
+        title: "Insight 02: A barra de tempo comum esconde o conteúdo",
         description:
-          "Linhas de progresso sem contexto semântico forçam o espectador a chutar onde está a informação que ele precisa.",
+          "Sem marcações claras, procurar uma explicação num vídeo de 1 hora vira tentativa e erro.",
       },
       {
-        title: "Insight 03 — A hierarquia sensorial deve ser preservada",
+        title: "Insight 03: Nada deve tampar a imagem principal",
         description:
-          "O enquadramento cinematográfico deve ser intocado; dados e diagramas pertencem ao trilho lateral, sem competir com a face do orador.",
+          "Gráficos, links e textos funcionam muito melhor em uma coluna ao lado do que jogados por cima do rosto de quem fala.",
       },
     ],
 
     opportunity:
-      "Construir uma plataforma onde o player seja um hub de conhecimento vivo: o áudio continua contínuo enquanto o espectador explora camadas contextuais ao lado da cena principal.",
+      "Transformar o player de vídeo em uma mesa de estudo completa: o vídeo segue limpo enquanto o painel ao lado acompanha cada assunto no tempo certo.",
     goals: [
-      "Desenhar o sistema de Interactive Moments acoplado à linha do tempo com nós interativos categorizados",
-      "Garantir que a exploração contextual não bloqueie nem pause o fluxo de reprodução cinematográfica",
-      "Projetar sincronização instantânea de transcrição e busca contextual",
-      "Implementar navegação orientada a teclado via atalhos consistentes",
+      "Criar marcadores visuais na barra de tempo para cada momento importante da aula",
+      "Permitir consultar plantas, referências e links sem pausar o vídeo",
+      "Incluir busca instantânea na transcrição falada",
+      "Adicionar atalhos de teclado práticos e download das anotações em texto",
     ],
     constraints: [
-      "O painel contextual não pode poluir visualmente nem competir com o enquadramento do vídeo",
-      "Manter estrito alinhamento com o design system obsidian (#080808) e WCAG AAA em contraste",
+      "O painel lateral precisa ser discreto para não cansar a vista nem roubar atenção do vídeo",
+      "Garantir ótimo contraste de leitura no tema escuro do player",
     ],
 
     process: [
-      "01. Diagnóstico de Gargalos em Players Tradicionais e Mapeamento de Fricção",
-      "02. Mapeamento de Nós de Linha do Tempo e Categorização de Momentos",
-      "03. Wireframing do Split Player (Desktop 21:9 & Mobile 9:16)",
-      "04. Design System do Player, Paleta Coral Vermillion e Prototipação Funcional",
-      "05. Validação Heurística e Definição do Framework de Métricas de Retenção",
+      "01. Análise de Players Atuais e Pontos de Distração",
+      "02. Desenho dos Marcadores na Barra de Tempo",
+      "03. Rascunhos da Tela Dividida (Desktop e Celular)",
+      "04. Visual do Player e Construção do Protótipo Interativo",
+      "05. Revisão de Atalhos e Critérios de Teste",
     ],
 
     flows: {
-      title: "Arquitetura da Informação & Fluxo do Player Interativo",
+      title: "Como Funciona o Estudo no FRAME",
       description:
-        "Jornada ponta a ponta do FRAME: da descoberta na Home até o consumo não-linear e salvamento de materiais na biblioteca.",
+        "Do momento em que a pessoa dá play até a revisão de trechos e download das suas anotações.",
       diagramSteps: [
-        "Descoberta: Busca Semântica com Pré-visualização de Trechos e Capítulos",
-        "Reprodução: Início do Vídeo 21:9 com Timeline Marcada por Micro-Nós Categorizados",
-        "Interação Contextual: Disparo de Interactive Moment no Knowledge Rail sem Interrupção de Áudio",
-        "Anotação & Síntese: Gravação de Notas Pessoais no Timecode e Exportação do Dossiê Markdown",
+        "Escolha: Abertura da aula já vendo os temas marcados na barra de tempo",
+        "Reprodução: Vídeo limpo rodando enquanto o painel lateral acompanha o minuto atual",
+        "Consulta: Clique nos marcadores ou busca na fala para ver plantas e dados técnicos",
+        "Resumo: Registro de notas com minuto automático e download em 1 clique",
       ],
     },
 
     wireframes: {
-      title: "Wireframes do Player & Painel Contextual",
+      title: "Divisão da Tela do Player",
       description:
-        "Estruturação espacial da tela principal em proporção cinematográfica 21:9 com Knowledge Rail sincronizado.",
+        "Vídeo amplo ocupando o destaque principal e coluna lateral organizada em abas simples.",
       focusPoints: [
-        "Linha do tempo com nós clicáveis sinalizando a natureza do momento (Conceito, Nó Ativo, Artefato)",
-        "Gaveta lateral com 5 abas modulares: Nós, Capítulos, Transcrição, Debates e Dossiê MD",
-        "Atalhos de teclado universais (Espaço, J/L, [ / ], F, B, M, T, /) para controle sem mouse",
+        "Barra de tempo com pontos clicáveis indicando conceitos e materiais extras",
+        "Painel lateral com abas claras: Destaques, Capítulos, Transcrição, Conversa e Notas",
+        "Atalhos de teclado fáceis de lembrar para avançar, voltar, mudar modo e anotar",
       ],
     },
 
     ui: {
-      title: "Direção Visual: Cinema Editorial & Tectônica Digital",
+      title: "Visual de Cinema Confortável para Ler",
       description:
-        "Linguagem visual inspirada em cinematecas modernas com superfícies em obsidian (#080808) e moldura anamórfica 21:9.",
+        "Fundo escuro suave (#080808) que valoriza o vídeo e usa cor de destaque coral (#ff5352) apenas para guiar onde clicar.",
       systemHighlights: [
-        "Paleta Obsidian Base (#080808) & Coral Vermillion (#ff5352) para guiar o foco sem ofuscamento visual",
-        "Viewport Anamórfico 2.39:1 com HUD de especificações técnicas (SMPTE 24.000 FPS • DCI 4K)",
-        "Marcadores de Disparo de Contexto sincronizados ao timecode matemático do vídeo",
-        "Inspeção técnica em modal axonométrico da planta estrutural do templo",
+        "Tema escuro confortável para assistir aulas longas sem cansar os olhos",
+        "Marcadores sincronizados com o segundo exato do vídeo",
+        "Visualização detalhada de plantas e dados técnicos sem sair da aula",
       ],
     },
 
     systemStates: [
       {
-        state: "Empty Moments State",
-        scenario: "Vídeos sem nós contextuais interativos cadastrados.",
+        state: "Vídeo Sem Materiais Extras",
+        scenario: "Quando um vídeo comum não tem links nem plantas cadastradas.",
         solution:
-          "A régua de contexto recolhe suavemente, expandindo o vídeo para proporção cinematográfica ampla 21:9.",
+          "O painel lateral se recolhe suavemente e o vídeo ocupa a largura total da tela.",
       },
       {
-        state: "Theater Mode (Modo Cinema Expandido)",
-        scenario: "Quando o espectador prefere focar 100% no enquadramento audiovisual amplo.",
+        state: "Modo Cinema Focado",
+        scenario: "Quando a pessoa quer apenas assistir sem ver o painel lateral.",
         solution:
-          "O viewport anamórfico preenche a largura total (12 colunas) e o Knowledge Rail se transforma em barra de estado compacta.",
+          "Com 1 clique (ou tecla T), o painel lateral fecha e deixa só o vídeo em destaque.",
       },
     ],
 
     prototype: {
       description:
-        "Showcase completo do FRAME com player anamórfico interativo (21:9), marcadores de contexto ativo, transcrição sincronizada e gaveta de dossiê monográfico exportável em Markdown.",
-      type: "Interactive Cinema Player & Curatorial Knowledge Rail",
-      linkPlaceholder: "[Link para Protótipo do Player no Figma]",
+        "Protótipo interativo do player FRAME com vídeo sincronizado, pontos clicáveis na barra de tempo, busca na transcrição, inspeção de planta 3D e bloco de notas para baixar.",
+      type: "Player Interativo Navegável em Código",
+      linkPlaceholder: "Disponível logo abaixo nesta página",
       interactionPoints: [
-        "Navegação na timeline clicando nos nós para sincronizar dados contextuais",
-        "Busca em tempo real na transcrição curatorial com salto milimétrico para o trecho falado",
-        "Abertura e inspeção da Planta 3D Axonométrica com especificações de concreto 4000 PSI",
-        "Alternância entre os modos Desktop (21:9), Mobile (Split Vertical) e Capítulos Bento",
-        "Gravação de notas pessoais no timecode atual e exportação em 1-clique do Dossiê em Markdown",
+        "Clique nos pontos da barra de tempo para ver o painel lateral mudar na hora",
+        "Busque palavras na transcrição e pule direto para aquele trecho do vídeo",
+        "Abra a visualização técnica da planta arquitetônica sem sair da tela",
+        "Alterne entre a visão Desktop, Mobile e Grade de Capítulos",
+        "Escreva uma nota de estudo e baixe o arquivo .md com os minutos gravados",
       ],
     },
 
     validation: {
-      method: "Roteiro de Testes de Usabilidade Comparativos e Análise de Carga Cognitiva",
+      method: "Plano de Teste Comparativo de Uso",
       description:
-        "Protocolo conceitual estruturado para avaliar carga cognitiva e velocidade de localização de materiais em validação futura.",
+        "Roteiro planejado para testar se estudantes acham informações mais rápido no FRAME do que num player comum.",
       findings: [
-        "Critério a validar: acesso a especificações complementares sem pausar o áudio",
-        "Critério a validar: agilidade na localização de termos técnicos na transcrição",
-        "Critério a validar: redução da dispersão para abas externas durante o estudo",
+        "Testar se o usuário consegue ver um material citado sem pausar o vídeo",
+        "Medir quão rápido ele encontra uma palavra específica usando a transcrição",
+        "Observar se o bloco de notas integrado evita abrir aplicativos externos",
       ],
     },
 
     solution: {
       summary:
-        "FRAME transforma o vídeo de um formato fechado e linear em uma mídia aberta, interativa e pesquisável, unindo a imersão sensorial do cinema à profundidade de um ambiente de pesquisa acadêmica.",
+        "O FRAME transforma o vídeo em um ambiente prático de aprendizado: você assiste com conforto, consulta referências ao lado e sai com suas anotações prontas.",
       keyFeatures: [
         {
-          title: "Sistema de Interactive Moments",
+          title: "Pontos Interativos na Barra",
           description:
-            "Nós contextuais na timeline que apresentam definições, compressão de concreto e dados técnicos sem pausar o fluxo narrativo.",
+            "Mostram conceitos, medidas e arquivos extras no momento certo sem travar o vídeo.",
         },
         {
-          title: "Transcrição Sincronizada em 4ms",
+          title: "Transcrição Viva com Busca",
           description:
-            "Índice vivo com rolagem automática, correspondência imediata de termos falados e salto preciso.",
+            "Texto acompanhando a fala em tempo real; clicou na frase, o vídeo vai para lá.",
         },
         {
-          title: "Dossiê Monográfico em Markdown",
+          title: "Notas Prontas para Baixar",
           description:
-            "Exportação em 1-clique de síntese completa de estudo, incluindo especificações tectônicas e notas gravadas ao vivo pelo usuário.",
+            "Suas anotações já guardam o minuto da aula e podem ser baixadas em 1 clique.",
         },
       ],
     },
 
     results: {
       summary:
-        "Framework conceitual de produto desenhado com hipóteses para futura validação (metas conceituais — não medidas em produção):",
+        "Metas que este projeto buscaria validar em testes reais com estudantes (estudo autoral):",
       metrics: [
         {
-          label: "Hipótese: Taxa de Interação",
-          value: "Meta IRM > 1.8 ações/min",
+          label: "Uso do Painel Lateral",
+          value: "Consultas sem pausar a aula",
           type: "metric_goal",
         },
         {
-          label: "Hipótese: Conclusão de Vídeos",
-          value: "Meta +48% em vídeos >15min",
+          label: "Aulas Concluídas",
+          value: "Mais alunos indo até o fim",
           type: "metric_goal",
         },
         {
-          label: "Hipótese: Descoberta de Nós",
-          value: "Meta 74% de uso do Rail",
+          label: "Revisão Rápida",
+          value: "Menos tempo procurando trechos",
           type: "metric_goal",
         },
         {
-          label: "Hipótese: Exportação de Dossiê",
-          value: "Meta 41% de uso do recurso",
+          label: "Resumo Pessoal",
+          value: "Notas baixadas ao fim da aula",
           type: "metric_goal",
         },
       ],
     },
 
     learnings: [
-      "A interface contextual audiovisual deve respeitar a hierarquia sensorial, nunca competindo agressivamente com o enquadramento do vídeo.",
-      "A barra de tempo ganha alto valor utilitário quando passa a ser um sumário semântico e não apenas um relógio de segundos.",
-      "A combinação de atalhos de teclado consistentes favorece uma experiência orientada a teclado durante sessões contínuas de estudo.",
+      "Em produtos de vídeo, recursos extras devem apoiar quem assiste em silêncio, nunca disputar atenção com a imagem.",
+      "Uma barra de tempo bem marcada economiza minutos preciosos na hora de revisar uma matéria.",
+      "Bons atalhos de teclado aceleram o estudo e as anotações sem precisar tirar a mão do teclado.",
     ],
 
     galleryPlaceholders: [
       {
-        title: "Arquitetura do Player FRAME",
-        caption: "Esquema da distribuição Split Screen em proporção 21:9",
+        title: "Divisão da Tela do Player FRAME",
+        caption: "Vídeo limpo à esquerda e painel sincronizado à direita",
         type: "architecture",
       },
       {
-        title: "Interface do Player com Interactive Moments",
-        caption: "Design de alta fidelidade com transcrição e capítulos sincronizados",
+        title: "Player com Capítulos e Notas",
+        caption: "Transcrição viva e anotações com minuto automático",
         type: "interface",
       },
     ],
@@ -998,265 +995,262 @@ export const casesData: CaseStudy[] = [
     slug: "pulse-social-network",
     coverImage: "/cases/pulse-cover.jpg",
     number: "05",
-    title: "PULSE — Social Network & Consumer Product",
+    title: "PULSE: Rede Social Mobile por Assuntos e Comunidades",
     subtitle:
-      "Rede social baseada em interesses e comunidades, descentralizando a popularidade individual e o ruído algorítmico.",
-    category: "Social Network / Consumer Product",
-    year: "2024 — Estudo Autoral",
-    company: "Projeto Conceitual / Autoral",
-    role: "Product Designer (Conceituação, UX/UI, IA, Product Thinking)",
-    duration: "4 semanas (Conceito & Prototipagem)",
+      "Estudo autoral de aplicativo social que organiza o conteúdo pelos temas que você gosta, sem disputa por curtidas nem feed bagunçado.",
+    category: "Estudo Autoral • App Mobile & Comunidades",
+    year: "2024 (Estudo Autoral)",
+    company: "Projeto Autoral",
+    role: "Product Designer (Conceito, Arquitetura Mobile, UX/UI & Protótipo)",
+    duration: "4 semanas (Conceito, Fluxos e 10 Telas Interativas)",
     tags: [
-      "Consumer Product",
-      "Social Experience",
-      "Information Architecture",
-      "Content Discovery",
-      "Community",
-      "Concept Project",
+      "App Mobile",
+      "Comunidades",
+      "Arquitetura da Informação",
+      "Descoberta de Conteúdo",
+      "Leitura Calma",
+      "Estudo Autoral",
     ],
     featured: true,
     isConcept: true,
-    conceptBadge: "CONCEPT",
+    conceptBadge: "ESTUDO AUTORAL",
 
     overview:
-      "PULSE é um projeto conceitual de rede social orientada a tópicos e comunidades. A interface substitui a dinâmica de influenciadores e algoritmos virais por uma taxonomia clara de curadoria temática: Pessoas, Assuntos, Comunidades e Eventos.",
+      "O PULSE é um estudo de rede social pelo celular pensado para quem gosta de ler e conversar sobre assuntos específicos. O app separa Pessoas, Assuntos, Comunidades e Eventos em abas próprias para reduzir o ruído do feed.",
     context:
-      "As plataformas sociais convencionais otimizam para retenção por impulsos de curto prazo e polêmicas rápidas. Leitores, designers e pesquisadores que buscam discussões de profundidade enfrentam alta dispersão em feeds generalistas.",
+      "Nas redes sociais tradicionais, o feed mistura fofoca, anúncios e assuntos aleatórios para prender a pessoa rolando a tela. Quem procura boas conversas sobre design, tecnologia ou música acaba cansando rápido.",
     problem:
-      "Como desenhar uma interface social móvel focada em interesses e leitura reflexiva, garantindo descoberta orgânica sem recorrer a gatilhos de rolagem infinita?",
+      "Como desenhar um aplicativo social agradável de ler, onde cada pessoa encontre boas conversas sobre o que gosta logo no primeiro dia?",
 
     users: [
       {
-        target: "Persona Conceitual 01 — A Pesquisadora & Curadora (Lara, 28)",
+        target: "Perfil 01: Leitora Curiosa e Pesquisadora (Lara, 28)",
         needs:
-          "Acompanhar discussões técnicas sobre Design Systems, IA e Filosofia com filtros temáticos precisos e salvamento em coleções.",
+          "Acompanhar conversas sobre Design, IA e livros com filtros simples e salvar bons textos para ler depois.",
         behaviors:
-          "Consome ensaios longos, arquiva referências e prioriza leitura assíncrona sem interrupções de notificações ruidosas.",
+          "Prefere ler com calma, salvar referências em pastas e evitar notificações o tempo todo.",
         painPoints:
-          "Feeds algorítmicos que misturam assuntos desconexos a cada atualização e forçam consumo reativo.",
+          "Feeds que misturam mil assuntos diferentes e fazem perder o que realmente importa.",
       },
       {
-        target: "Persona Conceitual 02 — O Autor Técnico (Rodrigo, 34)",
+        target: "Perfil 02: Autor de Conteúdo Técnico (Rodrigo, 34)",
         needs:
-          "Distribuir análises técnicas e sínteses conceituais diretamente para pessoas interessadas na temática tratada.",
+          "Publicar textos e ideias direto para as pessoas que se interessam por aquele tema, mesmo sem ser famoso.",
         behaviors:
-          "Publica artigos estruturados e valoriza comentários aprofundados em vez de volume bruto de reações superficiais.",
+          "Escreve análises caprichadas e valoriza bons comentários mais do que números de curtidas.",
         painPoints:
-          "Penalização por algoritmos de redes tradicionais que exigem postagens diárias e títulos sensacionalistas para entrega.",
+          "Redes comuns onde um bom texto some em minutos se não tiver título apelativo.",
       },
     ],
 
     research: {
       approach:
-        "Pesquisa exploratória conceitual baseada em benchmarking crítico de arquitetura de plataformas contemporâneas (Reddit, Substack Notes, Bluesky, Mastodon e X/Twitter), mapeando como cada modelo balanceia popularidade versus relevância temática.",
+        "Análise prática de aplicativos de comunidade e texto (Reddit, Substack Notes, Bluesky e X) para entender como equilibrar descoberta de assuntos com uma leitura tranquila.",
       keyQuestions: [
-        "Por que usuários relatam exaustão e sensação de tempo perdido em feeds baseados exclusivamente em engajamento algorítmico?",
-        "Como a separação explícita entre 'Pessoas que sigo' e 'Tópicos que estudo' transforma a saúde mental e a utilidade da plataforma?",
-        "Qual o impacto de ocultar contadores públicos de vaidade na qualidade das respostas e comentários?",
+        "Por que tanta gente fecha redes sociais sentindo que perdeu tempo?",
+        "Como separar 'Pessoas que sigo' de 'Assuntos que quero ler' deixa o uso mais leve?",
+        "O que muda na conversa quando tiramos os contadores gigantes de curtidas da frente?",
       ],
       activities: [
-        "Mapeamento comparativo de modelos de taxonomia e feeds em 5 produtos sociais",
-        "Análise heurística de atritos no onboarding de interesse em produtos de consumo",
-        "Formulação da matriz de grafos: Seguir Pessoas vs Seguir Assuntos vs Participar de Comunidades",
+        "Comparação de como 5 aplicativos diferentes organizam temas, comunidades e comentários",
+        "Desenho de um primeiro acesso rápido onde escolher 3 temas já monta um ótimo feed",
+        "Organização da navegação mobile separando Pessoas, Assuntos, Comunidades e Eventos",
       ],
       benchmarkingNotes: [
-        "Reddit: Excelente em comunidades de nicho, mas com alta barreira de entrada visual.",
-        "Substack Notes: Foco em texto e reflexão, mas dependente do prestígio prévio do autor.",
-        "Bluesky / Mastodon: Modelos abertos, porém com onboarding complexo para usuários comuns.",
+        "Reddit: Ótimas comunidades por assunto, mas visual carregado para quem está chegando.",
+        "Substack Notes: Boa leitura de textos, mas difícil de achar temas se você não conhece os autores.",
+        "Bluesky / Mastodon: Boas ideias abertas, mas configuração inicial confusa para muita gente.",
       ],
     },
 
     hypotheses: [
       {
-        hypothesis: "Descoberta Temática Direta",
+        hypothesis: "Escolher assuntos gera valor no primeiro minuto",
         rationale:
-          "Permitir alternância imediata entre abas temáticas entrega valor desde a primeira sessão, sem exigir que o usuário monte uma lista prévia de contatos.",
+          "Deixar a pessoa seguir temas logo ao entrar entrega um feed interessante mesmo com zero amigos adicionados.",
       },
       {
-        hypothesis: "Foco em Diálogo vs. Curtidas",
+        hypothesis: "Menos foco em curtidas gera melhores respostas",
         rationale:
-          "Substituir contadores de curtidas por volume de reflexões aninhadas incentiva comentários substantivos e reduz o comportamento caça-cliques.",
+          "Destacar os comentários organizados em vez de números de likes incentiva conversas mais sinceras e úteis.",
       },
     ],
 
     insights: [
       {
-        title: "Insight 01 — Grafo Temático vs. Grafo de Personalidades",
+        title: "Insight 01: Seguimos assuntos, não só pessoas",
         description:
-          "O interesse intelectual do usuário se organiza por temas de estudo, e não apenas por círculos de amizade ou celebridades da internet.",
+          "Alguém pode adorar ler sobre arquitetura japonesa sem conhecer nenhum arquiteto famoso para seguir.",
       },
       {
-        title: "Insight 02 — Arquitetura de Fricção Construtiva",
+        title: "Insight 02: Escolher o tema ao postar organiza tudo",
         description:
-          "Exigir a marcação do tópico principal antes de postar melhora a indexação e estimula o autor a estruturar sua contribuição com clareza.",
+          "Pedir para marcar o assunto antes de publicar leva o texto direto para a comunidade certa.",
       },
     ],
 
     opportunity:
-      "Construir um ambiente social calmo (Calm Technology), de alta densidade intelectual e curadoria temática, onde a relevância do conteúdo seja determinada pela afinidade com o assunto e pela qualidade das discussões.",
+      "Criar um aplicativo social mais calmo e bem organizado, onde o alcance vem da qualidade do assunto e não de gritar mais alto.",
     goals: [
-      "Desenhar um onboarding interativo que crie um grafo de interesse claro em menos de 60 segundos",
-      "Estruturar uma arquitetura de informação móvel que unifique Pessoas, Tópicos, Comunidades e Eventos",
-      "Especificar estados resilientes de interface (Empty State, Loading Skeleton, Error State, No Results)",
+      "Criar uma tela inicial rápida para escolher interesses em menos de 1 minuto",
+      "Organizar o topo do app para alternar fácil entre Pessoas, Assuntos e Comunidades",
+      "Desenhar todos os estados reais do app (carregando, sem resultados, erro e pastas salvas)",
     ],
     constraints: [
-      "Baixa tolerância do usuário móvel a configurações longas antes de ver o primeiro feed",
-      "Preservar uma linguagem visual brutalista refinada em obsidian sem ruídos de gamificação",
+      "No celular, o primeiro acesso precisa ser muito rápido para a pessoa não desistir",
+      "Manter visual limpo e confortável para leitura de textos mais longos",
     ],
 
     process: [
-      "01. Enquadramento do Problema & Hipóteses Conceituais",
-      "02. Mapeamento de Personas & Casos de Uso",
-      "03. Arquitetura da Informação & Taxonomia Temática",
-      "04. Wireframing de Baixa Fidelidade Mobile-First",
-      "05. UI Design Final & Especificação de Estados do Sistema",
+      "01. Definição do Problema e Comparação de Apps",
+      "02. Criação dos Perfis de Uso (Quem Lê e Quem Escreve)",
+      "03. Organização das Abas e Comunidades",
+      "04. Rascunhos das Telas Mobile",
+      "05. Design Final das 10 Telas e Simulador Interativo",
     ],
 
     flows: {
-      title: "Arquitetura da Informação & Jornada do Usuário",
+      title: "Caminho do Usuário no Aplicativo",
       description:
-        "Mapeamento das jornadas centrais do PULSE: da personalização no primeiro acesso até a circulação contínua entre tópicos e comunidades.",
+        "Desde a escolha dos primeiros temas no cadastro até a leitura tranquila e participação nas comunidades.",
       diagramSteps: [
-        "Onboarding: Seleção de Interesses Base & Sugestão de Comunidades Afins",
-        "Feed Principal: Alternância Fluida entre 'Todos', 'Tópicos Específicos' e 'Comunidades'",
-        "Consumo: Leitura Focada, Discussões Aninhadas e Salvamento em Coleções",
-        "Publicação: Criação de Post com Vínculo Temático Obrigatório (#Assunto)",
+        "Entrada: Escolha rápida de assuntos favoritos e sugestão de comunidades",
+        "Exploração: Alternância simples no topo entre 'Todos', 'Assuntos' e 'Comunidades'",
+        "Leitura: Textos limpos, conversas organizadas por resposta e botão de salvar na pasta",
+        "Publicação: Escrita simples escolhendo em qual tema ou comunidade postar",
       ],
     },
 
     wireframes: {
-      title: "Wireframes Estruturais Mobile-First",
+      title: "Rascunhos das Telas no Celular",
       description:
-        "Exploração de layouts em baixa fidelidade para validar a hierarquia visual dos posts e alternância de filtros.",
+        "Testes de espaço para garantir que filtros, textos e botões fiquem confortáveis ao toque.",
       focusPoints: [
-        "Filtros de tópicos horizontais fixos no topo para rápida alternância de contexto",
-        "Destaque claro para a comunidade ou assunto no cabeçalho de cada post",
-        "Eliminação deliberada de contadores gigantescos de likes",
+        "Filtros por assunto fixos no topo para mudar de tema com um toque",
+        "Nome da comunidade sempre claro no alto de cada publicação",
+        "Visual limpo sem fileiras de números disputando atenção",
       ],
     },
 
     ui: {
-      title: "Direção Visual: Monochrome Editorial Social",
+      title: "Visual Editorial Limpo para Leitura",
       description:
-        "Sistema visual projetado para mentes curiosas, escritores e pesquisadores. Substitui o ruído de dopamina por contenção editorial e clareza estrutural.",
+        "Contraste bem definido, boa tipografia e divisões sutis pensadas para quem gosta de ler no celular sem poluição visual.",
       systemHighlights: [
-        "Paleta Obsidian & Hairline: Superfícies calibradas em obsidian (#050505, #111111) com divisores de 1px",
-        "Métricas Calmas: Ausência de contadores de curtidas, com foco em discussões ativas",
-        "Showcase de 10 Telas Mobile completas projetadas em alta fidelidade",
+        "Espaçamento confortável e letras fáceis de ler em telas pequenas",
+        "Foco nas respostas da conversa em vez de contadores de vaidade",
+        "Conjunto completo de 10 telas mobile interativas",
       ],
     },
 
     systemStates: [
       {
-        state: "Empty State (Sem Sinal na Frequência)",
-        scenario: "Quando o usuário seleciona um filtro sem publicações recentes.",
+        state: "Tema Ainda Sem Publicações",
+        scenario: "Quando a pessoa filtra um assunto específico que ainda não tem posts hoje.",
         solution:
-          "Apresenta tópicos semanticamente próximos para incentivar exploração sem frustração.",
+          "A tela avisa com clareza e sugere assuntos parecidos ou convida a começar a conversa.",
       },
       {
-        state: "Loading Skeleton (Proporcional)",
-        scenario: "Durante o carregamento assíncrono de novas publicações.",
+        state: "Carregando Conteúdo",
+        scenario: "Enquanto os novos textos estão abrindo na conexão móvel.",
         solution:
-          "Esqueleto pulsante monocromático proporcional à estrutura exata dos cards de ensaio.",
+          "Blocos suaves mantêm o formato exato dos cards para a tela não pular quando carregar.",
       },
     ],
 
     prototype: {
       description:
-        "Showcase interativo do ecossistema PULSE com 3 modos de visualização (Alta Resolução, Simulador Multi-Fluxo e Visão Panorâmica Bento Grid de 10 Telas), dissecação microscópica da anatomia de componentes, diagrama de arquitetura do grafo de 5 eixos e jornada conectada por personas.",
-      type: "Interactive Component Showcase & 10-Screen High-Res Gallery",
-      linkPlaceholder: "[Link para Protótipo Conceitual no Figma]",
+        "Simulador interativo do app PULSE com 10 telas navegáveis (Feed, Descoberta, Comunidade, Conversa, Novo Post, Primeiro Acesso, Avisos, Salvos, Perfil e Estados de Erro), além de visão lado a lado das telas.",
+      type: "Simulador Mobile Interativo & Galeria de 10 Telas",
+      linkPlaceholder: "Disponível logo abaixo nesta página",
       interactionPoints: [
-        "Alternância entre 3 Modos: Alta Resolução, Simulador Multi-Fluxo e Visão Panorâmica Bento Grid (10 Telas lado a lado)",
-        "Simulador interativo mobile com 10 telas funcionais (Feed, Discovery, Guilda, Thread, Composer, Onboarding, Notificações, Biblioteca, Perfil e Edge States)",
-        "Dissecação microscópica de componentes críticos: Card de Ensaio Editorial vs. Composer com Fricção Construtiva",
-        "Modelo de Arquitetura de Grafo Relacional de 5 Eixos (Pessoas, Comunidades, Interesses, Tópicos, Eventos)",
-        "Jornadas de Personas conectadas: Lara (Consumo Calmo sem FOMO) vs. Rodrigo (Distribuição Direta de Ensaios Densos)",
-        "Inspetor de Design System integrado com sobreposição de Grelha 8pt e auditoria de contraste WCAG AAA",
-        "Matriz comparativa interativa: Rede Algorítmica Convencional vs. Protocolo PULSE (Calm Design)",
+        "Alterne entre o Simulador Navegável, Alta Resolução e Visão Geral das 10 Telas",
+        "Navegue pelas 10 telas do aplicativo clicando nos botões e abas",
+        "Veja os detalhes de como foram pensados o Card de Leitura e a Tela de Novo Post",
+        "Confira o mapa visual ligando Pessoas, Comunidades, Assuntos e Eventos",
+        "Acompanhe a rotina dos dois perfis: quem lê com calma e quem publica textos",
+        "Compare o modelo de rede comum com a proposta mais tranquila do PULSE",
       ],
     },
 
     validation: {
-      method:
-        "Plano de Testes de Usabilidade Moderados com Usuários de Comunidades Técnicas",
+      method: "Plano de Teste de Uso no Celular",
       description:
-        "Como projeto conceitual, foi estruturado um plano de validação com 15 participantes de fóruns técnicos para avaliar clareza de fluxo.",
+        "Roteiro planejado para testar se novos usuários entendem a divisão por assuntos sem precisar de explicação.",
       findings: [
-        "Critério de Validação: Localização de conteúdo em menos de 3 toques",
-        "Critério de Validação: Impacto da ausência de contadores na profundidade de comentários",
+        "Verificar se a pessoa acha uma comunidade do seu interesse em até 3 toques",
+        "Observar se o filtro no topo fica claro logo no primeiro uso",
       ],
     },
 
     solution: {
       summary:
-        "PULSE entrega uma experiência social centrada na curiosidade e na troca qualificada, estabelecendo que o conteúdo deve ser descoberto pela relevância temática, e não pela fama de quem o publica.",
+        "O PULSE propõe uma rede social mais humana e organizada, onde boas ideias encontram leitores interessados pelo assunto, sem depender do barulho.",
       keyFeatures: [
         {
-          title: "Feed Multidimensional por Interesses",
+          title: "Feed Organizado por Assuntos",
           description:
-            "Controle total sobre qual espectro temático ler naquele instante, isolando ruídos.",
+            "Você escolhe sobre qual tema quer ler naquele momento, sem mistura aleatória.",
         },
         {
-          title: "Criação Orientada a Tópicos",
+          title: "Publicação Direto na Comunidade",
           description:
-            "Publicações indexadas por assunto que chegam diretamente aos interessados.",
+            "Textos marcados por tema chegam às pessoas certas mesmo para quem tem poucos seguidores.",
         },
       ],
     },
 
     results: {
       summary:
-        "Como estudo conceitual, não foram criadas métricas falsas. Em vez disso, foi desenhado o framework de produto com os indicadores que eu acompanharia para validar o PULSE na prática:",
+        "Como este é um estudo autoral, não inventei números falsos. Abaixo estão os indicadores que eu mediria para testar o produto na vida real:",
       metrics: [
         {
-          label: "Ativação Qualificada",
-          value: "Day-1 Activation Rate",
+          label: "Bom Começo",
+          value: "% que escolhe temas no Dia 1",
           type: "metric_goal",
         },
         {
-          label: "Retenção Saudável",
-          value: "Cohorts D7 & D30 por Tópico",
+          label: "Hábito Saudável",
+          value: "Retorno semanal espontâneo",
           type: "metric_goal",
         },
         {
-          label: "Profundidade de Debate",
-          value: "Ratio Discussões / Visualizações",
+          label: "Qualidade de Troca",
+          value: "Proporção de boas respostas",
           type: "metric_goal",
         },
       ],
       metricsFramework: [
         {
-          pillar: "Ativação & Descoberta",
+          pillar: "Primeiro Uso Simples",
           indicator:
-            "Percentual de usuários que completam onboarding e salvam 3+ tópicos no primeiro dia.",
-          rationale: "Mede se a promessa de encontrar valor imediato é cumprida.",
+            "Quantas pessoas escolhem seus temas iniciais e salvam pelo menos um post no primeiro dia.",
+          rationale: "Mostra se o app realmente entrega conteúdo útil logo de cara.",
         },
         {
-          pillar: "Retenção Saudável",
-          indicator: "Frequência de retorno semanal desassociada de notificações push agressivas.",
-          rationale: "Indica que o usuário volta porque o produto gera valor real.",
+          pillar: "Retorno sem Apelação",
+          indicator: "Pessoas que voltam na semana seguinte sem depender de notificações insistentes.",
+          rationale: "Mostra que o conteúdo vale a pena por conta própria.",
         },
       ],
     },
 
     learnings: [
-      "Projetar para consumo social sem algoritmos de vaidade exige rigor extremo de taxonomia e arquitetura da informação.",
-      "O design móvel editorial em preto e branco reforça foco e profundidade, reduzindo a sobrecarga cognitiva.",
+      "Criar um app social sem depender de polêmicas exige uma organização de temas muito clara e fácil de tocar.",
+      "Um visual limpo e focado no texto deixa a leitura no celular muito menos cansativa.",
     ],
 
     galleryPlaceholders: [
       {
-        title: "Arquitetura da Informação & Taxonomia do PULSE",
-        caption: "Grafo relacional de conexões temáticas",
+        title: "Organização de Assuntos e Comunidades",
+        caption: "Mapa simples conectando temas, comunidades e leitores",
         type: "architecture",
       },
       {
-        title: "Telas de Alta Fidelidade do Aplicativo",
-        caption: "Interface final com feed de tópicos e perfil",
+        title: "10 Telas Principais do Aplicativo",
+        caption: "Fluxo completo desde o primeiro acesso até a leitura e publicação",
         type: "interface",
       },
     ],
   },
-
 ];

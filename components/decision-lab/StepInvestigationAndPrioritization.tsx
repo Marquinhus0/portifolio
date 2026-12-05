@@ -251,7 +251,7 @@ export default function StepInvestigationAndPrioritization({
           </span>
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             {isEn
-              ? "Select 2–3 priority problems, set rank order, and compare with reference"
+              ? "Select 2 to 3 priority problems, set rank order, and compare with reference"
               : "Escolha 2 a 3 problemas, ordene sua fila e compare com a referência"}
           </h2>
           <p className="text-sm text-neutral-300 leading-relaxed">
@@ -340,8 +340,8 @@ export default function StepInvestigationAndPrioritization({
             {visitorOrderedProblems.length === 0 ? (
               <p className="text-xs text-neutral-400 font-mono">
                 {isEn
-                  ? "No problems prioritized yet — pick 2 or 3 below."
-                  : "Nenhum problema selecionado ainda — escolha de 2 a 3 abaixo."}
+                  ? "No problems prioritized yet. Pick 2 or 3 below."
+                  : "Nenhum problema selecionado ainda. Escolha de 2 a 3 abaixo."}
               </p>
             ) : (
               <div className="space-y-2">
@@ -432,10 +432,10 @@ export default function StepInvestigationAndPrioritization({
                 <tr className="border-b border-neutral-800 text-neutral-400">
                   <th className="py-2 pr-4">{isEn ? "Criterion" : "Critério"}</th>
                   <th className="py-2 pr-4 text-white">
-                    {comparedProblems[0].code} — {comparedProblems[0].title}
+                    {comparedProblems[0].code}: {comparedProblems[0].title}
                   </th>
                   <th className="py-2 text-white">
-                    {comparedProblems[1].code} — {comparedProblems[1].title}
+                    {comparedProblems[1].code}: {comparedProblems[1].title}
                   </th>
                 </tr>
               </thead>

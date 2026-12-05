@@ -181,14 +181,14 @@ export default function DesignSystemShowcase() {
             </span>
             <h2 className="text-3xl sm:text-4xl font-medium text-white tracking-tight">
               {isEn
-                ? "Architectural Tokens & Corporate Component States"
-                : "Tokens Semânticos & Playground Corporativo"}
+                ? "Design System Playground: Colors, Shortcuts & States"
+                : "Design System na Prática: Cores, Atalhos e Estados"}
             </h2>
           </div>
           <p className="text-xs font-mono text-neutral-400 max-w-md leading-relaxed">
             {isEn
-              ? "Interactive playground covering semantic tokens, keyboard contracts, table density, validation rules, modals, and resilient system states."
-              : "Laboratório interativo com tokens semânticos, contrato de teclado, densidade tabular, regras de validação, modal de alçada e estados de borda."}
+              ? "Interactive preview of colors, keyboard shortcuts, tables, input validation, and empty/loading/error states."
+              : "Teste na prática os padrões visuais, atalhos de teclado, tabelas, validações de formulário e telas de carregamento, vazio e erro."}
           </p>
         </div>
 

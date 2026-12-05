@@ -19,6 +19,7 @@ export default function UxDecisionLab() {
     scenarios,
     steps,
     state,
+    completedSteps,
     currentScenario,
     currentStep,
     evaluationReport,
@@ -42,51 +43,52 @@ export default function UxDecisionLab() {
   const isLastStep = state.currentStepIndex === steps.length - 1;
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header Section */}
-      <section className="pt-14 pb-10 border-b border-surface-borderSubtle bg-[#080808]">
+    <div className="min-h-screen bg-[#F6F9F7]">
+      {/* Header Section (Editorial Light) */}
+      <section className="pt-14 pb-10 border-b border-[#D8E3DD] bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono text-[#13E1BC] uppercase tracking-widest flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#13E1BC]" />
+            <span className="text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-widest flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
               <span>{copy.eyebrow}</span>
             </span>
-            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-neutral-300">
-              <span className="px-2 py-0.5 border border-neutral-800 bg-neutral-950 rounded-sm">
+            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#2B3933]">
+              <span className="px-2.5 py-0.5 border border-[#D8E3DD] bg-[#F6F9F7] rounded-sm font-medium">
                 {isEn ? "Discovery & Prioritization" : "Discovery & Priorização"}
               </span>
-              <span className="px-2 py-0.5 border border-neutral-800 bg-neutral-950 rounded-sm">
+              <span className="px-2.5 py-0.5 border border-[#D8E3DD] bg-[#F6F9F7] rounded-sm font-medium">
                 {isEn ? "Trade-off Matrix" : "Matriz de Trade-offs"}
               </span>
-              <span className="px-2 py-0.5 border border-neutral-800 bg-neutral-950 rounded-sm">
+              <span className="px-2.5 py-0.5 border border-[#D8E3DD] bg-[#F6F9F7] rounded-sm font-medium">
                 {isEn ? "QA Acceptance Coverage" : "Critérios de Aceite QA"}
               </span>
             </div>
           </div>
 
           <div className="max-w-4xl space-y-3">
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111A16] leading-[1.08]">
               {copy.pageTitle}
             </h1>
-            <p className="text-sm sm:text-lg text-neutral-300 font-light leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-lg text-[#2B3933] leading-relaxed max-w-3xl">
               {copy.pageSubtitle}
             </p>
           </div>
 
-          <p className="text-xs font-mono text-neutral-400 border-l-2 border-[#13E1BC]/60 pl-3 py-0.5">
+          <p className="text-xs font-mono text-[#111A16] border-l-4 border-[#0A7B64] bg-[#E3F3EE]/60 pl-3.5 py-1.5 rounded-r-sm">
             {copy.ndaNotice}
           </p>
         </div>
       </section>
 
       {/* Main 8-Step Interactive Simulator Workspace */}
-      <section className="py-10 md:py-14 border-b border-surface-borderSubtle">
+      <section className="py-10 md:py-14 border-b border-[#D8E3DD]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-6">
           <LabStepperHeader
             locale={locale}
             steps={steps}
             currentStepIndex={state.currentStepIndex}
             maxReachedStepIndex={state.maxReachedStepIndex}
+            completedSteps={completedSteps}
             scenario={currentScenario}
             onGoToStep={goToStep}
             onRestart={() => restartSimulation()}

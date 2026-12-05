@@ -581,7 +581,7 @@ export default function FlowCrmShowcase() {
     // Also create corresponding deal in pipeline
     const createdDeal: CrmDeal = {
       id: `deal-${Date.now()}`,
-      title: `Implantação Enterprise — ${createdLead.company}`,
+      title: `Implantação Enterprise: ${createdLead.company}`,
       company: createdLead.company,
       contactName: createdLead.name,
       contactRole: createdLead.role,

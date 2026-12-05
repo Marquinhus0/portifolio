@@ -183,7 +183,7 @@ export const supplyHubData = {
   },
 
   challenge: {
-    sectionKicker: "01 — O desafio",
+    sectionKicker: "01. O desafio",
     title: "Um processo de compra fragmentado e ineficiente.",
     description:
       "Muitas empresas ainda gerenciam suas compras B2B por e-mail, planilhas e múltiplos canais, o que gera perda de tempo, falta de visibilidade e dificuldade na tomada de decisão.",
@@ -222,10 +222,10 @@ export const supplyHubData = {
   },
 
   processJourney: {
-    sectionKicker: "02 — O processo",
+    sectionKicker: "02. O processo",
     title: "Da necessidade à entrega.",
     description:
-      "Mapeamento da jornada de compra para identificar pontos de atrito e construir uma experiência fluida do início ao fim.",
+      "Mapeamento da jornada de compra para identificar pontos de atrito e deixar o fluxo direto do início ao fim.",
     steps: [
       {
         number: "01",
@@ -364,10 +364,10 @@ export const supplyHubData = {
   },
 
   solution: {
-    sectionKicker: "03 — Solução",
-    title: "Uma experiência construída para reduzir complexidade.",
+    sectionKicker: "03. Solução",
+    title: "Interface pensada para reduzir atrito na compra.",
     description:
-      "A interface organiza produtos, fornecedores, cotações, negociações, aprovações e pedidos em uma experiência unificada, permitindo que o comprador tome decisões rápidas com segurança.",
+      "A tela reúne catálogo, fornecedores, cotações, aprovações e pedidos no mesmo fluxo, para o comprador decidir rápido e com segurança.",
     pillars: [
       {
         title: "Catálogo Inteligente",
@@ -613,7 +613,7 @@ export const supplyHubData = {
       ruleNumber: "01",
       title: "Uma cotação pode possuir múltiplos fornecedores simultâneos.",
       description:
-        "Para evitar o retrabalho de criar cotações isoladas para cada empresa, a mesma solicitação de compra (RFQ) é disparada em paralelo para distribuidores concorrentes, garantindo sigilo entre eles.",
+        "Para evitar o retrabalho de criar cotações isoladas para cada empresa, a mesma solicitação de compra (RFQ) é disparada em paralelo para distribuidores concorrentes, com sigilo entre eles.",
       solution:
         "Mecanismo de 'Blind RFQ' onde cada fornecedor vê apenas sua própria proposta, enquanto o comprador recebe todas unificadas na mesma tela.",
       impact: "Projetado para reduzir o tempo de emissão de RFQ em múltiplos fornecedores.",
@@ -643,7 +643,7 @@ export const supplyHubData = {
       ruleNumber: "04",
       title: "Uma negociação pode alterar preço unitário, quantidade e prazo.",
       description:
-        "B2B não é e-commerce de preço fixo. As condições dependem do tamanho do lote e do prazo de faturamento acordado entre as partes.",
+        "No B2B, o preço varia conforme o tamanho do lote e o prazo de faturamento acordado entre as partes.",
       solution:
         "Mesa de contraproposta interativa onde o comprador propõe ajustes e o fornecedor aceita ou replica com nova oferta.",
       impact: "Agiliza negociações sem depender de reuniões ou dezenas de e-mails.",
@@ -895,27 +895,27 @@ export const supplyHubData = {
   learnings: [
     {
       number: "01",
-      title: "Contexto é essencial.",
+      title: "Cada tela precisa de contexto completo.",
       quote:
-        "Em produtos B2B, boa experiência não significa esconder a complexidade. Significa organizar essa complexidade de maneira que o usuário consiga tomar decisões com confiança.",
+        "Em produtos B2B, organizar a complexidade ajuda o usuário a tomar decisões sem perder dados importantes.",
       description:
-        "Ao projetar a matriz de equalização, percebi que compradores não querem uma tela vazia e minimalista; eles precisam ver preços, fretes e prazos de entrega no mesmo campo visual para decidir com segurança.",
+        "Ao montar a tabela de equalização, ficou claro que compradores precisam ver preço, frete e prazo de entrega juntos na mesma tela para decidir com segurança.",
     },
     {
       number: "02",
       title: "Regras de negócio fazem parte da UX.",
       quote:
-        "Telas não existem no vácuo; elas refletem diretamente políticas fiscais, limites de gastos e regras corporativas.",
+        "Toda tela acompanha limites de gasto, tributação e regras da empresa.",
       description:
-        "Projetar fluxos de compra sem compreender limites de alçada, tributação de frete (CIF vs FOB) e auditoria gera produtos bonitos que falham na vida real. Em Product Design para B2B, a regra de negócio é o núcleo da experiência.",
+        "Ignorar limites de alçada, tributação de frete (CIF vs FOB) e trilha de auditoria gera protótipos que falham no uso real.",
     },
     {
       number: "03",
-      title: "Estados e exceções precisam ser desenhados desde o primeiro dia.",
+      title: "Estados de erro e exceção entram desde o início.",
       quote:
-        "O caminho feliz é apenas uma pequena fração da rotina de um software de trabalho.",
+        "Na rotina de compras, grande parte do trabalho envolve exceções e imprevistos.",
       description:
-        "O que acontece quando o fornecedor não responde no prazo? Ou quando a peça esgota no meio da negociação? Projetar telas de aviso, timeouts e fluxos de contingência desde os primeiros wireframes garante robustez ao produto.",
+        "Quando o fornecedor não responde no prazo ou a peça esgota no meio da negociação, o sistema precisa mostrar avisos claros e caminhos de recuperação desde os primeiros rascunhos.",
     },
   ],
 
