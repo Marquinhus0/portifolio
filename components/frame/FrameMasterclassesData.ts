@@ -84,7 +84,7 @@ export const MASTERCLASSES: Record<string, MasterclassDataset> = {
     lecturer: "Tadao Ando (Pritzker Architecture Prize 1995)",
     location: "Ibaraki, Osaka, Japão • Inauguração: 1989",
     videoSrc: "/videos/CHURCH.mp4",
-    fallbackPosterUrl: "/cases/frame-cover.jpg",
+    fallbackPosterUrl: "/cases/frame-lesson-ando.jpg",
     fallbackDurationSec: 605, // 10:05
     initialTimeSec: 222, // 03:42 (Cruciform Slit)
     acousticData: {
@@ -373,7 +373,7 @@ export const MASTERCLASSES: Record<string, MasterclassDataset> = {
     lecturer: "Stanley Kubrick & Michel Ciment (Estudo Crítico)",
     location: "Borehamwood Studios & Pinewood, Reino Unido • Lançamento: 1968",
     videoSrc: "/videos/CHURCH.mp4", // Usa o video player ativo com profile ótico
-    fallbackPosterUrl: "/cases/frame-cover.jpg",
+    fallbackPosterUrl: "/cases/frame-lesson-kubrick.jpg",
     fallbackDurationSec: 640, // 10:40
     initialTimeSec: 180, // 03:00 (HAL eye)
     acousticData: {
@@ -653,7 +653,7 @@ export const MASTERCLASSES: Record<string, MasterclassDataset> = {
     lecturer: "Lina Bo Bardi & Marcelo Ferraz (Instituto Bardi)",
     location: "Avenida Paulista, São Paulo, Brasil • Inauguração: 1968",
     videoSrc: "/videos/CHURCH.mp4", // Usa o video player ativo com profile ótico
-    fallbackPosterUrl: "/cases/frame-cover.jpg",
+    fallbackPosterUrl: "/cases/frame-lesson-bobardi.jpg",
     fallbackDurationSec: 580, // 09:40
     initialTimeSec: 210, // 03:30 (Vão Livre)
     acousticData: {

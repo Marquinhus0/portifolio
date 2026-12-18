@@ -1,301 +1,610 @@
 "use client";
 
+import { useEffect, useState, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import { CaseStudy } from "@/types";
-import CaseFooterNav from "./CaseFooterNav";
-import CaseQuickRead from "./CaseQuickRead";
+import { ArrowLeft, ArrowRight, Check, Info, Pause, Play, X } from "lucide-react";
+import type { CaseStudy } from "@/types";
+import { FRAME_CONTENT } from "@/data/frame";
+import { useLanguage } from "@/context/LanguageContext";
 import FramePlayerShowcase from "./FramePlayerShowcase";
+import CaseFooterNav from "./CaseFooterNav";
 
-interface FrameInteractiveVideoCaseStudyProps {
-  caseStudy: CaseStudy;
-  nextCase: CaseStudy;
-  prevCase: CaseStudy;
+const CORAL = "#FF5352";
+
+function Section({
+  id,
+  eyebrow,
+  title,
+  intro,
+  children,
+  tone = "base",
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  children: ReactNode;
+  tone?: "base" | "raised" | "deep";
+}) {
+  const bg = tone === "raised" ? "bg-[#0F1513]" : tone === "deep" ? "bg-[#060807]" : "bg-[#0B100E]";
+  return (
+    <section id={id} className={`scroll-mt-32 border-b border-[#1E2925] py-20 md:py-24 ${bg}`}>
+      <div className="mx-auto max-w-7xl space-y-12 px-6 sm:px-8">
+        <div className="max-w-3xl space-y-4">
+          <p className="flex items-center gap-3 text-sm font-medium" style={{ color: CORAL }}>
+            <span className="h-px w-8" style={{ background: CORAL }} aria-hidden />
+            {eyebrow}
+          </p>
+          <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#F2F5F3] sm:text-[2.75rem]">
+            {title}
+          </h2>
+          {intro && <p className="text-base leading-relaxed text-[#BCC8C2] sm:text-lg">{intro}</p>}
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Kbd({ children }: { children: ReactNode }) {
+  return (
+    <kbd className="inline-flex min-w-[2rem] items-center justify-center rounded-md bg-[#1E2925] px-2 py-1 font-mono text-xs text-[#F2F5F3] shadow-[inset_0_-2px_0_rgba(0,0,0,0.4)] ring-1 ring-[#2C3833]">
+      {children}
+    </kbd>
+  );
 }
 
 export default function FrameInteractiveVideoCaseStudy({
   caseStudy,
-  nextCase,
   prevCase,
-}: FrameInteractiveVideoCaseStudyProps) {
+  nextCase,
+}: {
+  caseStudy: CaseStudy;
+  prevCase: CaseStudy;
+  nextCase: CaseStudy;
+}) {
+  const { locale } = useLanguage();
+  const c = FRAME_CONTENT[locale];
+  const [active, setActive] = useState(c.nav[0].id);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    c.nav.forEach((n) => {
+      const el = document.getElementById(n.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [c.nav]);
+
+  const pauseSteps = c.problem.pause;
+
   return (
-    <article className="min-h-screen bg-[#0B100E] text-[#F2F5F3] font-sans antialiased">
-      {/* Top Bar */}
-      <div className="border-b border-[#24302B] bg-[#121A17]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 h-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#8C9C95]">
-          <Link
-            href="/#projetos"
-            className="inline-flex items-center gap-2 text-[#BCC8C2] hover:text-[#3DDBB0] font-medium transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Voltar para projetos</span>
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest bg-[#0F2A22] text-[#3DDBB0] border border-[#2BB894]/30 font-semibold rounded-sm">
-              ESTUDO AUTORAL • PLAYER UX
+    <article className="bg-[#0B100E] text-[#F2F5F3]">
+      {/* HERO */}
+      <header className="relative overflow-hidden border-b border-[#1E2925] bg-[#060807]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-32 h-[34rem] w-[34rem] rounded-full blur-3xl"
+          style={{ background: `${CORAL}22` }}
+        />
+        <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-10 sm:px-8 md:pt-14">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
+            <Link href="/work" className="inline-flex items-center gap-2 text-[#8C9C95] hover:text-[#F2F5F3]">
+              <ArrowLeft className="h-4 w-4" />
+              {c.back}
+            </Link>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#121A17] px-3 py-1.5 text-xs font-medium text-[#BCC8C2] ring-1 ring-inset ring-[#24302B]">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: CORAL }} />
+              {c.badge}
             </span>
-            <Link
-              href={`/work/${prevCase.slug}`}
-              className="hidden sm:inline-flex px-2 py-0.5 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
-            >
-              ← [{prevCase.number}]
-            </Link>
-            <Link
-              href={`/work/${nextCase.slug}`}
-              className="hidden sm:inline-flex px-2 py-0.5 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
-            >
-              [{nextCase.number}] →
-            </Link>
           </div>
-        </div>
-      </div>
 
-      {/* Sticky Section Nav */}
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="space-y-6 lg:col-span-8">
+              <p className="text-sm font-medium text-[#8C9C95]">{c.kicker}</p>
+              <h1 className="text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+                {c.title}
+                <span style={{ color: CORAL }}>.</span>
+              </h1>
+              <p className="max-w-2xl text-lg leading-relaxed text-[#BCC8C2] sm:text-xl">{c.subtitle}</p>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:col-span-4">
+              {c.meta.map((m) => (
+                <div key={m.label} className="space-y-1 border-t border-[#24302B] pt-3">
+                  <dt className="text-xs text-[#8C9C95]">{m.label}</dt>
+                  <dd className="text-sm font-medium text-[#F2F5F3]">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {caseStudy.coverImage && (
+            <figure className="mt-14 overflow-hidden rounded-3xl bg-black ring-1 ring-white/10">
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={caseStudy.coverImage}
+                  alt={
+                    locale === "en"
+                      ? "Frame player: video on the left, synced panel on the right and a timeline with markers"
+                      : "Player Frame: vídeo à esquerda, painel sincronizado à direita e barra de tempo com marcadores"
+                  }
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1216px"
+                  className="object-cover object-top"
+                />
+              </div>
+              {/* barra de tempo decorativa, eco do produto */}
+              <div className="flex items-center gap-4 border-t border-white/10 px-5 py-4" aria-hidden>
+                <Play className="h-4 w-4 text-white" fill="currentColor" />
+                <div className="relative h-1 flex-1 rounded-full bg-white/15">
+                  <div className="absolute inset-y-0 left-0 w-[38%] rounded-full" style={{ background: CORAL }} />
+                  {[12, 26, 38, 55, 71, 86].map((p) => (
+                    <span
+                      key={p}
+                      className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-black"
+                      style={{ left: `${p}%`, background: p <= 38 ? CORAL : "#ffffff80" }}
+                    />
+                  ))}
+                </div>
+                <span className="font-mono text-xs tabular-nums text-white/60">03:42 / 10:05</span>
+              </div>
+            </figure>
+          )}
+
+          <p className="mt-6 flex items-start gap-3 rounded-2xl bg-[#121A17] p-4 text-sm leading-relaxed text-[#BCC8C2] ring-1 ring-[#24302B]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" style={{ color: CORAL }} />
+            {c.transparency}
+          </p>
+        </div>
+      </header>
+
+      {/* SUBNAV */}
       <nav
-        aria-label="Seções do projeto"
-        className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#24302B] py-2.5 px-6 sm:px-8 overflow-x-auto scrollbar-none"
+        aria-label={locale === "en" ? "Case sections" : "Seções do case"}
+        className="sticky top-16 z-30 border-b border-[#1E2925] bg-[#0B100E]/90 backdrop-blur-md"
       >
-        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-mono min-w-max">
-          {[
-            { href: "#workspace", label: "01. Player Interativo" },
-            { href: "#problema", label: "02. Problema & Solução" },
-            { href: "#decisoes", label: "03. Decisões de Design" },
-            { href: "#resultados", label: "04. Como Medir" },
-          ].map((item) => (
+        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
+          {c.nav.map((n) => (
             <a
-              key={item.href}
-              href={item.href}
-              className="px-3 py-1.5 rounded-sm text-[#BCC8C2] hover:text-[#3DDBB0] hover:bg-[#0F2A22]/60 transition-colors"
+              key={n.id}
+              href={`#${n.id}`}
+              aria-current={active === n.id ? "true" : undefined}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-sm transition-colors ${
+                active === n.id ? "text-white" : "text-[#8C9C95] hover:bg-[#121A17] hover:text-[#F2F5F3]"
+              }`}
+              style={active === n.id ? { background: CORAL } : undefined}
             >
-              {item.label}
+              {n.label}
             </a>
           ))}
         </div>
       </nav>
 
-      {/* 01. Abertura + Player Interativo em Destaque */}
-      <section id="workspace" className="scroll-mt-28 py-12 border-b border-[#24302B]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#0F2A22] border border-[#2BB894]/25 text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>04 • VÍDEO INTERATIVO &amp; ESTUDO</span>
-              </div>
+      {/* RESUMO */}
+      <section id="resumo" className="scroll-mt-32 border-b border-[#1E2925] bg-[#0F1513] py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 px-6 sm:px-8 md:grid-cols-2">
+          {c.tldr.map((item, i) => (
+            <div key={item.label} className="space-y-3 border-t border-[#1E2925] py-7">
+              <p className="font-mono text-xs tabular-nums text-[#8C9C95]">
+                0{i + 1} · <span className="font-sans font-semibold text-[#F2F5F3]">{item.label}</span>
+              </p>
+              <p className="text-lg leading-relaxed text-[#BCC8C2]">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F2F5F3] leading-[1.12]">
-                FRAME: Player com Painel de Apoio e Notas Sincronizadas
-              </h1>
+      {/* PROBLEMA */}
+      <Section id="problema" eyebrow={c.problem.eyebrow} title={c.problem.title} intro={c.problem.intro}>
+        <div className="rounded-3xl bg-[#060807] p-6 ring-1 ring-[#1E2925] sm:p-10">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold">{c.problem.pauseTitle}</h3>
+            <Pause className="h-5 w-5" style={{ color: CORAL }} />
+          </div>
+          {/* Linha do tempo no formato de uma barra de vídeo */}
+          <div className="relative mt-10 hidden md:block" aria-hidden>
+            <div className="h-1 rounded-full bg-white/10" />
+            <div className="absolute inset-y-0 left-0 h-1 w-full rounded-full bg-gradient-to-r from-[#3DDBB0] via-[#FF5352] to-[#FF5352]/40" />
+          </div>
+          <ol className="relative mt-6 grid grid-cols-1 gap-4 md:-mt-[0.6rem] md:grid-cols-6 md:gap-3">
+            {pauseSteps.map((s, i) => (
+              <li key={s.step} className="flex gap-3 md:flex-col md:gap-4">
+                <span
+                  className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-4 ring-[#060807] md:mt-0"
+                  style={{ background: i === 0 ? "#3DDBB0" : CORAL }}
+                />
+                <div className="space-y-2">
+                  <p className="font-mono text-[11px] tabular-nums text-[#8C9C95]">0{i + 1}</p>
+                  <p className="text-sm leading-snug text-[#F2F5F3]">{s.step}</p>
+                  {s.cost && (
+                    <span
+                      className="inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                      style={{ background: `${CORAL}1F`, color: "#FF8A88" }}
+                    >
+                      {s.cost}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 text-xs text-[#8C9C95]">{c.problem.pauseNote}</p>
+        </div>
 
-              <p className="text-base text-[#BCC8C2] leading-relaxed">
-                Plantas, busca na fala e anotações funcionam ao lado do vídeo, para estudar sem pausar a aula nem abrir outras abas.
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {c.problem.insights.map((ins, i) => (
+            <div key={ins.title} className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B]">
+              <p className="font-mono text-xs text-[#8C9C95]">Insight 0{i + 1}</p>
+              <p className="mt-3 text-lg font-semibold tracking-tight">{ins.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#BCC8C2]">{ins.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* BENCHMARK */}
+      <Section id="benchmark" tone="raised" eyebrow={c.benchmark.eyebrow} title={c.benchmark.title} intro={c.benchmark.intro}>
+        <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+          <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+            <span className="col-span-2">{c.benchmark.cols.product}</span>
+            <span className="col-span-4">{c.benchmark.cols.strong}</span>
+            <span className="col-span-6">{c.benchmark.cols.breaks}</span>
+          </div>
+          {c.benchmark.rows.map((r) => (
+            <div key={r.product} className="grid grid-cols-1 gap-2 border-t border-[#1E2925] bg-[#0B100E] px-6 py-5 md:grid-cols-12 md:gap-6">
+              <p className="font-semibold md:col-span-2">{r.product}</p>
+              <p className="flex gap-2 text-sm text-[#BCC8C2] md:col-span-4">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBB0]" />
+                {r.strong}
+              </p>
+              <p className="flex gap-2 text-sm text-[#F2F5F3] md:col-span-6">
+                <X className="mt-0.5 h-4 w-4 shrink-0" style={{ color: CORAL }} />
+                {r.breaks}
               </p>
             </div>
-
-            <div className="flex flex-wrap gap-2 text-xs font-mono shrink-0">
-              <span className="px-3 py-1.5 bg-[#121A17] border border-[#24302B] rounded-sm text-[#F2F5F3]">
-                Product Designer • UX/UI &amp; React
-              </span>
-              <span className="px-3 py-1.5 bg-[#121A17] border border-[#24302B] rounded-sm text-[#3DDBB0] font-semibold">
-                Estudo Autoral (4 semanas)
-              </span>
-            </div>
-          </div>
-
-          {/* Player Funcional */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8C9C95]">
-              <strong className="font-mono uppercase text-[#3DDBB0]">
-                Simulador Interativo do Player FRAME
-              </strong>
-              <span>
-                Teste as 3 aulas, clique nos pontos da barra, abra a planta ou salve notas com <code className="px-1 bg-[#121A17] border border-[#24302B]">B</code>.
-              </span>
-            </div>
-            <FramePlayerShowcase />
-          </div>
-
-          <div className="p-3.5 rounded-sm bg-[#121A17] border border-[#24302B] border-l-4 border-l-[#2BB894] flex items-center gap-3 text-xs text-[#BCC8C2]">
-            <ShieldCheck className="w-4 h-4 text-[#3DDBB0] shrink-0" />
-            <p>
-              <strong>Nota:</strong> Estudo autoral criado para demonstrar arquitetura de player, sincronia por minuto e prototipação em código.
-            </p>
+          ))}
+          <div className="flex items-start gap-3 border-t border-[#1E2925] px-6 py-5" style={{ background: `${CORAL}14` }}>
+            <ArrowRight className="mt-0.5 h-4 w-4 shrink-0" style={{ color: CORAL }} />
+            <p className="font-medium">{c.benchmark.takeaway}</p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <CaseQuickRead slug="frame-interactive-video" />
-
-      {/* 02. Problema vs. Solução */}
-      <section id="problema" className="scroll-mt-28 py-14 border-b border-[#24302B] bg-[#121A17]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <div className="max-w-2xl space-y-1.5">
-            <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider block">
-              02. O Problema &amp; A Solução
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F2F5F3]">
-              Por que players comuns atrapalham quem estuda
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
-            <div className="p-6 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-[#24302B] pb-2">
-                <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#3A2A0A] text-[#FCD34D] rounded-sm">
-                  ANTES (PLAYERS COMUNS)
+      {/* PESSOAS */}
+      <Section id="pessoas" eyebrow={c.users.eyebrow} title={c.users.title} intro={c.users.intro}>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {c.users.personas.map((p, i) => (
+            <div key={p.name} className="flex flex-col gap-5 rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B]">
+              <div className="flex items-center gap-4">
+                <span
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-semibold text-white"
+                  style={{ background: ["#FF5352", "#3DDBB0", "#8B7CF6"][i], color: i === 1 ? "#0B100E" : "#fff" }}
+                  aria-hidden
+                >
+                  {p.name[0]}
                 </span>
-                <Layers className="w-4 h-4 text-[#FCD34D]" />
+                <div>
+                  <p className="font-semibold">{p.name}</p>
+                  <p className="text-sm text-[#8C9C95]">{p.role}</p>
+                </div>
               </div>
-              <ul className="space-y-2 text-[#BCC8C2]">
-                <li>• Links e PDFs escondidos abaixo do vídeo.</li>
-                <li>• Barra de tempo lisa sem mostrar onde começa cada assunto.</li>
-                <li>• Precisar pausar a fala toda hora para ler ou anotar.</li>
-              </ul>
+              <dl className="space-y-4 border-t border-[#1E2925] pt-5 text-sm">
+                {(
+                  [
+                    [c.users.labels.moment, p.moment, "#8C9C95"],
+                    [c.users.labels.need, p.need, "#3DDBB0"],
+                    [c.users.labels.pain, p.pain, "#FF8A88"],
+                  ] as const
+                ).map(([label, text, color]) => (
+                  <div key={label} className="space-y-1">
+                    <dt className="text-xs font-semibold uppercase tracking-wider" style={{ color }}>
+                      {label}
+                    </dt>
+                    <dd className="leading-relaxed text-[#F2F5F3]">{text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-
-            <div className="p-6 bg-[#121A17] border-2 border-[#2BB894] rounded-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-[#18211D] pb-2">
-                <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#0F2A22] text-[#3DDBB0] rounded-sm">
-                  DEPOIS (FRAME)
-                </span>
-                <CheckCircle2 className="w-4 h-4 text-[#3DDBB0]" />
-              </div>
-              <ul className="space-y-2 text-[#F2F5F3]">
-                <li>• Painel ao lado do vídeo sincronizado ao segundo atual.</li>
-                <li>• Pontos clicáveis na barra com prévia do tema.</li>
-                <li>• Notas salvam o minuto sozinhas e baixam em `.md`.</li>
-              </ul>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      {/* 03. Principais Decisões de Design */}
-      <section id="decisoes" className="scroll-mt-28 py-14 border-b border-[#24302B]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <div className="max-w-2xl space-y-1.5">
-            <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider block">
-              03. Principais Decisões de Design
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F2F5F3]">
-              Escolhas que guiam a experiência
-            </h2>
-          </div>
+      {/* ENQUADRAMENTO */}
+      <Section id="enquadramento" tone="raised" eyebrow={c.framing.eyebrow} title={c.framing.title}>
+        <blockquote
+          className="rounded-3xl bg-[#121A17] p-8 text-2xl font-medium leading-snug tracking-tight ring-1 ring-[#24302B] sm:p-12 sm:text-3xl"
+          style={{ boxShadow: `inset 6px 0 0 ${CORAL}` }}
+        >
+          {c.framing.hmw}
+        </blockquote>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
-            {[
-              {
-                title: "Painel de Apoio ao Lado do Vídeo",
-                problem: "Popups sobre o vídeo tampam a imagem e forçam pausas.",
-                choice: "Coluna lateral sincronizada mantém a aula limpa e o áudio rodando.",
-              },
-              {
-                title: "Barra de Tempo com Marcadores",
-                problem: "Achar um trecho específico em vídeos longos vira chute.",
-                choice: "Marcadores na barra mostram o título do momento antes do clique.",
-              },
-              {
-                title: "Notas com Minuto + Exportação .MD",
-                problem: "Alternar entre player e bloco de notas quebra a concentração.",
-                choice: "Anotações ficam salvas por aula e geram resumo pronto em 1 clique.",
-              },
-            ].map((dec) => (
-              <div
-                key={dec.title}
-                className="p-5 bg-[#121A17] border border-[#24302B] rounded-sm space-y-2.5"
-              >
-                <h3 className="text-sm font-semibold text-[#F2F5F3] border-b border-[#18211D] pb-2">
-                  {dec.title}
-                </h3>
-                <p className="text-[#BCC8C2]">
-                  <strong className="text-[#FCD34D] font-mono uppercase text-[10px] block">
-                    Problema:
-                  </strong>
-                  {dec.problem}
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.framing.principlesTitle}</h3>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {c.framing.principles.map((p, i) => (
+              <div key={p.title} className="rounded-2xl p-6 ring-1 ring-[#24302B]">
+                <p className="text-4xl font-semibold tabular-nums" style={{ color: CORAL }}>
+                  {i + 1}
                 </p>
-                <p className="text-[#F2F5F3] font-medium">
-                  <strong className="text-[#3DDBB0] font-mono uppercase text-[10px] block">
-                    Solução:
-                  </strong>
-                  {dec.choice}
-                </p>
+                <p className="mt-4 font-semibold">{p.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#BCC8C2]">{p.body}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* 04. Como Medir & Aprendizados */}
-      <section id="resultados" className="scroll-mt-28 py-14 border-b border-[#24302B] bg-[#121A17]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <div className="max-w-2xl space-y-1.5">
-            <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider block">
-              04. Como Medir &amp; Aprendizados
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F2F5F3]">
-              Indicadores para validar em testes reais
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
-            <div className="p-5 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#3DDBB0] font-bold">
-                01 • Foco Contínuo
-              </span>
-              <h3 className="text-sm font-semibold text-[#F2F5F3]">
-                Consultas sem pausar
-              </h3>
-              <p className="text-[#BCC8C2]">
-                Quantas vezes o aluno abre a planta ou a fala sem parar o vídeo.
-              </p>
-            </div>
-            <div className="p-5 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#3DDBB0] font-bold">
-                02 • Revisão
-              </span>
-              <h3 className="text-sm font-semibold text-[#F2F5F3]">
-                Tempo até achar um trecho
-              </h3>
-              <p className="text-[#BCC8C2]">
-                Segundos gastos usando marcadores e busca na fala versus barra comum.
-              </p>
-            </div>
-            <div className="p-5 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#3DDBB0] font-bold">
-                03 • Retenção
-              </span>
-              <h3 className="text-sm font-semibold text-[#F2F5F3]">
-                Notas baixadas
-              </h3>
-              <p className="text-[#BCC8C2]">
-                Aulas concluídas com anotações salvas e exportadas no final.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            {caseStudy.learnings.map((learning, idx) => (
-              <div
-                key={idx}
-                className="p-4 bg-[#0F2A22]/45 border border-[#2BB894]/25 rounded-sm flex items-start gap-2.5 text-[#F2F5F3]"
-              >
-                <CheckCircle2 className="w-4 h-4 text-[#3DDBB0] shrink-0 mt-0.5" />
-                <span>{learning}</span>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.framing.hypothesesTitle}</h3>
+          <div className="overflow-hidden rounded-2xl bg-[#0B100E] ring-1 ring-[#24302B]">
+            {c.framing.hypotheses.map((h, i) => (
+              <div key={h.hypothesis} className="grid grid-cols-1 gap-3 border-t border-[#1E2925] p-6 first:border-t-0 md:grid-cols-12 md:gap-8">
+                <p className="font-mono text-xs tabular-nums text-[#8C9C95] md:col-span-1">H{i + 1}</p>
+                <p className="font-medium md:col-span-5">{h.hypothesis}</p>
+                <p className="text-sm leading-relaxed text-[#BCC8C2] md:col-span-6">{h.test}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Section>
+
+      {/* ANATOMIA */}
+      <Section id="anatomia" eyebrow={c.anatomy.eyebrow} title={c.anatomy.title} intro={c.anatomy.intro}>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Wireframe anotado */}
+          <div className="lg:col-span-8">
+            <div className="rounded-3xl bg-[#060807] p-4 ring-1 ring-[#1E2925] sm:p-6">
+              <div className="grid grid-cols-12 gap-3">
+                <div className="relative col-span-8 flex aspect-video items-center justify-center rounded-xl bg-[#121A17] ring-1 ring-[#24302B]">
+                  <Play className="h-10 w-10 text-white/30" fill="currentColor" />
+                  <Pin n={1} className="left-3 top-3" />
+                  <div className="absolute bottom-3 left-1/2 w-3/4 -translate-x-1/2 rounded bg-black/60 px-2 py-1 text-center text-[10px] text-white/70">
+                    {locale === "en" ? "caption" : "legenda"}
+                  </div>
+                  <Pin n={5} className="right-3 top-3" />
+                </div>
+                <div className="relative col-span-4 flex flex-col gap-2 rounded-xl bg-[#121A17] p-3 ring-1 ring-[#24302B]">
+                  <Pin n={3} className="-right-2 -top-2" />
+                  <div className="flex flex-wrap gap-1">
+                    {c.anatomy.tabs.map((t, i) => (
+                      <span
+                        key={t}
+                        className="rounded px-1.5 py-0.5 text-[9px] sm:text-[10px]"
+                        style={i === 0 ? { background: CORAL, color: "#fff" } : { background: "#1E2925", color: "#8C9C95" }}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="space-y-1.5 pt-1">
+                    <div className="h-2 w-3/4 rounded bg-[#2C3833]" />
+                    <div className="h-2 w-full rounded bg-[#1E2925]" />
+                    <div className="h-2 w-5/6 rounded bg-[#1E2925]" />
+                  </div>
+                  <div className="mt-auto relative rounded-lg p-2" style={{ boxShadow: `inset 0 0 0 1px ${CORAL}55` }}>
+                    <p className="font-mono text-[10px]" style={{ color: CORAL }}>
+                      03:42
+                    </p>
+                    <div className="mt-1 h-1.5 w-2/3 rounded bg-[#2C3833]" />
+                    <Pin n={4} className="-bottom-2 -left-2" />
+                  </div>
+                </div>
+                <div className="relative col-span-12 flex items-center gap-3 rounded-xl bg-[#121A17] px-4 py-4 ring-1 ring-[#24302B]">
+                  <Play className="h-3.5 w-3.5 text-white/70" fill="currentColor" />
+                  <div className="relative h-1 flex-1 rounded-full bg-white/10">
+                    <div className="absolute inset-y-0 left-0 w-[38%] rounded-full" style={{ background: CORAL }} />
+                    {[10, 24, 38, 57, 74, 90].map((p) => (
+                      <span
+                        key={p}
+                        className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[#121A17]"
+                        style={{ left: `${p}%`, background: p <= 38 ? CORAL : "#ffffff60" }}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-[10px] text-white/50">03:42</span>
+                  <Pin n={2} className="-top-3 left-[38%]" />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-start gap-5 rounded-2xl bg-[#121A17] p-5 ring-1 ring-[#24302B]">
+              <div className="w-16 shrink-0 space-y-1.5 rounded-xl bg-[#060807] p-1.5 ring-1 ring-[#24302B]" aria-hidden>
+                <div className="aspect-video rounded bg-[#1E2925]" />
+                <div className="flex gap-0.5">
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className="h-1 flex-1 rounded" style={{ background: i === 0 ? CORAL : "#2C3833" }} />
+                  ))}
+                </div>
+                <div className="h-1.5 rounded bg-[#1E2925]" />
+                <div className="h-1.5 w-3/4 rounded bg-[#1E2925]" />
+                <div className="h-1.5 rounded bg-[#1E2925]" />
+              </div>
+              <div>
+                <p className="font-semibold">{c.anatomy.mobileTitle}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#BCC8C2]">{c.anatomy.mobileBody}</p>
+              </div>
+            </div>
+          </div>
+
+          <ol className="space-y-5 lg:col-span-4">
+            {c.anatomy.pins.map((p, i) => (
+              <li key={p.title} className="flex gap-4">
+                <span
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold text-white"
+                  style={{ background: CORAL }}
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-semibold">{p.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#BCC8C2]">{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* DECISÕES */}
+      <Section id="decisoes" tone="raised" eyebrow={c.decisions.eyebrow} title={c.decisions.title} intro={c.decisions.intro}>
+        <div className="space-y-4">
+          {c.decisions.items.map((d, i) => (
+            <details
+              key={d.title}
+              open={i === 0}
+              className="group rounded-3xl bg-[#0B100E] ring-1 ring-[#1E2925] open:bg-[#121A17] open:ring-[#24302B]"
+            >
+              <summary className="flex cursor-pointer list-none items-center gap-5 p-6 sm:p-7 [&::-webkit-details-marker]:hidden">
+                <span className="font-mono text-sm tabular-nums text-[#8C9C95]">0{i + 1}</span>
+                <span className="flex-1 text-xl font-semibold tracking-tight">{d.title}</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E2925] text-lg transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div className="grid grid-cols-1 gap-6 px-6 pb-7 sm:px-7 md:grid-cols-2">
+                {(
+                  [
+                    ["problem", d.problem, "#8C9C95"],
+                    ["choice", d.choice, "#3DDBB0"],
+                    ["discarded", d.discarded, "#FF8A88"],
+                    ["tradeoff", d.tradeoff, "#F2F5F3"],
+                  ] as const
+                ).map(([key, text, color]) => (
+                  <div key={key} className="space-y-1.5 border-t border-[#24302B] pt-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color }}>
+                      {c.decisions.labels[key]}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#BCC8C2]">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* PROTÓTIPO */}
+      <Section id="prototipo" tone="deep" eyebrow={c.prototype.eyebrow} title={c.prototype.title} intro={c.prototype.intro}>
+        <FramePlayerShowcase />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B] lg:col-span-7">
+            <p className="font-semibold">{c.prototype.tryTitle}</p>
+            <ol className="mt-4 space-y-2.5">
+              {c.prototype.tries.map((t, i) => (
+                <li key={t} className="flex gap-3 text-sm text-[#BCC8C2]">
+                  <span className="font-mono text-xs tabular-nums" style={{ color: CORAL }}>
+                    0{i + 1}
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B] lg:col-span-5">
+            <p className="font-semibold">{c.prototype.shortcutsTitle}</p>
+            <dl className="mt-4 space-y-2.5">
+              {c.prototype.shortcuts.map((s) => (
+                <div key={s.action} className="flex items-center justify-between gap-4 text-sm">
+                  <dt className="flex gap-1">
+                    {s.keys.map((k) => (
+                      <Kbd key={k}>{k}</Kbd>
+                    ))}
+                  </dt>
+                  <dd className="text-right text-[#BCC8C2]">{s.action}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-5 text-xs text-[#8C9C95]">{c.prototype.note}</p>
+          </div>
+        </div>
+      </Section>
+
+      {/* ESTADOS */}
+      <Section id="estados" eyebrow={c.states.eyebrow} title={c.states.title} intro={c.states.intro}>
+        <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+          <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+            <span className="col-span-3">{c.states.cols.state}</span>
+            <span className="col-span-4">{c.states.cols.when}</span>
+            <span className="col-span-5">{c.states.cols.response}</span>
+          </div>
+          {c.states.items.map((s) => (
+            <div key={s.state} className="grid grid-cols-1 gap-2 border-t border-[#1E2925] px-6 py-5 md:grid-cols-12 md:gap-6">
+              <p className="font-semibold md:col-span-3">{s.state}</p>
+              <p className="text-sm text-[#8C9C95] md:col-span-4">{s.when}</p>
+              <p className="text-sm leading-relaxed text-[#F2F5F3] md:col-span-5">{s.response}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* MÉTRICAS */}
+      <Section id="medir" tone="deep" eyebrow={c.metrics.eyebrow} title={c.metrics.title} intro={c.metrics.intro}>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {c.metrics.items.map((m) => (
+            <div key={m.metric} className="flex flex-col gap-4 rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10">
+              <span className="w-fit rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/70">
+                {c.metrics.targetLabel}
+              </span>
+              <p className="text-4xl font-semibold tabular-nums tracking-tight" style={{ color: "#FF8A88" }}>
+                {m.target}
+              </p>
+              <div className="space-y-1">
+                <p className="font-semibold">{m.metric}</p>
+                <p className="text-sm leading-relaxed text-white/60">{m.how}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-white/50">{c.metrics.note}</p>
+      </Section>
+
+      {/* APRENDIZADOS */}
+      <Section id="aprendizados" tone="raised" eyebrow={c.learnings.eyebrow} title={c.learnings.title}>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <ol className="space-y-6 lg:col-span-7">
+            {c.learnings.items.map((l, i) => (
+              <li key={l} className="flex gap-5">
+                <span className="font-mono text-sm tabular-nums" style={{ color: CORAL }}>
+                  0{i + 1}
+                </span>
+                <p className="text-lg leading-relaxed">{l}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B] lg:col-span-5">
+            <p className="font-semibold">{c.learnings.nextTitle}</p>
+            <ul className="mt-4 space-y-3 text-sm text-[#BCC8C2]">
+              {c.learnings.next.map((n) => (
+                <li key={n} className="flex gap-2.5">
+                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBB0]" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
 
       <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
     </article>
+  );
+}
+
+function Pin({ n, className = "" }: { n: number; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute z-10 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] font-semibold text-white ring-2 ring-[#060807] ${className}`}
+      style={{ background: CORAL }}
+    >
+      {n}
+    </span>
   );
 }
