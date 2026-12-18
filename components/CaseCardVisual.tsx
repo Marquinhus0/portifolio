@@ -27,7 +27,7 @@ const CASE_COVERS: Record<
     accentHex: "#ffffff",
   },
   "frame-interactive-video": {
-    src: "/cases/frame-cover.jpg",
+    src: "/cases/frame-studio-cover.jpg",
     accentHex: "#ff5352",
   },
   "flow-crm-b2b": {

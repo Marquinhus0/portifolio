@@ -846,19 +846,19 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-04",
     slug: "frame-interactive-video",
-    coverImage: "/cases/frame-cover.jpg",
+    coverImage: "/cases/frame-studio-cover.jpg",
     number: "05",
-    title: "FRAME: Player de Vídeo Interativo para Estudo",
+    title: "Frame: um YouTube melhorado",
     subtitle:
-      "Plataforma conceitual de vídeo onde capítulos, materiais de apoio, transcrição e anotações funcionam ao lado da aula sem precisar pausar.",
-    category: "Estudo Autoral • Vídeo Interativo & Educação",
+      "Player com o layout familiar do YouTube e funções que ele não tem: capítulos inteligentes, busca no que foi dito, notas com minuto, resumo e modo foco.",
+    category: "Estudo Autoral • Vídeo",
     year: "2024 (Estudo Autoral)",
     company: "Projeto Autoral",
     role: "Product Designer (Experiência do Player, Fluxos & Protótipo)",
     duration: "4 semanas (Conceito, Fluxos e Protótipo Interativo)",
     tags: [
       "Vídeo Interativo",
-      "Educação & Estudo",
+      "YouTube melhorado",
       "Player UX",
       "Notas Sincronizadas",
       "Atalhos de Teclado",
@@ -869,11 +869,11 @@ export const casesData: CaseStudy[] = [
     conceptBadge: "ESTUDO AUTORAL",
 
     overview:
-      "O FRAME é um estudo de player de vídeo pensado para quem assiste aulas, palestras e conteúdos técnicos. Ele permite ver links citados, ler a fala do vídeo e anotar ideias no minuto exato sem precisar pausar a reprodução.",
+      "O Frame é um estudo de player de vídeo que mantém o layout familiar do YouTube e acrescenta o que ele não tem: capítulos inteligentes, busca no que foi dito, notas com minuto, resumo e modo foco.",
     context:
-      "Nos players comuns, materiais extras ficam escondidos lá embaixo na descrição. Quando a pessoa sai da tela cheia para procurar um link ou anotar algo, acaba abrindo outras abas e perdendo a concentração.",
+      "O YouTube é ótimo para assistir, mas ruim para usar o vídeo: achar um trecho, lembrar o que foi dito e anotar exigem arrastar a barra, abrir menus escondidos e sair do player.",
     problem:
-      "Como consultar materiais citados em uma aula e fazer boas anotações sem interromper o vídeo nem sair da tela?",
+      "Como manter o YouTube tão fácil quanto ele já é, mas útil para quem precisa achar, entender e guardar o que viu?",
 
     users: [
       {

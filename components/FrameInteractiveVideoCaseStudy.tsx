@@ -3,11 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Info, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Info, Pause, Play, Search, X } from "lucide-react";
 import type { CaseStudy } from "@/types";
 import { FRAME_CONTENT } from "@/data/frame";
 import { useLanguage } from "@/context/LanguageContext";
-import FramePlayerShowcase from "./FramePlayerShowcase";
+import FrameStudio from "./frame/FrameStudio";
 import CaseFooterNav from "./CaseFooterNav";
 
 const CORAL = "#FF5352";
@@ -132,29 +132,14 @@ export default function FrameInteractiveVideoCaseStudy({
                   src={caseStudy.coverImage}
                   alt={
                     locale === "en"
-                      ? "Frame player: video on the left, synced panel on the right and a timeline with markers"
-                      : "Player Frame: vídeo à esquerda, painel sincronizado à direita e barra de tempo com marcadores"
+                      ? "Frame: YouTube-style layout with a chaptered timeline and a side panel with chapters, transcript, notes and summary"
+                      : "Frame: layout no estilo YouTube, com barra dividida em capítulos e painel lateral com capítulos, transcrição, notas e resumo"
                   }
                   fill
                   priority
                   sizes="(max-width: 1280px) 100vw, 1216px"
                   className="object-cover object-top"
                 />
-              </div>
-              {/* barra de tempo decorativa, eco do produto */}
-              <div className="flex items-center gap-4 border-t border-white/10 px-5 py-4" aria-hidden>
-                <Play className="h-4 w-4 text-white" fill="currentColor" />
-                <div className="relative h-1 flex-1 rounded-full bg-white/15">
-                  <div className="absolute inset-y-0 left-0 w-[38%] rounded-full" style={{ background: CORAL }} />
-                  {[12, 26, 38, 55, 71, 86].map((p) => (
-                    <span
-                      key={p}
-                      className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-black"
-                      style={{ left: `${p}%`, background: p <= 38 ? CORAL : "#ffffff80" }}
-                    />
-                  ))}
-                </div>
-                <span className="font-mono text-xs tabular-nums text-white/60">03:42 / 10:05</span>
               </div>
             </figure>
           )}
@@ -254,20 +239,26 @@ export default function FrameInteractiveVideoCaseStudy({
       <Section id="benchmark" tone="raised" eyebrow={c.benchmark.eyebrow} title={c.benchmark.title} intro={c.benchmark.intro}>
         <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
           <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
-            <span className="col-span-2">{c.benchmark.cols.product}</span>
-            <span className="col-span-4">{c.benchmark.cols.strong}</span>
-            <span className="col-span-6">{c.benchmark.cols.breaks}</span>
+            <span className="col-span-3">{c.benchmark.cols.task}</span>
+            <span className="col-span-4">{c.benchmark.cols.youtube}</span>
+            <span className="col-span-5" style={{ color: CORAL }}>{c.benchmark.cols.frame}</span>
           </div>
           {c.benchmark.rows.map((r) => (
-            <div key={r.product} className="grid grid-cols-1 gap-2 border-t border-[#1E2925] bg-[#0B100E] px-6 py-5 md:grid-cols-12 md:gap-6">
-              <p className="font-semibold md:col-span-2">{r.product}</p>
-              <p className="flex gap-2 text-sm text-[#BCC8C2] md:col-span-4">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBB0]" />
-                {r.strong}
+            <div key={r.task} className="grid grid-cols-1 gap-2 border-t border-[#1E2925] bg-[#0B100E] px-6 py-5 md:grid-cols-12 md:gap-6">
+              <p className="font-semibold md:col-span-3">{r.task}</p>
+              <p className="flex gap-2 text-sm text-[#8C9C95] md:col-span-4">
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6B65]" />
+                <span>
+                  <span className="font-medium text-[#BCC8C2] md:hidden">{c.benchmark.cols.youtube}: </span>
+                  {r.youtube}
+                </span>
               </p>
-              <p className="flex gap-2 text-sm text-[#F2F5F3] md:col-span-6">
-                <X className="mt-0.5 h-4 w-4 shrink-0" style={{ color: CORAL }} />
-                {r.breaks}
+              <p className="flex gap-2 text-sm text-[#F2F5F3] md:col-span-5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: CORAL }} />
+                <span>
+                  <span className="font-medium md:hidden" style={{ color: CORAL }}>{c.benchmark.cols.frame}: </span>
+                  {r.frame}
+                </span>
               </p>
             </div>
           ))}
@@ -362,54 +353,84 @@ export default function FrameInteractiveVideoCaseStudy({
           <div className="lg:col-span-8">
             <div className="rounded-3xl bg-[#060807] p-4 ring-1 ring-[#1E2925] sm:p-6">
               <div className="grid grid-cols-12 gap-3">
-                <div className="relative col-span-8 flex aspect-video items-center justify-center rounded-xl bg-[#121A17] ring-1 ring-[#24302B]">
-                  <Play className="h-10 w-10 text-white/30" fill="currentColor" />
-                  <Pin n={1} className="left-3 top-3" />
-                  <div className="absolute bottom-3 left-1/2 w-3/4 -translate-x-1/2 rounded bg-black/60 px-2 py-1 text-center text-[10px] text-white/70">
-                    {locale === "en" ? "caption" : "legenda"}
+                {/* coluna principal: vídeo + info + comentários */}
+                <div className="col-span-8 space-y-3">
+                  <div className="relative flex aspect-video flex-col justify-end rounded-xl bg-[#121A17] p-3 ring-1 ring-[#24302B]">
+                    <Play className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 text-white/25" fill="currentColor" />
+                    <div className="relative flex h-3 items-center gap-[3px]">
+                      {[12, 15, 20, 21, 19, 13].map((w, i) => (
+                        <span key={i} className="h-1 overflow-hidden rounded-full bg-white/15" style={{ width: `${w}%` }}>
+                          {i < 2 && <span className="block h-full w-full" style={{ background: CORAL }} />}
+                          {i === 2 && <span className="block h-full w-1/2" style={{ background: CORAL }} />}
+                        </span>
+                      ))}
+                      {[18, 37, 48, 71].map((p) => (
+                        <span key={p} className="absolute top-0 h-3 w-[3px] rounded-full bg-[#FACC15]" style={{ left: `${p}%` }} />
+                      ))}
+                      <Pin n={1} className="-top-8 left-[30%]" />
+                    </div>
                   </div>
-                  <Pin n={5} className="right-3 top-3" />
-                </div>
-                <div className="relative col-span-4 flex flex-col gap-2 rounded-xl bg-[#121A17] p-3 ring-1 ring-[#24302B]">
-                  <Pin n={3} className="-right-2 -top-2" />
-                  <div className="flex flex-wrap gap-1">
-                    {c.anatomy.tabs.map((t, i) => (
-                      <span
-                        key={t}
-                        className="rounded px-1.5 py-0.5 text-[9px] sm:text-[10px]"
-                        style={i === 0 ? { background: CORAL, color: "#fff" } : { background: "#1E2925", color: "#8C9C95" }}
-                      >
-                        {t}
+                  <div className="space-y-2 px-1">
+                    <div className="h-2.5 w-3/4 rounded bg-[#2C3833]" />
+                    <div className="flex items-center gap-2">
+                      <span className="h-5 w-5 rounded-full bg-[#2C3833]" />
+                      <span className="h-2 w-16 rounded bg-[#1E2925]" />
+                      <span className="ml-auto h-4 w-8 rounded-full bg-[#1E2925]" />
+                      <span className="h-4 w-8 rounded-full bg-[#1E2925]" />
+                      <span className="relative h-4 w-12 rounded-full text-center text-[8px] leading-4 text-white" style={{ background: CORAL }}>
+                        {c.anatomy.labels.focus}
+                        <Pin n={5} className="-right-3 -top-4" />
                       </span>
-                    ))}
+                    </div>
                   </div>
-                  <div className="space-y-1.5 pt-1">
-                    <div className="h-2 w-3/4 rounded bg-[#2C3833]" />
-                    <div className="h-2 w-full rounded bg-[#1E2925]" />
-                    <div className="h-2 w-5/6 rounded bg-[#1E2925]" />
-                  </div>
-                  <div className="mt-auto relative rounded-lg p-2" style={{ boxShadow: `inset 0 0 0 1px ${CORAL}55` }}>
-                    <p className="font-mono text-[10px]" style={{ color: CORAL }}>
-                      03:42
-                    </p>
-                    <div className="mt-1 h-1.5 w-2/3 rounded bg-[#2C3833]" />
-                    <Pin n={4} className="-bottom-2 -left-2" />
+                  <div className="space-y-1.5 rounded-lg border border-dashed border-[#24302B] p-2">
+                    <p className="text-[9px] text-[#5C6B65]">{c.anatomy.labels.comments}</p>
+                    <div className="h-1.5 w-5/6 rounded bg-[#1E2925]" />
+                    <div className="h-1.5 w-2/3 rounded bg-[#1E2925]" />
                   </div>
                 </div>
-                <div className="relative col-span-12 flex items-center gap-3 rounded-xl bg-[#121A17] px-4 py-4 ring-1 ring-[#24302B]">
-                  <Play className="h-3.5 w-3.5 text-white/70" fill="currentColor" />
-                  <div className="relative h-1 flex-1 rounded-full bg-white/10">
-                    <div className="absolute inset-y-0 left-0 w-[38%] rounded-full" style={{ background: CORAL }} />
-                    {[10, 24, 38, 57, 74, 90].map((p) => (
-                      <span
-                        key={p}
-                        className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[#121A17]"
-                        style={{ left: `${p}%`, background: p <= 38 ? CORAL : "#ffffff60" }}
-                      />
+                {/* coluna lateral: painel + a seguir */}
+                <div className="col-span-4 space-y-3">
+                  <div className="relative flex flex-col gap-2 rounded-xl bg-[#121A17] p-2.5 ring-1 ring-[#24302B]">
+                    <Pin n={3} className="-right-2 -top-2" />
+                    <div className="grid grid-cols-2 gap-1 sm:grid-cols-4">
+                      {c.anatomy.tabs.map((tb, i) => (
+                        <span
+                          key={tb}
+                          className="truncate rounded px-1 py-0.5 text-center text-[8px] sm:text-[9px]"
+                          style={i === 1 ? { background: "#2C3833", color: "#fff" } : { color: "#8C9C95" }}
+                        >
+                          {tb}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="relative flex items-center gap-1 rounded-md bg-black/40 px-1.5 py-1 ring-1 ring-[#FACC15]/50">
+                      <Search className="h-2.5 w-2.5 text-white/40" />
+                      <span className="truncate text-[8px] text-white/50">{c.anatomy.labels.search}</span>
+                      <Pin n={2} className="-left-3 -top-3" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="h-1.5 w-full rounded bg-[#1E2925]" />
+                      <div className="h-1.5 w-5/6 rounded bg-[#2C3833]" />
+                      <div className="h-1.5 w-full rounded bg-[#1E2925]" />
+                    </div>
+                    <div className="relative rounded-md p-1.5" style={{ boxShadow: `inset 0 0 0 1px ${CORAL}55` }}>
+                      <p className="font-mono text-[9px]" style={{ color: CORAL }}>
+                        03:42
+                      </p>
+                      <div className="mt-1 h-1.5 w-2/3 rounded bg-[#2C3833]" />
+                      <Pin n={4} className="-bottom-2 -left-2" />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5 rounded-lg border border-dashed border-[#24302B] p-2">
+                    <p className="text-[9px] text-[#5C6B65]">{c.anatomy.labels.upNext}</p>
+                    {[0, 1].map((i) => (
+                      <div key={i} className="flex gap-1.5">
+                        <span className="aspect-video w-1/2 rounded bg-[#1E2925]" />
+                        <span className="mt-1 h-1.5 flex-1 rounded bg-[#1E2925]" />
+                      </div>
                     ))}
                   </div>
-                  <span className="font-mono text-[10px] text-white/50">03:42</span>
-                  <Pin n={2} className="-top-3 left-[38%]" />
                 </div>
               </div>
             </div>
@@ -492,7 +513,7 @@ export default function FrameInteractiveVideoCaseStudy({
 
       {/* PROTÓTIPO */}
       <Section id="prototipo" tone="deep" eyebrow={c.prototype.eyebrow} title={c.prototype.title} intro={c.prototype.intro}>
-        <FramePlayerShowcase />
+        <FrameStudio />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B] lg:col-span-7">
             <p className="font-semibold">{c.prototype.tryTitle}</p>
