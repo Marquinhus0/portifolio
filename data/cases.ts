@@ -1131,7 +1131,7 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-05",
     slug: "pulse-social-network",
-    coverImage: "/cases/pulse-studio-cover.jpg",
+    coverImage: "/cases/pulse-dark-cover.jpg",
     number: "06",
     title: "Pulse: rede social por assuntos",
     subtitle:

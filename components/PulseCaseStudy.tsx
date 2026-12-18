@@ -129,7 +129,7 @@ export default function PulseCaseStudy({
           </div>
 
           {caseStudy.coverImage && (
-            <figure className="mt-14 overflow-hidden rounded-3xl ring-1 ring-white/10" style={{ background: "#14122B" }}>
+            <figure className="mt-14 overflow-hidden rounded-3xl ring-1 ring-white/10" style={{ background: "#0A0A12" }}>
               <div className="relative aspect-[16/9]">
                 <Image
                   src={caseStudy.coverImage}
@@ -372,24 +372,24 @@ export default function PulseCaseStudy({
           <h3 className="text-xl font-semibold tracking-tight">{c.architecture.postTitle}</h3>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="rounded-3xl bg-[#060807] p-6 ring-1 ring-[#1E2925] sm:p-10 lg:col-span-7">
-              <div className="relative mx-auto max-w-md rounded-2xl bg-[#FAFAF7] p-5 text-[#17171A] shadow-2xl">
+              <div className="relative mx-auto max-w-md rounded-2xl bg-[#141416] p-5 text-white shadow-2xl ring-1 ring-white/10">
                 <div className="flex items-center gap-2 text-[12px]">
-                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] px-2 py-0.5 font-semibold text-[#6D5DF5]">
+                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2 py-0.5 font-semibold text-[#A79BFF]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#6D5DF5]" />
                     {s.community}
                     <Pin n={1} className="-left-3 -top-4" />
                   </span>
-                  <span className="text-black/40">· {s.when}</span>
-                  <span className="relative ml-auto inline-flex items-center gap-1 text-black/45">
+                  <span className="text-white/40">· {s.when}</span>
+                  <span className="relative ml-auto inline-flex items-center gap-1 text-white/45">
                     <HelpCircle className="h-3.5 w-3.5" />
                     {s.kind}
                     <Pin n={2} className="-right-3 -top-5" />
                   </span>
                 </div>
                 <p className="mt-2.5 text-[16px] font-semibold leading-snug">{s.title}</p>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-black/60">{s.body}</p>
-                <div className="mt-3 flex items-center gap-1 text-[12.5px] text-black/55">
-                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-[#6D5DF5]/10 px-2.5 py-1.5 text-[#6D5DF5]">
+                <p className="mt-1.5 text-[14px] leading-relaxed text-white/60">{s.body}</p>
+                <div className="mt-3 flex items-center gap-1 text-[12.5px] text-white/55">
+                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-[#6D5DF5]/25 px-2.5 py-1.5 text-[#A79BFF]">
                     <Lightbulb className="h-4 w-4" />
                     {s.useful}
                     <Pin n={3} className="-bottom-4 -left-3" />
