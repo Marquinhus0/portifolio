@@ -39,8 +39,8 @@ const CASE_COVERS: Record<
     accentHex: "#16845a",
   },
   "erp-enterprise-redesign": {
-    src: "/cases/erp-enterprise-cover.jpg",
-    accentHex: "#13E1BC",
+    src: "/cases/erp-alfa-cover.jpg",
+    accentHex: "#4c8dff",
   },
 };
 

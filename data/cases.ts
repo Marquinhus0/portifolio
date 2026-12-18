@@ -6,7 +6,7 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-01",
     slug: "erp-enterprise-redesign",
-    coverImage: "/cases/erp-enterprise-cover.jpg",
+    coverImage: "/cases/erp-alfa-cover.jpg",
     number: "01",
     title: "ALFA ERP: Evolução da experiência de um sistema de gestão para autopeças",
     subtitle:

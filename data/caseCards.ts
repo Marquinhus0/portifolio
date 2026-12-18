@@ -30,7 +30,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
   "erp-enterprise-redesign": {
     kind: "real",
     platform: "web",
-    accent: "#0A7B64",
+    accent: "#2F6FE4",
     year: "2020 – Atual",
     pt: {
       name: "ALFA ERP",
