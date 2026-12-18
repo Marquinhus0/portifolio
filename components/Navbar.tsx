@@ -13,11 +13,10 @@ export default function Navbar() {
   const isEn = locale === "en";
 
   const navLinks = [
-    { name: isEn ? "Projects" : "Projetos", href: "/#projetos", matchPath: "/work" },
-    { name: isEn ? "About" : "Sobre", href: "/#sobre", matchPath: "/about" },
-    { name: isEn ? "Experience" : "Experiência", href: "/#experiencia", matchPath: "/#experiencia" },
+    { name: isEn ? "Projects" : "Projetos", href: "/work", matchPath: "/work" },
+    { name: isEn ? "About" : "Sobre", href: "/about", matchPath: "/about" },
     { name: isEn ? "Resume" : "Currículo", href: "/resume", matchPath: "/resume" },
-    { name: isEn ? "Contact" : "Contato", href: "/#contato", matchPath: "/contact" },
+    { name: isEn ? "Contact" : "Contato", href: "/contact", matchPath: "/contact" },
   ];
 
   const isActive = (matchPath: string) => {

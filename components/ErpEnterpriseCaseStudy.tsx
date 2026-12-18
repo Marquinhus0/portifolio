@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { CaseStudy } from "@/types";
+import CaseFooterNav from "./CaseFooterNav";
 import ErpBeforeAfterShowcase from "./ErpBeforeAfterShowcase";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -1582,39 +1583,7 @@ export default function ErpEnterpriseCaseStudy({
         </div>
       </section>
 
-      {/* Footer Navigation */}
-      <section className="py-14 bg-white">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#D8E3DD] bg-[#F6F9F7] p-6 sm:p-8 rounded-sm">
-            <Link
-              href={`/work/${prevCase.slug}`}
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#2B3933] hover:text-[#0A7B64] font-medium transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>
-                Anterior: [{prevCase.number}] {prevCase.title.split(":")[0]}
-              </span>
-            </Link>
-
-            <Link
-              href="/#projetos"
-              className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold hover:underline"
-            >
-              [Voltar aos Projetos]
-            </Link>
-
-            <Link
-              href={`/work/${nextCase.slug}`}
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#111A16] hover:text-[#0A7B64] font-semibold transition-colors"
-            >
-              <span>
-                Próximo: [{nextCase.number}] {nextCase.title.split(":")[0]}
-              </span>
-              <ArrowRight className="w-4 h-4 text-[#0A7B64]" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
     </article>
   );
 }

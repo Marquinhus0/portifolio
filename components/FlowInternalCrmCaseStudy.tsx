@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CaseStudy } from "@/types";
+import CaseFooterNav from "./CaseFooterNav";
 import FlowCrmShowcase from "./FlowCrmShowcase";
 
 interface FlowInternalCrmCaseStudyProps {
@@ -42,24 +43,6 @@ export default function FlowInternalCrmCaseStudy({
 
   return (
     <div className="bg-[#080808] text-white min-h-screen selection:bg-[#1683E8] selection:text-white font-sans antialiased">
-      {/* TOP HEADER BREADCRUMB */}
-      <div className="border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 h-12 flex items-center justify-between text-xs font-mono">
-          <Link
-            href="/work"
-            className="inline-flex items-center space-x-2 text-neutral-400 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Voltar para todos os projetos</span>
-          </Link>
-          <div className="flex items-center space-x-3 text-neutral-500">
-            <span className="hidden sm:inline">MARCUS RITTA // PORTFÓLIO</span>
-            <span>•</span>
-            <span className="text-[#1683E8] font-semibold">FLOW CRM // FUNIL B2B</span>
-          </div>
-        </div>
-      </div>
-
       {/* STICKY SUBNAV BAR */}
       <nav className="sticky top-16 z-30 bg-[#080808]/95 backdrop-blur-md border-b border-neutral-800 py-2.5 px-4 overflow-x-auto scrollbar-none">
         <div className="max-w-7xl mx-auto flex items-center space-x-1 sm:space-x-2 text-xs font-mono min-w-max">
@@ -80,33 +63,16 @@ export default function FlowInternalCrmCaseStudy({
       </nav>
 
       {/* 01. VISÃO GERAL */}
-      <section id="overview" className="pt-16 pb-20 border-b border-neutral-800 bg-[#080808]">
+      <section id="overview" className="pt-14 pb-20 border-b border-neutral-800 bg-[#080808]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
           <div className="space-y-6 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="px-2.5 py-1 text-xs font-mono font-bold tracking-widest uppercase bg-[#1683E8]/20 border border-[#1683E8]/40 text-[#1683E8] rounded-sm flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#1683E8] animate-pulse" />
-                ESTUDO AUTORAL DE PRODUTO
-              </span>
-              <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
-                CRM B2B // FUNIL DE VENDAS &amp; ROTINA COMERCIAL
-              </span>
-            </div>
-
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
-                  FLOW CRM
-                </h1>
-                <span className="px-3 py-1 bg-[#1683E8] text-white font-mono font-black text-xs sm:text-sm rounded shadow-lg shadow-[#1683E8]/20">
-                  VENDAS B2B
-                </span>
-              </div>
-              <p className="text-lg sm:text-2xl font-mono text-[#1683E8] font-medium">
-                Espaço de trabalho comercial para distribuidoras, indústrias e vendas entre empresas.
-              </p>
-              <p className="text-sm font-mono text-neutral-400">
-                Organizando contatos, propostas e retornos diários para nenhuma venda esfriar por esquecimento.
+              <p className="text-sm font-medium" style={{ color: "#1683E8" }}>Detalhamento do projeto</p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                Fluxo, regras, protótipo navegável e como medir
+              </h2>
+              <p className="text-sm text-neutral-400 max-w-2xl">
+                O resumo acima mostra problema, decisões e critérios. Daqui para baixo está o detalhamento completo do Flow CRM, com o protótipo funcionando em código.
               </p>
             </div>
 
@@ -120,28 +86,6 @@ export default function FlowInternalCrmCaseStudy({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-neutral-800 text-xs font-mono">
-            <div className="p-4 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-1">
-              <span className="text-neutral-500 block uppercase tracking-wider font-semibold">PAPEL</span>
-              <p className="text-white font-semibold text-sm">Product Designer &amp; Front-End</p>
-              <span className="text-[11px] text-neutral-400">Marcus Ritta</span>
-            </div>
-            <div className="p-4 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-1">
-              <span className="text-neutral-500 block uppercase tracking-wider font-semibold">TIPO</span>
-              <p className="text-[#1683E8] font-semibold text-sm">Estudo Autoral B2B</p>
-              <span className="text-[11px] text-neutral-400">Fluxos, UI &amp; Código</span>
-            </div>
-            <div className="p-4 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-1">
-              <span className="text-neutral-500 block uppercase tracking-wider font-semibold">FOCO</span>
-              <p className="text-white font-semibold text-sm">Vendas Consultivas</p>
-              <span className="text-[11px] text-neutral-400">Distribuição &amp; Serviços</span>
-            </div>
-            <div className="p-4 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-1">
-              <span className="text-neutral-500 block uppercase tracking-wider font-semibold">VISUAL</span>
-              <p className="text-[#1683E8] font-semibold text-sm">Neutro + Azul Ação</p>
-              <span className="text-[11px] text-neutral-400">Leve para Uso Diário</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -610,33 +554,7 @@ export default function FlowInternalCrmCaseStudy({
         </div>
       </section>
 
-      {/* FOOTER NAVIGATION */}
-      <footer className="py-16 bg-[#080808] border-t border-neutral-800">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
-          <Link
-            href={`/work/${prevCase.slug}`}
-            className="flex items-center gap-2 text-neutral-400 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 text-[#1683E8]" />
-            <span>Projeto Anterior: [{prevCase.number}] {prevCase.title}</span>
-          </Link>
-
-          <Link
-            href="/work"
-            className="text-neutral-400 hover:text-[#1683E8] font-bold transition-colors"
-          >
-            VER TODOS OS PROJETOS
-          </Link>
-
-          <Link
-            href={`/work/${nextCase.slug}`}
-            className="flex items-center gap-2 text-neutral-400 hover:text-white transition-colors"
-          >
-            <span>Próximo Projeto: [{nextCase.number}] {nextCase.title}</span>
-            <ArrowRight className="w-4 h-4 text-[#1683E8]" />
-          </Link>
-        </div>
-      </footer>
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} tone="dark" />
     </div>
   );
 }

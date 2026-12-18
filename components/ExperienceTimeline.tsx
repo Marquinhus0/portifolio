@@ -24,8 +24,8 @@ export default function ExperienceTimeline() {
               <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
               <span>
                 {isEn
-                  ? "03 // Professional Experience"
-                  : "03 // Experiência Profissional"}
+                  ? "Professional Experience"
+                  : "Experiência Profissional"}
               </span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111A16]">

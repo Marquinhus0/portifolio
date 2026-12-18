@@ -1,33 +1,25 @@
 import Hero from "@/components/Hero";
 import HomeSelectedWorkSection from "@/components/HomeSelectedWorkSection";
-import ProductPositioningProcess from "@/components/ProductPositioningProcess";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
-import SkillsGrid from "@/components/SkillsGrid";
-import HomeAboutSection from "@/components/HomeAboutSection";
+import HomeProcess from "@/components/HomeProcess";
+import HomeJourney from "@/components/HomeJourney";
 import ContactBlock from "@/components/ContactBlock";
 
 export default function Home() {
   return (
     <div>
-      {/* B. Hero: Marcus Ritta — Product Designer */}
+      {/* Hero: posicionamento + fatos reais da trajetória */}
       <Hero />
 
-      {/* C. Projetos em destaque: 1. ALFA ERP, 2. SUPPLYHUB, 3. FLOW CRM, 4. Outros (FRAME e PULSE) */}
+      {/* 01 Projetos: 4 cases em destaque (real primeiro) + explorações */}
       <HomeSelectedWorkSection />
 
-      {/* D. Posicionamento profissional: 01 Discovery -> 08 Delivery & QA */}
-      <ProductPositioningProcess />
+      {/* 02 Processo: 4 etapas, do campo à entrega */}
+      <HomeProcess />
 
-      {/* E. Experiência profissional: ALFA Software (2020–2023 Analista de Negócios -> 2023–Atual Product Designer) */}
-      <ExperienceTimeline />
+      {/* 03 Trajetória: experiência + caixa de ferramentas */}
+      <HomeJourney />
 
-      {/* F. Competências: PRODUCT, UX & RESEARCH, DESIGN, TECHNOLOGY, QUALITY */}
-      <SkillsGrid />
-
-      {/* G. Sobre mim: Apresentação humana, trajetória, clientes e visão multidisciplinar */}
-      <HomeAboutSection />
-
-      {/* H. Contato: CTA claro para oportunidades profissionais e colaboração */}
+      {/* 04 Contato */}
       <ContactBlock />
     </div>
   );

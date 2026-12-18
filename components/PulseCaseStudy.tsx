@@ -11,6 +11,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { CaseStudy } from "@/types";
+import CaseFooterNav from "./CaseFooterNav";
+import CaseQuickRead from "./CaseQuickRead";
 import PulseMobileShowcase from "./PulseMobileShowcase";
 
 interface PulseCaseStudyProps {
@@ -132,6 +134,8 @@ export default function PulseCaseStudy({
           </div>
         </div>
       </section>
+
+      <CaseQuickRead slug="pulse-social-network" />
 
       {/* 02. Problema vs. Proposta */}
       <section id="problema" className="scroll-mt-28 py-14 border-b border-[#D8E3DD] bg-white">
@@ -357,33 +361,7 @@ export default function PulseCaseStudy({
         </div>
       </section>
 
-      {/* Footer Prev / Next */}
-      <footer className="py-12 bg-[#F6F9F7]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-[#D8E3DD] p-6 rounded-sm text-xs font-mono">
-          <Link
-            href={`/work/${prevCase.slug}`}
-            className="inline-flex items-center gap-2 text-[#2B3933] hover:text-[#0A7B64] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Anterior: [{prevCase.number}] {prevCase.title.split(":")[0]}</span>
-          </Link>
-
-          <Link
-            href="/work"
-            className="text-[#51635B] hover:text-[#0A7B64] uppercase tracking-wider"
-          >
-            Todos os Projetos
-          </Link>
-
-          <Link
-            href={`/work/${nextCase.slug}`}
-            className="inline-flex items-center gap-2 text-[#111A16] font-semibold hover:text-[#0A7B64] transition-colors"
-          >
-            <span>Próximo: [{nextCase.number}] {nextCase.title.split(":")[0]}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </footer>
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
     </article>
   );
 }

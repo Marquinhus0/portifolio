@@ -143,7 +143,7 @@ export default function SkillsGrid() {
             <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
               <span>
-                {isEn ? "04 // Core Skills" : "04 // Competências"}
+                {isEn ? "Core Skills" : "Competências"}
               </span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111A16]">

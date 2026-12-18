@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import DesignSystemShowcase from "@/components/DesignSystemShowcase";
 import PhilosophyBlock from "@/components/PhilosophyBlock";
+import ExperienceTimeline from "@/components/ExperienceTimeline";
+import SkillsGrid from "@/components/SkillsGrid";
 import { ALFA_NARRATIVE } from "@/data/careerProfile";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -277,6 +279,10 @@ export default function AboutPageClient() {
           </div>
         </div>
       </section>
+
+      {/* Experiência detalhada e competências (movidas da Home) */}
+      <ExperienceTimeline />
+      <SkillsGrid />
 
       {/* 05. Interactive Design System Playground */}
       <DesignSystemShowcase />

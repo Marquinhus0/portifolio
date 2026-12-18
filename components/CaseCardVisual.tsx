@@ -18,6 +18,10 @@ const CASE_COVERS: Record<
     accentHex: string;
   }
 > = {
+  "peca-certa-mobile-b2b": {
+    src: "/cases/peca-certa-cover.jpg",
+    accentHex: "#E8590C",
+  },
   "pulse-social-network": {
     src: "/cases/pulse-cover.jpg",
     accentHex: "#ffffff",

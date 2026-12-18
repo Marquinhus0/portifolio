@@ -38,6 +38,10 @@ const SupplyHubCaseStudy = dynamic(() => import("./SupplyHubCaseStudy"), {
   loading: () => <CaseStudyLoadingSkeleton />,
 });
 
+const PecaCertaCaseStudy = dynamic(() => import("./PecaCertaCaseStudy"), {
+  loading: () => <CaseStudyLoadingSkeleton />,
+});
+
 const ErpEnterpriseCaseStudy = dynamic(
   () => import("./ErpEnterpriseCaseStudy"),
   { loading: () => <CaseStudyLoadingSkeleton /> }
@@ -58,6 +62,14 @@ export default function CaseStudyView({
     case "erp-enterprise-redesign":
       return (
         <ErpEnterpriseCaseStudy
+          caseStudy={caseStudy}
+          nextCase={nextCase}
+          prevCase={prevCase}
+        />
+      );
+    case "peca-certa-mobile-b2b":
+      return (
+        <PecaCertaCaseStudy
           caseStudy={caseStudy}
           nextCase={nextCase}
           prevCase={prevCase}
