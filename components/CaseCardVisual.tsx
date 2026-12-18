@@ -23,8 +23,8 @@ const CASE_COVERS: Record<
     accentHex: "#E8590C",
   },
   "pulse-social-network": {
-    src: "/cases/pulse-cover.jpg",
-    accentHex: "#ffffff",
+    src: "/cases/pulse-studio-cover.jpg",
+    accentHex: "#8b7cf6",
   },
   "frame-interactive-video": {
     src: "/cases/frame-studio-cover.jpg",

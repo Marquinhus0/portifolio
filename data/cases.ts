@@ -1131,9 +1131,9 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-05",
     slug: "pulse-social-network",
-    coverImage: "/cases/pulse-cover.jpg",
+    coverImage: "/cases/pulse-studio-cover.jpg",
     number: "06",
-    title: "PULSE: Rede Social Mobile por Assuntos e Comunidades",
+    title: "Pulse: rede social por assuntos",
     subtitle:
       "Estudo autoral de aplicativo social que organiza o conteúdo pelos temas que você gosta, sem disputa por curtidas nem feed bagunçado.",
     category: "Estudo Autoral • App Mobile & Comunidades",
