@@ -29,10 +29,9 @@ const FrameInteractiveVideoCaseStudy = dynamic(
   { loading: () => <CaseStudyLoadingSkeleton /> }
 );
 
-const FlowInternalCrmCaseStudy = dynamic(
-  () => import("./FlowInternalCrmCaseStudy"),
-  { loading: () => <CaseStudyLoadingSkeleton /> }
-);
+const FlowCrmCaseStudy = dynamic(() => import("./FlowCrmCaseStudy"), {
+  loading: () => <CaseStudyLoadingSkeleton />,
+});
 
 const SupplyHubCaseStudy = dynamic(() => import("./SupplyHubCaseStudy"), {
   loading: () => <CaseStudyLoadingSkeleton />,
@@ -77,18 +76,11 @@ export default function CaseStudyView({
       );
     case "flow-crm-b2b":
       return (
-        <div>
-          <AuthorialCaseExecutiveDossier
-            caseStudy={caseStudy}
-            nextCase={nextCase}
-            prevCase={prevCase}
-          />
-          <FlowInternalCrmCaseStudy
-            caseStudy={caseStudy}
-            nextCase={nextCase}
-            prevCase={prevCase}
-          />
-        </div>
+        <FlowCrmCaseStudy
+          caseStudy={caseStudy}
+          nextCase={nextCase}
+          prevCase={prevCase}
+        />
       );
     case "frame-interactive-video":
       return (

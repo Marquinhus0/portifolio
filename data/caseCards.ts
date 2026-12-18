@@ -126,7 +126,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
   "flow-crm-b2b": {
     kind: "authorial",
     platform: "web",
-    accent: "#1683E8",
+    accent: "#E8A317",
     year: "2024",
     pt: {
       name: "Flow CRM",

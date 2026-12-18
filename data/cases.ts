@@ -554,9 +554,9 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-03",
     slug: "flow-crm-b2b",
-    coverImage: "/cases/flow-crm-cover.jpg",
+    coverImage: "/cases/flow-crm-studio-cover.jpg",
     number: "04",
-    title: "FLOW CRM: Funil de Vendas & Rotina Comercial B2B",
+    title: "Flow CRM: o dia do vendedor B2B, sem negócio esquecido",
     subtitle:
       "Estudo autoral de CRM para vendas entre empresas: visão clara do funil, alertas de clientes sem retorno e ações rápidas para o vendedor ganhar tempo.",
     category: "Estudo Autoral CRM • Vendas B2B",
@@ -594,7 +594,7 @@ export const casesData: CaseStudy[] = [
           "Esquecer retornos importantes na correria e perder tempo preenchendo telas lentas.",
       },
       {
-        target: "Perfil 02: Gestor Comercial (Marcus, 35)",
+        target: "Perfil 02: Gestora Comercial (Renata, 38)",
         needs:
           "Enxergar o valor total em negociação, destravar propostas paradas e saber por que negócios foram perdidos.",
         behaviors:

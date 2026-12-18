@@ -31,8 +31,8 @@ const CASE_COVERS: Record<
     accentHex: "#ff5352",
   },
   "flow-crm-b2b": {
-    src: "/cases/flow-crm-cover.jpg",
-    accentHex: "#1683E8",
+    src: "/cases/flow-crm-studio-cover.jpg",
+    accentHex: "#e8a317",
   },
   "supplyhub-procurement-b2b": {
     src: "/cases/supplyhub-cover.jpg",
