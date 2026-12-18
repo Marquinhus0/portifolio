@@ -45,18 +45,18 @@ export default function Hero() {
       };
 
   return (
-    <section className="relative overflow-hidden border-b border-[#D8E3DD] bg-[#F6F9F7]">
+    <section className="relative overflow-hidden border-b border-[#24302B] bg-[#0B100E]">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[#0A7B64]/[0.07] blur-3xl"
+        className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[#0E8F73]/[0.07] blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-8 md:pb-20 md:pt-24">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#2B3933] ring-1 ring-inset ring-[#D8E3DD]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#121A17] px-3 py-1.5 text-xs font-medium text-[#BCC8C2] ring-1 ring-inset ring-[#24302B]">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0A7B64] opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0A7B64]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0E8F73] opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0E8F73]" />
             </span>
             {copy.status}
           </span>
@@ -64,16 +64,16 @@ export default function Hero() {
 
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
-            <p className="text-sm font-medium text-[#51635B]">{copy.kicker}</p>
-            <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] text-[#111A16] sm:text-6xl lg:text-[5.25rem]">
+            <p className="text-sm font-medium text-[#8C9C95]">{copy.kicker}</p>
+            <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] text-[#F2F5F3] sm:text-6xl lg:text-[5.25rem]">
               {copy.headlineStart}{" "}
-              <span className="relative whitespace-nowrap text-[#0A7B64]">
+              <span className="relative whitespace-nowrap text-[#3DDBB0]">
                 {copy.headlineEmphasis}
                 <svg
                   aria-hidden
                   viewBox="0 0 300 12"
                   preserveAspectRatio="none"
-                  className="absolute -bottom-1 left-0 h-3 w-full text-[#0A7B64]/30"
+                  className="absolute -bottom-1 left-0 h-3 w-full text-[#3DDBB0]/30"
                 >
                   <path d="M2 9C60 3 140 2 298 7" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
                 </svg>
@@ -83,18 +83,18 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-col justify-end gap-8 lg:col-span-4">
-            <p className="text-base leading-relaxed text-[#2B3933] sm:text-lg">{copy.description}</p>
+            <p className="text-base leading-relaxed text-[#BCC8C2] sm:text-lg">{copy.description}</p>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="#projetos"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111A16] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0A7B64]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0E8F73] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#10A383]"
               >
                 {copy.ctaProjects}
                 <ArrowDown className="h-4 w-4" />
               </Link>
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#111A16] ring-1 ring-inset ring-[#D8E3DD] transition-colors hover:ring-[#0A7B64] hover:text-[#0A7B64]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#121A17] px-5 py-3 text-sm font-semibold text-[#F2F5F3] ring-1 ring-inset ring-[#24302B] transition-colors hover:ring-[#2BB894] hover:text-[#3DDBB0]"
               >
                 {copy.ctaResume}
                 <ArrowUpRight className="h-4 w-4" />
@@ -103,11 +103,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#D8E3DD] ring-1 ring-[#D8E3DD] md:mt-20 lg:grid-cols-4">
+        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#24302B] ring-1 ring-[#24302B] md:mt-20 lg:grid-cols-4">
           {copy.facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-1 bg-white p-5 sm:p-6">
-              <dt className="order-2 text-sm leading-snug text-[#51635B]">{fact.label}</dt>
-              <dd className="order-1 text-3xl font-semibold tracking-tight text-[#111A16] tabular-nums sm:text-4xl">
+            <div key={fact.label} className="flex flex-col gap-1 bg-[#121A17] p-5 sm:p-6">
+              <dt className="order-2 text-sm leading-snug text-[#8C9C95]">{fact.label}</dt>
+              <dd className="order-1 text-3xl font-semibold tracking-tight text-[#F2F5F3] tabular-nums sm:text-4xl">
                 {fact.value}
               </dd>
             </div>

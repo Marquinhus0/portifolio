@@ -379,21 +379,21 @@ export default function ErpBeforeAfterShowcase({
   const diag = DIAGNOSTIC_POINTS[moduleTab];
 
   return (
-    <div className="border border-[#CBD8D1] bg-white rounded-sm overflow-hidden shadow-[0_12px_36px_rgb(17,26,22,0.06)]">
+    <div className="border border-[#2C3833] bg-[#121A17] rounded-sm overflow-hidden shadow-[0_12px_36px_rgb(17,26,22,0.06)]">
       {/* Top Identification Banner: Explicit Conceptual & Anonymized Reconstruction Notice */}
-      <div className="p-5 sm:p-6 border-b border-[#D8E3DD] bg-[#F6F9F7] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-[#24302B] bg-[#0B100E] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#E3F3EE] text-[#0A7B64] border border-[#0A7B64]/30 font-semibold rounded-sm">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#0F2A22] text-[#3DDBB0] border border-[#2BB894]/30 font-semibold rounded-sm">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>RECONSTRUÇÃO CONCEITUAL &amp; ANONIMIZADA (NDA-SAFE)</span>
             </span>
-            <span className="text-[#51635B]">•</span>
-            <span className="text-[#2B3933] font-medium">
+            <span className="text-[#8C9C95]">•</span>
+            <span className="text-[#BCC8C2] font-medium">
               Dados Sintéticos de Autopeças (Não é captura literal de produção)
             </span>
           </div>
-          <h3 className="text-lg sm:text-xl font-semibold text-[#111A16] tracking-tight">
+          <h3 className="text-lg sm:text-xl font-semibold text-[#F2F5F3] tracking-tight">
             Comparador Funcional Antes / Depois: 3 Frentes do ERP de Autopeças
           </h3>
         </div>
@@ -405,22 +405,22 @@ export default function ErpBeforeAfterShowcase({
             onClick={() => setShowAnnotations(!showAnnotations)}
             className={`px-3 py-2 text-xs font-mono rounded-sm border transition-colors inline-flex items-center gap-1.5 ${
               showAnnotations
-                ? "bg-[#E3F3EE] text-[#0A7B64] border-[#0A7B64]/40 font-semibold"
-                : "bg-white text-[#51635B] border-[#D8E3DD] hover:text-[#111A16]"
+                ? "bg-[#0F2A22] text-[#3DDBB0] border-[#2BB894]/40 font-semibold"
+                : "bg-[#121A17] text-[#8C9C95] border-[#24302B] hover:text-[#F2F5F3]"
             }`}
           >
             <Info className="w-3.5 h-3.5" />
             <span>{showAnnotations ? "Anotações UI: ON" : "Anotações UI: OFF"}</span>
           </button>
 
-          <div className="flex items-center gap-1 bg-white p-1 border border-[#CBD8D1] rounded-sm">
+          <div className="flex items-center gap-1 bg-[#121A17] p-1 border border-[#2C3833] rounded-sm">
             <button
               type="button"
               onClick={() => setVariant("antes")}
               className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all flex items-center gap-1.5 ${
                 variant === "antes"
-                  ? "bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 font-bold"
-                  : "text-[#51635B] hover:text-[#111A16]"
+                  ? "bg-[#3A2A0A] text-[#FCD34D] border border-[#F59E0B]/40 font-bold"
+                  : "text-[#8C9C95] hover:text-[#F2F5F3]"
               }`}
             >
               <AlertTriangle className="w-3.5 h-3.5" />
@@ -431,8 +431,8 @@ export default function ErpBeforeAfterShowcase({
               onClick={() => setVariant("depois")}
               className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all flex items-center gap-1.5 ${
                 variant === "depois"
-                  ? "bg-[#0A7B64] text-white font-bold shadow-xs"
-                  : "text-[#51635B] hover:text-[#111A16]"
+                  ? "bg-[#0E8F73] text-white font-bold shadow-xs"
+                  : "text-[#8C9C95] hover:text-[#F2F5F3]"
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -443,7 +443,7 @@ export default function ErpBeforeAfterShowcase({
       </div>
 
       {/* 3 Independent Fronts Selector Bar */}
-      <div className="px-5 sm:px-6 py-3 border-b border-[#D8E3DD] bg-white flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 sm:px-6 py-3 border-b border-[#24302B] bg-[#121A17] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Três frentes do estudo de caso ERP">
           {[
             { id: "balcao" as ErpModuleTab, label: "Frente A. Balcão e Pesquisa de Vendas" },
@@ -458,8 +458,8 @@ export default function ErpBeforeAfterShowcase({
               onClick={() => setModuleTab(tab.id)}
               className={`px-3.5 py-2 text-xs font-mono rounded-sm border transition-colors ${
                 moduleTab === tab.id
-                  ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
-                  : "bg-[#F6F9F7] text-[#2B3933] border-[#D8E3DD] hover:border-[#0A7B64] hover:text-[#0A7B64]"
+                  ? "bg-[#0E8F73] text-white border-[#F2F5F3] font-semibold"
+                  : "bg-[#0B100E] text-[#BCC8C2] border-[#24302B] hover:border-[#2BB894] hover:text-[#3DDBB0]"
               }`}
             >
               {tab.label}
@@ -468,7 +468,7 @@ export default function ErpBeforeAfterShowcase({
         </div>
 
         {toast && (
-          <div className="px-3 py-1.5 bg-[#E3F3EE] border border-[#0A7B64]/40 text-[#0A7B64] text-xs font-mono font-medium rounded-sm">
+          <div className="px-3 py-1.5 bg-[#0F2A22] border border-[#2BB894]/40 text-[#3DDBB0] text-xs font-mono font-medium rounded-sm">
             {toast}
           </div>
         )}
@@ -476,18 +476,18 @@ export default function ErpBeforeAfterShowcase({
 
       {/* Annotated Callouts Strip (When Enabled) */}
       {showAnnotations && (
-        <div className="px-5 sm:px-6 py-3 bg-[#ECF3EF]/75 border-b border-[#D8E3DD] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div className="px-5 sm:px-6 py-3 bg-[#18211D]/75 border-b border-[#24302B] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           {diag.annotations.map((ann) => (
             <div
               key={ann.code}
-              className="p-2.5 bg-white border border-[#D8E3DD] rounded-sm flex items-start gap-2"
+              className="p-2.5 bg-[#121A17] border border-[#24302B] rounded-sm flex items-start gap-2"
             >
-              <span className="px-1.5 py-0.5 bg-[#0A7B64] text-white font-mono text-[10px] font-bold rounded-sm shrink-0">
+              <span className="px-1.5 py-0.5 bg-[#0E8F73] text-white font-mono text-[10px] font-bold rounded-sm shrink-0">
                 {ann.code}
               </span>
               <div>
-                <span className="font-semibold text-[#111A16] block">{ann.label}</span>
-                <span className="text-[11px] text-[#2B3933] leading-snug">{ann.detail}</span>
+                <span className="font-semibold text-[#F2F5F3] block">{ann.label}</span>
+                <span className="text-[11px] text-[#BCC8C2] leading-snug">{ann.detail}</span>
               </div>
             </div>
           ))}
@@ -517,7 +517,7 @@ export default function ErpBeforeAfterShowcase({
 
             {moduleTab === "balcao" && (
               <div className="p-4 space-y-3 text-xs">
-                <div className="bg-white border border-slate-300 p-2.5 space-y-2">
+                <div className="bg-[#121A17] border border-slate-300 p-2.5 space-y-2">
                   <div className="text-[11px] font-bold text-[#1e4d7b]">
                     Pesquisa de Peças (9 campos simultâneos obrigando varredura manual)
                   </div>
@@ -566,7 +566,7 @@ export default function ErpBeforeAfterShowcase({
                 {SYNTHETIC_SKUS.slice(0, 2).map((sku) => (
                   <div
                     key={sku.id}
-                    className="bg-white border border-slate-300 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="bg-[#121A17] border border-slate-300 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1.5">
                       <div className="font-bold text-slate-800">
@@ -627,7 +627,7 @@ export default function ErpBeforeAfterShowcase({
 
             {moduleTab === "fechamento" && (
               <div className="p-4">
-                <div className="border-2 border-[#1e4d7b] bg-white rounded-sm overflow-hidden">
+                <div className="border-2 border-[#1e4d7b] bg-[#121A17] rounded-sm overflow-hidden">
                   <div className="bg-[#1e4d7b] text-white px-3 py-1.5 text-xs font-bold flex justify-between">
                     <span>Fechamento Pedido (Modal único empilhando 8 grupos de campos)</span>
                     <span>Total: R$ 2.480,00</span>
@@ -657,7 +657,7 @@ export default function ErpBeforeAfterShowcase({
 
             {moduleTab === "compras" && (
               <div className="p-4 space-y-2 text-[10px]">
-                <div className="bg-white border border-slate-300 p-2.5 space-y-2">
+                <div className="bg-[#121A17] border border-slate-300 p-2.5 space-y-2">
                   <div className="font-bold text-[#1e4d7b]">
                     Sugestão de Compra: 22+ parâmetros técnicos e siglas sem legenda
                   </div>
@@ -682,7 +682,7 @@ export default function ErpBeforeAfterShowcase({
                     ))}
                   </div>
                 </div>
-                <div className="bg-white border border-slate-300 overflow-x-auto">
+                <div className="bg-[#121A17] border border-slate-300 overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead className="bg-slate-200 text-slate-700 font-mono">
                       <tr>
@@ -739,18 +739,18 @@ export default function ErpBeforeAfterShowcase({
         {/* VARIANT: DEPOIS (ARQUITETURA MODULAR PROPOSTA)                 */}
         {/* ============================================================== */}
         {variant === "depois" && (
-          <div className="bg-[#F8FAF9] text-[#111A16] rounded-sm border border-[#CBD8D1] overflow-hidden shadow-md">
+          <div className="bg-[#F8FAF9] text-[#F2F5F3] rounded-sm border border-[#2C3833] overflow-hidden shadow-md">
             {/* App Shell Header */}
-            <div className="bg-white border-b border-[#D8E3DD] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-[#121A17] border-b border-[#24302B] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-sm bg-[#0A7B64] text-white flex items-center justify-center font-mono text-xs font-bold">
+                <div className="w-7 h-7 rounded-sm bg-[#0E8F73] text-white flex items-center justify-center font-mono text-xs font-bold">
                   ERP
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[#111A16]">
+                  <div className="text-xs font-bold text-[#F2F5F3]">
                     ALFA ERP (Reconstrução Conceitual Autopeças) • Operação Integrada
                   </div>
-                  <div className="text-[10px] text-[#51635B] font-mono">
+                  <div className="text-[10px] text-[#8C9C95] font-mono">
                     Progressive Disclosure • Prevenção de Erros Fiscais • Design System Padronizado
                   </div>
                 </div>
@@ -760,7 +760,7 @@ export default function ErpBeforeAfterShowcase({
                 <button
                   type="button"
                   onClick={() => setModuleTab("fechamento")}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#111A16] text-white rounded-sm font-medium hover:bg-[#0A7B64] transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#0E8F73] text-white rounded-sm font-medium hover:bg-[#10A383] transition-colors"
                 >
                   <ShoppingCart className="w-3.5 h-3.5 text-[#13E1BC]" />
                   <span>Carrinho Balcão ({cart.reduce((a, b) => a + b.qty, 0)} un.)</span>
@@ -778,23 +778,23 @@ export default function ErpBeforeAfterShowcase({
               <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <div className="lg:col-span-8 space-y-4">
                   {/* [A1] Unified Search + Progressive Filters */}
-                  <div className="bg-white border border-[#D8E3DD] rounded-sm p-3.5 space-y-3 shadow-2xs">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#51635B]">
+                  <div className="bg-[#121A17] border border-[#24302B] rounded-sm p-3.5 space-y-3 shadow-2xs">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#8C9C95]">
                       <span>
-                        <strong className="text-[#0A7B64]">[A1]</strong> Pesquisa Unificada (SKU, Código OEM, Equivalente ou Aplicação Veicular)
+                        <strong className="text-[#3DDBB0]">[A1]</strong> Pesquisa Unificada (SKU, Código OEM, Equivalente ou Aplicação Veicular)
                       </span>
                       <span>Atalho: F2 / Enter</span>
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-2">
                       <div className="relative flex-1">
-                        <Search className="w-4 h-4 text-[#51635B] absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="w-4 h-4 text-[#8C9C95] absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                           type="text"
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Pesquisar peça por SKU, OEM, equivalente ou veículo (ex: Embreagem, AP-4420, Diesel, LUK)..."
-                          className="w-full pl-9 pr-3 py-2 text-xs bg-[#F6F9F7] border border-[#CBD8D1] rounded-sm outline-none focus:border-[#0A7B64] focus:bg-white transition-colors"
+                          className="w-full pl-9 pr-3 py-2 text-xs bg-[#0B100E] border border-[#2C3833] rounded-sm outline-none focus:border-[#2BB894] focus:bg-[#121A17] transition-colors"
                         />
                       </div>
                       <button
@@ -802,8 +802,8 @@ export default function ErpBeforeAfterShowcase({
                         onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-sm border transition-colors ${
                           showAdvancedFilters
-                            ? "bg-[#E3F3EE] border-[#0A7B64] text-[#0A7B64] font-semibold"
-                            : "bg-white border-[#CBD8D1] text-[#2B3933] hover:bg-[#F6F9F7]"
+                            ? "bg-[#0F2A22] border-[#2BB894] text-[#3DDBB0] font-semibold"
+                            : "bg-[#121A17] border-[#2C3833] text-[#BCC8C2] hover:bg-[#0B100E]"
                         }`}
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -812,9 +812,9 @@ export default function ErpBeforeAfterShowcase({
                     </div>
 
                     {showAdvancedFilters && (
-                      <div className="pt-2.5 border-t border-[#ECF3EF] flex flex-wrap items-center justify-between gap-3 text-xs">
+                      <div className="pt-2.5 border-t border-[#18211D] flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[#51635B] font-medium mr-1">Depósito:</span>
+                          <span className="text-[#8C9C95] font-medium mr-1">Depósito:</span>
                           {["Todos", "CD-01 Matriz", "CD-02 Filial Sul"].map((wh) => (
                             <button
                               key={wh}
@@ -822,8 +822,8 @@ export default function ErpBeforeAfterShowcase({
                               onClick={() => setWarehouseFilter(wh)}
                               className={`px-2.5 py-1 rounded-sm text-[11px] font-medium ${
                                 warehouseFilter === wh
-                                  ? "bg-[#0A7B64] text-white"
-                                  : "bg-[#F6F9F7] text-[#2B3933] border border-[#D8E3DD]"
+                                  ? "bg-[#0E8F73] text-white"
+                                  : "bg-[#0B100E] text-[#BCC8C2] border border-[#24302B]"
                               }`}
                             >
                               {wh}
@@ -831,12 +831,12 @@ export default function ErpBeforeAfterShowcase({
                           ))}
                         </div>
 
-                        <label className="inline-flex items-center gap-1.5 text-[11px] text-[#2B3933] cursor-pointer">
+                        <label className="inline-flex items-center gap-1.5 text-[11px] text-[#BCC8C2] cursor-pointer">
                           <input
                             type="checkbox"
                             checked={onlyInStock}
                             onChange={(e) => setOnlyInStock(e.target.checked)}
-                            className="accent-[#0A7B64]"
+                            className="accent-[#3DDBB0]"
                           />
                           <span>Apenas saldo &gt; 5 un.</span>
                         </label>
@@ -852,42 +852,42 @@ export default function ErpBeforeAfterShowcase({
                       return (
                         <div
                           key={sku.id}
-                          className="bg-white border border-[#D8E3DD] hover:border-[#0A7B64] rounded-sm p-4 space-y-3 transition-colors"
+                          className="bg-[#121A17] border border-[#24302B] hover:border-[#2BB894] rounded-sm p-4 space-y-3 transition-colors"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div className="space-y-1.5 min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-[#111A16] text-white rounded-sm">
+                                <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0E8F73] text-white rounded-sm">
                                   {sku.code}
                                 </span>
-                                <span className="font-mono text-[11px] px-2 py-0.5 bg-[#F6F9F7] border border-[#D8E3DD] text-[#2B3933] rounded-sm">
+                                <span className="font-mono text-[11px] px-2 py-0.5 bg-[#0B100E] border border-[#24302B] text-[#BCC8C2] rounded-sm">
                                   {sku.oemCode}
                                 </span>
-                                <span className="text-[11px] font-semibold text-[#0A7B64]">
+                                <span className="text-[11px] font-semibold text-[#3DDBB0]">
                                   {sku.brand}
                                 </span>
                                 <span
                                   className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-sm border ${
                                     available <= 5
-                                      ? "bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/40"
-                                      : "bg-[#E3F3EE] text-[#0A7B64] border-[#0A7B64]/30"
+                                      ? "bg-[#3A2A0A] text-[#FCD34D] border-[#F59E0B]/40"
+                                      : "bg-[#0F2A22] text-[#3DDBB0] border-[#2BB894]/30"
                                   }`}
                                 >
                                   {available} disp. ({sku.reserved} res.) • {sku.warehouse}
                                 </span>
                               </div>
-                              <h4 className="text-sm font-bold text-[#111A16]">{sku.name}</h4>
-                              <p className="text-xs text-[#51635B]">
-                                Aplicação: <strong className="text-[#2B3933]">{sku.application}</strong>
+                              <h4 className="text-sm font-bold text-[#F2F5F3]">{sku.name}</h4>
+                              <p className="text-xs text-[#8C9C95]">
+                                Aplicação: <strong className="text-[#BCC8C2]">{sku.application}</strong>
                               </p>
                             </div>
 
-                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#ECF3EF]">
+                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-[#18211D]">
                               <div className="text-left sm:text-right">
-                                <span className="text-[10px] font-mono text-[#51635B] block">
+                                <span className="text-[10px] font-mono text-[#8C9C95] block">
                                   Preço Tabela B2B (Alçada máx. {sku.maxDiscountPct}%)
                                 </span>
-                                <span className="text-base font-extrabold text-[#111A16] font-mono">
+                                <span className="text-base font-extrabold text-[#F2F5F3] font-mono">
                                   {formatBRL(sku.price)}
                                 </span>
                               </div>
@@ -897,14 +897,14 @@ export default function ErpBeforeAfterShowcase({
                                   onClick={() =>
                                     setExpandedSkuId(isExpanded ? null : sku.id)
                                   }
-                                  className="px-2.5 py-2 text-[11px] font-mono border border-[#CBD8D1] bg-[#F6F9F7] hover:border-[#0A7B64] text-[#2B3933] rounded-sm"
+                                  className="px-2.5 py-2 text-[11px] font-mono border border-[#2C3833] bg-[#0B100E] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
                                 >
                                   {isExpanded ? "Ocultar info" : "Equivalente / Estoque"}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleAddToCart(sku)}
-                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0A7B64] hover:bg-[#086350] text-white text-xs font-semibold rounded-sm transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0E8F73] hover:bg-[#10A383] text-white text-xs font-semibold rounded-sm transition-colors"
                                 >
                                   <Plus className="w-3.5 h-3.5" />
                                   <span>Adicionar</span>
@@ -915,28 +915,28 @@ export default function ErpBeforeAfterShowcase({
 
                           {/* Layer 2 Progressive Disclosure: Commercial & Multi-Branch Stock Details */}
                           {isExpanded && (
-                            <div className="pt-3 border-t border-[#ECF3EF] grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] bg-[#F6F9F7] p-3 rounded-sm">
+                            <div className="pt-3 border-t border-[#18211D] grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] bg-[#0B100E] p-3 rounded-sm">
                               <div>
-                                <span className="font-mono text-[#51635B] block">
+                                <span className="font-mono text-[#8C9C95] block">
                                   Peça Equivalente / Similar:
                                 </span>
-                                <strong className="text-[#111A16] font-mono">
+                                <strong className="text-[#F2F5F3] font-mono">
                                   {sku.equivalentCode} (Compatível 100%)
                                 </strong>
                               </div>
                               <div>
-                                <span className="font-mono text-[#51635B] block">
+                                <span className="font-mono text-[#8C9C95] block">
                                   Estoque em Outras Filiais:
                                 </span>
-                                <strong className="text-[#0A7B64] font-mono">
+                                <strong className="text-[#3DDBB0] font-mono">
                                   +{sku.secondaryWarehouseStock} un. disponíveis p/ transferência
                                 </strong>
                               </div>
                               <div>
-                                <span className="font-mono text-[#51635B] block">
+                                <span className="font-mono text-[#8C9C95] block">
                                   Classificação Fiscal:
                                 </span>
-                                <strong className="text-[#2B3933] font-mono">
+                                <strong className="text-[#BCC8C2] font-mono">
                                   NCM {sku.ncm} • CFOP {sku.cfop}
                                 </strong>
                               </div>
@@ -949,23 +949,23 @@ export default function ErpBeforeAfterShowcase({
                 </div>
 
                 {/* [A3] Persistent Cart Sidebar */}
-                <div className="lg:col-span-4 bg-white border border-[#D8E3DD] rounded-sm p-4 space-y-4 shadow-2xs">
-                  <div className="flex items-center justify-between border-b border-[#ECF3EF] pb-3">
+                <div className="lg:col-span-4 bg-[#121A17] border border-[#24302B] rounded-sm p-4 space-y-4 shadow-2xs">
+                  <div className="flex items-center justify-between border-b border-[#18211D] pb-3">
                     <div>
-                      <span className="text-[10px] font-mono text-[#0A7B64] font-bold block">
+                      <span className="text-[10px] font-mono text-[#3DDBB0] font-bold block">
                         [A3] CARRINHO PERSISTENTE
                       </span>
-                      <span className="text-xs font-bold text-[#111A16] uppercase tracking-wider">
+                      <span className="text-xs font-bold text-[#F2F5F3] uppercase tracking-wider">
                         Cotação / Pedido Atual
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-[#51635B]">
+                    <span className="text-[11px] font-mono text-[#8C9C95]">
                       {cart.length} SKU(s)
                     </span>
                   </div>
 
                   {cart.length === 0 ? (
-                    <p className="text-xs text-[#51635B] py-6 text-center">
+                    <p className="text-xs text-[#8C9C95] py-6 text-center">
                       Carrinho vazio. Adicione uma peça ao lado para testar o fluxo.
                     </p>
                   ) : (
@@ -973,32 +973,32 @@ export default function ErpBeforeAfterShowcase({
                       {cart.map((item) => (
                         <div
                           key={item.sku.id}
-                          className="p-2.5 bg-[#F6F9F7] rounded-sm border border-[#D8E3DD] space-y-2"
+                          className="p-2.5 bg-[#0B100E] rounded-sm border border-[#24302B] space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="text-[11px] font-mono font-bold text-[#0A7B64]">
+                              <div className="text-[11px] font-mono font-bold text-[#3DDBB0]">
                                 {item.sku.code}
                               </div>
-                              <div className="text-xs font-semibold text-[#111A16] truncate">
+                              <div className="text-xs font-semibold text-[#F2F5F3] truncate">
                                 {item.sku.name}
                               </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => handleUpdateQty(item.sku.id, -item.qty)}
-                              className="text-[#51635B] hover:text-rose-600 p-0.5"
+                              className="text-[#8C9C95] hover:text-rose-600 p-0.5"
                               aria-label={`Remover ${item.sku.name}`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
                           <div className="flex items-center justify-between">
-                            <div className="inline-flex items-center border border-[#CBD8D1] bg-white rounded-sm">
+                            <div className="inline-flex items-center border border-[#2C3833] bg-[#121A17] rounded-sm">
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(item.sku.id, -1)}
-                                className="p-1 text-[#2B3933] hover:bg-[#ECF3EF]"
+                                className="p-1 text-[#BCC8C2] hover:bg-[#18211D]"
                                 aria-label="Diminuir quantidade"
                               >
                                 <Minus className="w-3 h-3" />
@@ -1009,13 +1009,13 @@ export default function ErpBeforeAfterShowcase({
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQty(item.sku.id, 1)}
-                                className="p-1 text-[#2B3933] hover:bg-[#ECF3EF]"
+                                className="p-1 text-[#BCC8C2] hover:bg-[#18211D]"
                                 aria-label="Aumentar quantidade"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
                             </div>
-                            <span className="text-xs font-bold font-mono text-[#111A16]">
+                            <span className="text-xs font-bold font-mono text-[#F2F5F3]">
                               {formatBRL(item.sku.price * item.qty)}
                             </span>
                           </div>
@@ -1024,14 +1024,14 @@ export default function ErpBeforeAfterShowcase({
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-[#D8E3DD] space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[#51635B]">
+                  <div className="pt-3 border-t border-[#24302B] space-y-3">
+                    <div className="flex items-center justify-between text-xs text-[#8C9C95]">
                       <span>Reserva imediata de estoque:</span>
-                      <span className="font-mono text-[#0A7B64] font-semibold">Ativa ✓</span>
+                      <span className="font-mono text-[#3DDBB0] font-semibold">Ativa ✓</span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-[#2B3933] font-medium">Subtotal</span>
-                      <span className="font-extrabold font-mono text-[#111A16]">
+                      <span className="text-[#BCC8C2] font-medium">Subtotal</span>
+                      <span className="font-extrabold font-mono text-[#F2F5F3]">
                         {formatBRL(cartTotal)}
                       </span>
                     </div>
@@ -1039,7 +1039,7 @@ export default function ErpBeforeAfterShowcase({
                       type="button"
                       onClick={() => setModuleTab("fechamento")}
                       disabled={cart.length === 0}
-                      className="w-full py-2.5 px-4 bg-[#0A7B64] hover:bg-[#086350] disabled:opacity-40 text-white text-xs font-mono font-semibold uppercase tracking-wider rounded-sm flex items-center justify-center gap-2 transition-colors"
+                      className="w-full py-2.5 px-4 bg-[#0E8F73] hover:bg-[#10A383] disabled:opacity-40 text-white text-xs font-mono font-semibold uppercase tracking-wider rounded-sm flex items-center justify-center gap-2 transition-colors"
                     >
                       <span>Avançar para Fechamento (Frente B)</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1055,10 +1055,10 @@ export default function ErpBeforeAfterShowcase({
             {moduleTab === "fechamento" && (
               <div className="p-5 space-y-4">
                 {/* [B2] Interactive Validation State Simulator Bar */}
-                <div className="p-3.5 bg-white border border-[#D8E3DD] rounded-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="p-3.5 bg-[#121A17] border border-[#24302B] rounded-sm flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
-                    <ShieldAlert className="w-4 h-4 text-[#0A7B64]" />
-                    <span className="font-mono font-semibold text-[#111A16]">
+                    <ShieldAlert className="w-4 h-4 text-[#3DDBB0]" />
+                    <span className="font-mono font-semibold text-[#F2F5F3]">
                       [B2] Simular Estado de Validação &amp; Regras Fiscais/Comerciais:
                     </span>
                   </div>
@@ -1078,9 +1078,9 @@ export default function ErpBeforeAfterShowcase({
                         className={`px-2.5 py-1 rounded-sm font-mono text-[11px] border transition-colors ${
                           validationMode === mode.id
                             ? mode.id === "valid"
-                              ? "bg-[#0A7B64] text-white border-[#0A7B64] font-semibold"
+                              ? "bg-[#0E8F73] text-white border-[#2BB894] font-semibold"
                               : "bg-[#991B1B] text-white border-[#991B1B] font-semibold"
-                            : "bg-[#F6F9F7] text-[#2B3933] border-[#CBD8D1]"
+                            : "bg-[#0B100E] text-[#BCC8C2] border-[#2C3833]"
                         }`}
                       >
                         {mode.label}
@@ -1107,13 +1107,13 @@ export default function ErpBeforeAfterShowcase({
                             onClick={() => setCheckoutStep(s.step)}
                             className={`p-3 rounded-sm border text-left flex items-center gap-2.5 transition-colors ${
                               active
-                                ? "bg-[#E3F3EE] border-[#0A7B64] text-[#111A16] font-bold"
-                                : "bg-white border-[#D8E3DD] text-[#51635B] hover:bg-[#F6F9F7]"
+                                ? "bg-[#0F2A22] border-[#2BB894] text-[#F2F5F3] font-bold"
+                                : "bg-[#121A17] border-[#24302B] text-[#8C9C95] hover:bg-[#0B100E]"
                             }`}
                           >
                             <Icon
                               className={`w-4 h-4 shrink-0 ${
-                                active ? "text-[#0A7B64]" : "text-[#51635B]"
+                                active ? "text-[#3DDBB0]" : "text-[#8C9C95]"
                               }`}
                             />
                             <span className="text-xs truncate">{s.label}</span>
@@ -1123,27 +1123,27 @@ export default function ErpBeforeAfterShowcase({
                     </div>
 
                     {/* Step Content Box */}
-                    <div className="bg-white border border-[#D8E3DD] rounded-sm p-5 space-y-5">
+                    <div className="bg-[#121A17] border border-[#24302B] rounded-sm p-5 space-y-5">
                       {checkoutStep === 1 && (
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-sm font-bold text-[#111A16]">
+                            <h4 className="text-sm font-bold text-[#F2F5F3]">
                               Identificação do Cliente B2B &amp; Situação Financeira
                             </h4>
-                            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 bg-[#E3F3EE] text-[#0A7B64] rounded-sm">
+                            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 bg-[#0F2A22] text-[#3DDBB0] rounded-sm">
                               CNPJ Ativo • Inscrição Estadual OK
                             </span>
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
-                              <span className="text-[#51635B] block">Cliente Fictício (Autopeças / Frota)</span>
-                              <strong className="text-[#111A16]">
+                            <div className="p-3 bg-[#0B100E] border border-[#24302B] rounded-sm">
+                              <span className="text-[#8C9C95] block">Cliente Fictício (Autopeças / Frota)</span>
+                              <strong className="text-[#F2F5F3]">
                                 Auto Center &amp; Retífica Serra Azul Ltda.
                               </strong>
                             </div>
-                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
-                              <span className="text-[#51635B] block">Limite de Crédito p/ Faturamento</span>
-                              <strong className="text-[#0A7B64] font-mono">
+                            <div className="p-3 bg-[#0B100E] border border-[#24302B] rounded-sm">
+                              <span className="text-[#8C9C95] block">Limite de Crédito p/ Faturamento</span>
+                              <strong className="text-[#3DDBB0] font-mono">
                                 R$ 48.000,00 disponíveis (Títulos em dia)
                               </strong>
                             </div>
@@ -1154,7 +1154,7 @@ export default function ErpBeforeAfterShowcase({
                       {checkoutStep === 2 && (
                         <div className="space-y-4">
                           <div className="space-y-2">
-                            <label className="text-xs font-bold text-[#111A16] block">
+                            <label className="text-xs font-bold text-[#F2F5F3] block">
                               Condição de Pagamento &amp; Regra Comercial
                             </label>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1169,19 +1169,19 @@ export default function ErpBeforeAfterShowcase({
                                   onClick={() => setPaymentMethod(opt.id)}
                                   className={`p-3 rounded-sm border text-left transition-colors ${
                                     paymentMethod === opt.id
-                                      ? "bg-[#E3F3EE] border-[#0A7B64]"
-                                      : "bg-[#F6F9F7] border-[#D8E3DD] hover:bg-white"
+                                      ? "bg-[#0F2A22] border-[#2BB894]"
+                                      : "bg-[#0B100E] border-[#24302B] hover:bg-[#121A17]"
                                   }`}
                                 >
-                                  <div className="text-xs font-bold text-[#111A16]">{opt.title}</div>
-                                  <div className="text-[11px] text-[#51635B]">{opt.sub}</div>
+                                  <div className="text-xs font-bold text-[#F2F5F3]">{opt.title}</div>
+                                  <div className="text-[11px] text-[#8C9C95]">{opt.sub}</div>
                                 </button>
                               ))}
                             </div>
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-xs font-bold text-[#111A16] block">
+                            <label className="text-xs font-bold text-[#F2F5F3] block">
                               Modalidade de Frete e Expedição
                             </label>
                             <div className="flex flex-wrap gap-2">
@@ -1196,8 +1196,8 @@ export default function ErpBeforeAfterShowcase({
                                   onClick={() => setFreightMode(f.id)}
                                   className={`px-3 py-2 text-xs rounded-sm border flex items-center gap-1.5 ${
                                     freightMode === f.id
-                                      ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
-                                      : "bg-white text-[#2B3933] border-[#CBD8D1]"
+                                      ? "bg-[#0E8F73] text-white border-[#F2F5F3] font-semibold"
+                                      : "bg-[#121A17] text-[#BCC8C2] border-[#2C3833]"
                                   }`}
                                 >
                                   <Truck className="w-3.5 h-3.5" />
@@ -1212,19 +1212,19 @@ export default function ErpBeforeAfterShowcase({
                       {checkoutStep === 3 && (
                         <div className="space-y-3 text-xs">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
-                              <span className="text-[#51635B] block font-mono text-[10px]">
+                            <div className="p-3 bg-[#0B100E] border border-[#24302B] rounded-sm">
+                              <span className="text-[#8C9C95] block font-mono text-[10px]">
                                 NATUREZA DA OPERAÇÃO / CFOP
                               </span>
-                              <strong className="text-[#111A16] font-mono">
+                              <strong className="text-[#F2F5F3] font-mono">
                                 5.405: Venda Mercadoria ST / 5.102 Tributada
                               </strong>
                             </div>
-                            <div className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
-                              <span className="text-[#51635B] block font-mono text-[10px]">
+                            <div className="p-3 bg-[#0B100E] border border-[#24302B] rounded-sm">
+                              <span className="text-[#8C9C95] block font-mono text-[10px]">
                                 VALIDAÇÃO PRÉ-SEFAZ
                               </span>
-                              <strong className="text-[#111A16] font-mono">
+                              <strong className="text-[#F2F5F3] font-mono">
                                 {validationMode === "valid"
                                   ? "NCM, CEST e ICMS-ST conferidos ✓"
                                   : "Ação corretiva necessária antes de emitir"}
@@ -1235,7 +1235,7 @@ export default function ErpBeforeAfterShowcase({
                           <button
                             type="button"
                             onClick={() => setShowFiscalObs(!showFiscalObs)}
-                            className="text-[#0A7B64] font-mono font-semibold hover:underline"
+                            className="text-[#3DDBB0] font-mono font-semibold hover:underline"
                           >
                             {showFiscalObs
                               ? "− Ocultar campos opcionais de placa/transportadora e observação NF-e"
@@ -1246,7 +1246,7 @@ export default function ErpBeforeAfterShowcase({
                             <textarea
                               rows={2}
                               placeholder="Ex.: Entregar na doca 02 da oficina. Referência Ordem de Serviço #4410..."
-                              className="w-full p-2.5 border border-[#CBD8D1] rounded-sm bg-[#F6F9F7] text-xs outline-none focus:border-[#0A7B64]"
+                              className="w-full p-2.5 border border-[#2C3833] rounded-sm bg-[#0B100E] text-xs outline-none focus:border-[#2BB894]"
                             />
                           )}
                         </div>
@@ -1281,7 +1281,7 @@ export default function ErpBeforeAfterShowcase({
                       {validationMode === "credit_limit" && (
                         <div
                           role="alert"
-                          className="p-4 rounded-sm bg-[#FEF3C7] border border-[#D97706] text-[#92400E] space-y-2 text-xs"
+                          className="p-4 rounded-sm bg-[#3A2A0A] border border-[#D97706] text-[#FCD34D] space-y-2 text-xs"
                         >
                           <div className="flex items-center justify-between font-mono font-bold">
                             <span>ALÇADA COMERCIAL EXCEDIDA (DESCONTO DE 15% &gt; LIMITE DE 8%)</span>
@@ -1296,7 +1296,7 @@ export default function ErpBeforeAfterShowcase({
                               setValidationMode("valid");
                               notify("Desconto ajustado para alçada permitida. Pedido liberado!");
                             }}
-                            className="px-3 py-1.5 bg-[#92400E] text-white font-mono text-[11px] font-semibold rounded-sm hover:bg-black transition-colors"
+                            className="px-3 py-1.5 bg-[#FCD34D] text-white font-mono text-[11px] font-semibold rounded-sm hover:bg-black transition-colors"
                           >
                             Restaurar Desconto para Alçada Permitida
                           </button>
@@ -1304,7 +1304,7 @@ export default function ErpBeforeAfterShowcase({
                       )}
 
                       {/* Footer Step Actions */}
-                      <div className="flex justify-between pt-3 border-t border-[#ECF3EF]">
+                      <div className="flex justify-between pt-3 border-t border-[#18211D]">
                         <button
                           type="button"
                           onClick={() =>
@@ -1312,7 +1312,7 @@ export default function ErpBeforeAfterShowcase({
                               prev > 1 ? ((prev - 1) as 1 | 2 | 3) : 1
                             )
                           }
-                          className="px-3.5 py-2 text-xs font-mono border border-[#CBD8D1] rounded-sm text-[#2B3933] hover:bg-[#F6F9F7]"
+                          className="px-3.5 py-2 text-xs font-mono border border-[#2C3833] rounded-sm text-[#BCC8C2] hover:bg-[#0B100E]"
                         >
                           ← Etapa anterior
                         </button>
@@ -1323,7 +1323,7 @@ export default function ErpBeforeAfterShowcase({
                             onClick={() =>
                               setCheckoutStep((prev) => ((prev + 1) as 1 | 2 | 3))
                             }
-                            className="px-4 py-2 text-xs font-mono font-semibold bg-[#111A16] text-white rounded-sm hover:bg-[#0A7B64]"
+                            className="px-4 py-2 text-xs font-mono font-semibold bg-[#0E8F73] text-white rounded-sm hover:bg-[#10A383]"
                           >
                             Próxima etapa →
                           </button>
@@ -1337,7 +1337,7 @@ export default function ErpBeforeAfterShowcase({
                                 "Pedido confirmado e NF-e transmitida com validação fiscal limpa!"
                               );
                             }}
-                            className="px-4 py-2 text-xs font-mono font-semibold bg-[#0A7B64] disabled:bg-slate-300 disabled:text-slate-600 text-white rounded-sm hover:bg-[#086350]"
+                            className="px-4 py-2 text-xs font-mono font-semibold bg-[#0E8F73] disabled:bg-slate-300 disabled:text-slate-600 text-white rounded-sm hover:bg-[#10A383]"
                           >
                             Confirmar Pedido &amp; Emitir NF-e
                           </button>
@@ -1347,51 +1347,51 @@ export default function ErpBeforeAfterShowcase({
                   </div>
 
                   {/* [B3] Live Order Summary & Validation Status */}
-                  <div className="lg:col-span-4 bg-white border border-[#D8E3DD] rounded-sm p-4 space-y-3 text-xs">
-                    <div className="border-b border-[#ECF3EF] pb-2">
-                      <span className="text-[10px] font-mono text-[#0A7B64] font-bold block">
+                  <div className="lg:col-span-4 bg-[#121A17] border border-[#24302B] rounded-sm p-4 space-y-3 text-xs">
+                    <div className="border-b border-[#18211D] pb-2">
+                      <span className="text-[10px] font-mono text-[#3DDBB0] font-bold block">
                         [B3] RESUMO DO PEDIDO &amp; VALIDAÇÃO
                       </span>
-                      <span className="font-bold text-[#111A16] uppercase tracking-wider">
+                      <span className="font-bold text-[#F2F5F3] uppercase tracking-wider">
                         Conferência Final
                       </span>
                     </div>
 
-                    <div className="flex justify-between text-[#2B3933]">
+                    <div className="flex justify-between text-[#BCC8C2]">
                       <span>Itens no pedido ({cart.reduce((a, b) => a + b.qty, 0)} un.):</span>
                       <span className="font-mono">{formatBRL(cartTotal)}</span>
                     </div>
 
                     {validationMode === "credit_limit" ? (
-                      <div className="flex justify-between text-[#92400E] font-semibold">
+                      <div className="flex justify-between text-[#FCD34D] font-semibold">
                         <span>Desconto fora de alçada (15%):</span>
                         <span className="font-mono">− {formatBRL(cartTotal * 0.15)}</span>
                       </div>
                     ) : paymentMethod === "pix" ? (
-                      <div className="flex justify-between text-[#0A7B64] font-medium">
+                      <div className="flex justify-between text-[#3DDBB0] font-medium">
                         <span>Desconto PIX (3%):</span>
                         <span className="font-mono">− {formatBRL(cartTotal * 0.03)}</span>
                       </div>
                     ) : null}
 
-                    <div className="flex justify-between text-[#2B3933]">
+                    <div className="flex justify-between text-[#BCC8C2]">
                       <span>Frete ({freightMode}):</span>
                       <span className="font-mono">{formatBRL(freightFee)}</span>
                     </div>
 
-                    <div className="flex justify-between text-base font-extrabold text-[#111A16] pt-2 border-t border-[#D8E3DD] font-mono">
+                    <div className="flex justify-between text-base font-extrabold text-[#F2F5F3] pt-2 border-t border-[#24302B] font-mono">
                       <span>Total Líquido</span>
                       <span>{formatBRL(finalTotal)}</span>
                     </div>
 
                     <div className="pt-2 space-y-1.5 text-[11px] font-mono">
                       <div className="flex items-center justify-between">
-                        <span className="text-[#51635B]">Status Fiscal:</span>
+                        <span className="text-[#8C9C95]">Status Fiscal:</span>
                         <span
                           className={
                             validationMode === "fiscal_error"
                               ? "text-[#DC2626] font-bold"
-                              : "text-[#0A7B64] font-semibold"
+                              : "text-[#3DDBB0] font-semibold"
                           }
                         >
                           {validationMode === "fiscal_error"
@@ -1400,12 +1400,12 @@ export default function ErpBeforeAfterShowcase({
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[#51635B]">Alçada Comercial:</span>
+                        <span className="text-[#8C9C95]">Alçada Comercial:</span>
                         <span
                           className={
                             validationMode === "credit_limit"
                               ? "text-[#D97706] font-bold"
-                              : "text-[#0A7B64] font-semibold"
+                              : "text-[#3DDBB0] font-semibold"
                           }
                         >
                           {validationMode === "credit_limit"
@@ -1416,7 +1416,7 @@ export default function ErpBeforeAfterShowcase({
                     </div>
 
                     {orderEmitted && (
-                      <div className="p-3 bg-[#E3F3EE] border border-[#0A7B64] text-[#0A7B64] rounded-sm font-mono text-[11px] font-semibold">
+                      <div className="p-3 bg-[#0F2A22] border border-[#2BB894] text-[#3DDBB0] rounded-sm font-mono text-[11px] font-semibold">
                         ✓ Pedido #AP-2026-0918 confirmado e NF-e autorizada sem retrabalho!
                       </div>
                     )}
@@ -1431,9 +1431,9 @@ export default function ErpBeforeAfterShowcase({
             {moduleTab === "compras" && (
               <div className="p-5 space-y-4">
                 {/* [C1] Priority Filter & Purchase Approval Bar */}
-                <div className="bg-white border border-[#D8E3DD] rounded-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="bg-[#121A17] border border-[#24302B] rounded-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono text-[#0A7B64] font-bold block">
+                    <span className="text-[10px] font-mono text-[#3DDBB0] font-bold block">
                       [C1] PRIORIZAÇÃO POR NECESSIDADE DE REPOSIÇÃO E COBERTURA
                     </span>
                     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -1442,8 +1442,8 @@ export default function ErpBeforeAfterShowcase({
                         onClick={() => setCoverageFilter("all")}
                         className={`px-3 py-1.5 rounded-sm font-mono text-[11px] border ${
                           coverageFilter === "all"
-                            ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
-                            : "bg-[#F6F9F7] text-[#2B3933] border-[#D8E3DD]"
+                            ? "bg-[#0E8F73] text-white border-[#F2F5F3] font-semibold"
+                            : "bg-[#0B100E] text-[#BCC8C2] border-[#24302B]"
                         }`}
                       >
                         Todos os Itens ({SYNTHETIC_SKUS.length})
@@ -1464,8 +1464,8 @@ export default function ErpBeforeAfterShowcase({
                         onClick={() => setCoverageFilter("below_min")}
                         className={`px-3 py-1.5 rounded-sm font-mono text-[11px] border ${
                           coverageFilter === "below_min"
-                            ? "bg-[#B45309] text-white border-[#B45309] font-semibold"
-                            : "bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]"
+                            ? "bg-[#F59E0B] text-white border-[#F59E0B] font-semibold"
+                            : "bg-[#3A2A0A] text-[#FCD34D] border-[#FCD34D]"
                         }`}
                       >
                         Abaixo do Estoque Mínimo
@@ -1474,15 +1474,15 @@ export default function ErpBeforeAfterShowcase({
                   </div>
 
                   {/* [C3] Approval Governance Box */}
-                  <div className="flex flex-wrap items-center gap-3 p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm">
+                  <div className="flex flex-wrap items-center gap-3 p-3 bg-[#0B100E] border border-[#24302B] rounded-sm">
                     <div>
-                      <span className="text-[10px] font-mono text-[#51635B] block">
+                      <span className="text-[10px] font-mono text-[#8C9C95] block">
                         [C3] Total da Ordem de Compra •{" "}
                         {requiresManagerApproval
                           ? "Alçada: Diretoria (> R$ 25 mil)"
                           : "Alçada: Comprador Sênior"}
                       </span>
-                      <span className="text-sm font-extrabold font-mono text-[#111A16]">
+                      <span className="text-sm font-extrabold font-mono text-[#F2F5F3]">
                         {formatBRL(purchaseTotal)}
                       </span>
                     </div>
@@ -1501,7 +1501,7 @@ export default function ErpBeforeAfterShowcase({
                               : "OC aprovada e emitida para os fornecedores homologados!"
                           );
                         }}
-                        className="px-3.5 py-2 bg-[#0A7B64] hover:bg-[#086350] text-white text-xs font-mono font-semibold rounded-sm"
+                        className="px-3.5 py-2 bg-[#0E8F73] hover:bg-[#10A383] text-white text-xs font-mono font-semibold rounded-sm"
                       >
                         {requiresManagerApproval
                           ? "Solicitar Aprovação Gerencial"
@@ -1516,14 +1516,14 @@ export default function ErpBeforeAfterShowcase({
                           setApprovalStatus("approved");
                           notify("Alçada gerencial aprovada! Ordens de compra disparadas.");
                         }}
-                        className="px-3.5 py-2 bg-[#B45309] hover:bg-black text-white text-xs font-mono font-semibold rounded-sm"
+                        className="px-3.5 py-2 bg-[#F59E0B] hover:bg-black text-white text-xs font-mono font-semibold rounded-sm"
                       >
                         Simular Aprovação do Gestor ✓
                       </button>
                     )}
 
                     {approvalStatus === "approved" && (
-                      <span className="px-3 py-1.5 bg-[#E3F3EE] border border-[#0A7B64] text-[#0A7B64] text-xs font-mono font-bold rounded-sm inline-flex items-center gap-1">
+                      <span className="px-3 py-1.5 bg-[#0F2A22] border border-[#2BB894] text-[#3DDBB0] text-xs font-mono font-bold rounded-sm inline-flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" />
                         <span>OC Aprovada &amp; Enviada</span>
                       </span>
@@ -1532,9 +1532,9 @@ export default function ErpBeforeAfterShowcase({
                 </div>
 
                 {/* [C2] Replenishment Table with Available Stock, Suggested Qty, and Suppliers */}
-                <div className="bg-white border border-[#D8E3DD] rounded-sm overflow-x-auto">
+                <div className="bg-[#121A17] border border-[#24302B] rounded-sm overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F6F9F7] border-b border-[#D8E3DD] text-[#2B3933] font-mono text-[11px] uppercase">
+                    <thead className="bg-[#0B100E] border-b border-[#24302B] text-[#BCC8C2] font-mono text-[11px] uppercase">
                       <tr>
                         <th className="px-4 py-3">Peça / Aplicação</th>
                         <th className="px-4 py-3">Disp. vs. Mínimo</th>
@@ -1544,27 +1544,27 @@ export default function ErpBeforeAfterShowcase({
                         <th className="px-4 py-3 text-right">Subtotal OC</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECF3EF]">
+                    <tbody className="divide-y divide-[#18211D]">
                       {purchaseSkus.map((sku) => {
                         const qty = orderQuantities[sku.id] ?? 0;
                         const available = sku.stock - sku.reserved;
                         const critical = sku.coverageDays < 7;
                         return (
-                          <tr key={sku.id} className="hover:bg-[#F6F9F7]/70">
+                          <tr key={sku.id} className="hover:bg-[#0B100E]/70">
                             <td className="px-4 py-3">
-                              <div className="font-bold text-[#111A16]">{sku.name}</div>
-                              <div className="text-[11px] font-mono text-[#51635B]">
+                              <div className="font-bold text-[#F2F5F3]">{sku.name}</div>
+                              <div className="text-[11px] font-mono text-[#8C9C95]">
                                 {sku.code} • {sku.oemCode}
                               </div>
                             </td>
                             <td className="px-4 py-3 font-mono">
-                              <div className="font-bold text-[#111A16]">
+                              <div className="font-bold text-[#F2F5F3]">
                                 {available} disp.{" "}
-                                <span className="text-[#51635B] font-normal">
+                                <span className="text-[#8C9C95] font-normal">
                                   (Mín: {sku.minStock})
                                 </span>
                               </div>
-                              <div className="text-[10px] text-[#51635B]">
+                              <div className="text-[10px] text-[#8C9C95]">
                                 Giro: {sku.monthlyTurnover} un./mês
                               </div>
                             </td>
@@ -1573,18 +1573,18 @@ export default function ErpBeforeAfterShowcase({
                                 className={`px-2 py-0.5 rounded-sm text-[11px] font-mono font-semibold border ${
                                   critical
                                     ? "bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]"
-                                    : "bg-[#E3F3EE] text-[#0A7B64] border-[#0A7B64]/30"
+                                    : "bg-[#0F2A22] text-[#3DDBB0] border-[#2BB894]/30"
                                 }`}
                               >
                                 {sku.coverageDays} dias {critical ? "• P0 RUPTURA" : "• Normal"}
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              <div className="font-medium text-[#111A16] flex items-center gap-1">
-                                <Building2 className="w-3.5 h-3.5 text-[#0A7B64]" />
+                              <div className="font-medium text-[#F2F5F3] flex items-center gap-1">
+                                <Building2 className="w-3.5 h-3.5 text-[#3DDBB0]" />
                                 <span>{sku.supplierName}</span>
                               </div>
-                              <div className="text-[11px] font-mono text-[#51635B]">
+                              <div className="text-[11px] font-mono text-[#8C9C95]">
                                 Lead time: {sku.supplierLeadTimeDays}d • Custo: {formatBRL(sku.unitCost)}
                               </div>
                             </td>
@@ -1601,10 +1601,10 @@ export default function ErpBeforeAfterShowcase({
                                     [sku.id]: Math.max(0, Number(e.target.value) || 0),
                                   }));
                                 }}
-                                className="w-20 px-2 py-1 border border-[#CBD8D1] rounded-sm font-mono text-xs bg-white focus:border-[#0A7B64] outline-none"
+                                className="w-20 px-2 py-1 border border-[#2C3833] rounded-sm font-mono text-xs bg-[#121A17] focus:border-[#2BB894] outline-none"
                               />
                             </td>
-                            <td className="px-4 py-3 text-right font-bold font-mono text-[#111A16]">
+                            <td className="px-4 py-3 text-right font-bold font-mono text-[#F2F5F3]">
                               {formatBRL(qty * sku.unitCost)}
                             </td>
                           </tr>
@@ -1620,31 +1620,31 @@ export default function ErpBeforeAfterShowcase({
       </div>
 
       {/* Diagnostic Comparison Footer: Legacy Friction vs. Architecture Decisions */}
-      <div className="p-5 sm:p-6 border-t border-[#D8E3DD] bg-[#F6F9F7] grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="p-4 rounded-sm border border-[#F59E0B]/40 bg-[#FEF3C7]/45 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#92400E]">
+      <div className="p-5 sm:p-6 border-t border-[#24302B] bg-[#0B100E] grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="p-4 rounded-sm border border-[#F59E0B]/40 bg-[#3A2A0A]/45 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#FCD34D]">
             <Eye className="w-3.5 h-3.5" />
             <span>Problema no Padrão Legado // {diag.title}</span>
           </div>
-          <ul className="space-y-1.5 text-xs text-[#111A16]">
+          <ul className="space-y-1.5 text-xs text-[#F2F5F3]">
             {diag.legacyIssues.map((issue, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="text-[#92400E] font-mono font-bold">−</span>
+                <span className="text-[#FCD34D] font-mono font-bold">−</span>
                 <span>{issue}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="p-4 rounded-sm border border-[#0A7B64]/35 bg-[#E3F3EE]/60 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#0A7B64]">
+        <div className="p-4 rounded-sm border border-[#2BB894]/35 bg-[#0F2A22]/60 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#3DDBB0]">
             <Layers className="w-3.5 h-3.5" />
             <span>Decisão de Arquitetura &amp; Benefício Esperado // {diag.title}</span>
           </div>
-          <ul className="space-y-1.5 text-xs text-[#111A16]">
+          <ul className="space-y-1.5 text-xs text-[#F2F5F3]">
             {diag.redesignDecisions.map((dec, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="text-[#0A7B64] font-mono font-bold">+</span>
+                <span className="text-[#3DDBB0] font-mono font-bold">+</span>
                 <span>{dec}</span>
               </li>
             ))}

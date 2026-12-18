@@ -112,33 +112,33 @@ export default function AboutPageClient() {
   const collab = COLLABORATION_PRACTICES[locale];
 
   return (
-    <div className="bg-[#F6F9F7] text-[#111A16] min-h-screen">
+    <div className="bg-[#0B100E] text-[#F2F5F3] min-h-screen">
       {/* 01. About Hero */}
-      <section className="pt-16 pb-16 border-b border-[#D8E3DD] bg-white">
+      <section className="pt-16 pb-16 border-b border-[#24302B] bg-[#121A17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+          <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
             <span>{isEn ? "About Me" : "Sobre Mim"}</span>
           </span>
           <div className="max-w-4xl space-y-4">
-            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#111A16] leading-none">
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#F2F5F3] leading-none">
               Marcus Ritta
             </h1>
-            <p className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#0A7B64] font-semibold">
+            <p className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#3DDBB0] font-semibold">
               Product Designer | Discovery &amp; Product Strategy | UX/UI | ERP &amp; SaaS B2B
             </p>
-            <p className="text-base sm:text-xl text-[#2B3933] leading-relaxed">
+            <p className="text-base sm:text-xl text-[#BCC8C2] leading-relaxed">
               {isEn
                 ? "I design clear, practical digital products for ERP and B2B systems, combining real implementation experience at ALFA Software with UX research, Figma Design Systems, Front-End knowledge, and quality testing."
                 : "Desenho produtos digitais claros e práticos para sistemas ERP e B2B, unindo minha vivência real implantando sistemas na ALFA Software com pesquisa de UX, Design System no Figma, noções sólidas de Front-End e testes de qualidade."}
             </p>
           </div>
 
-          <div className="p-5 sm:p-6 rounded-sm border border-[#D8E3DD] bg-[#F6F9F7] flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-xs text-[#2B3933]">
-              <ShieldCheck className="w-5 h-5 text-[#0A7B64] shrink-0 mt-0.5" />
+          <div className="p-5 sm:p-6 rounded-sm border border-[#24302B] bg-[#0B100E] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3 text-xs text-[#BCC8C2]">
+              <ShieldCheck className="w-5 h-5 text-[#3DDBB0] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <span className="text-[#111A16] font-mono uppercase tracking-wider font-semibold block">
+                <span className="text-[#F2F5F3] font-mono uppercase tracking-wider font-semibold block">
                   {isEn ? "Links & Resume" : "Perfil & Currículo"}
                 </span>
                 <p className="leading-relaxed">
@@ -153,14 +153,14 @@ export default function AboutPageClient() {
                 href="https://linkedin.com/in/marcusritta"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0A7B64] text-white font-semibold uppercase tracking-wider hover:bg-[#086350] transition-colors rounded-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0E8F73] text-white font-semibold uppercase tracking-wider hover:bg-[#10A383] transition-colors rounded-sm"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#CBD8D1] bg-white text-[#111A16] hover:border-[#0A7B64] hover:text-[#0A7B64] uppercase tracking-wider transition-colors rounded-sm font-medium"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#2C3833] bg-[#121A17] text-[#F2F5F3] hover:border-[#2BB894] hover:text-[#3DDBB0] uppercase tracking-wider transition-colors rounded-sm font-medium"
               >
                 <span>{isEn ? "View Resume" : "Ver Currículo"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -171,23 +171,23 @@ export default function AboutPageClient() {
       </section>
 
       {/* 02. Story Narrative */}
-      <section className="py-20 border-b border-[#D8E3DD] bg-[#F6F9F7]">
+      <section className="py-20 border-b border-[#24302B] bg-[#0B100E]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 space-y-3">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold block">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold block">
                 {narrative.eyebrow}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#111A16] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2F5F3] tracking-tight">
                 {narrative.heading}
               </h2>
             </div>
 
-            <div className="lg:col-span-8 bg-white border border-[#D8E3DD] rounded-sm p-6 sm:p-8 space-y-5 text-[#2B3933] leading-relaxed text-base shadow-2xs">
+            <div className="lg:col-span-8 bg-[#121A17] border border-[#24302B] rounded-sm p-6 sm:p-8 space-y-5 text-[#BCC8C2] leading-relaxed text-base shadow-2xs">
               {narrative.paragraphs.map((paragraph, pIdx) => (
                 <p key={pIdx}>{paragraph}</p>
               ))}
-              <p className="text-sm font-mono text-[#111A16] border-l-4 border-[#0A7B64] bg-[#E3F3EE]/50 pl-4 py-2.5">
+              <p className="text-sm font-mono text-[#F2F5F3] border-l-4 border-[#2BB894] bg-[#0F2A22]/50 pl-4 py-2.5">
                 &ldquo;{narrative.quote}&rdquo;
               </p>
             </div>
@@ -196,14 +196,14 @@ export default function AboutPageClient() {
       </section>
 
       {/* 03. Career Steps */}
-      <section className="py-20 border-b border-[#D8E3DD] bg-white">
+      <section className="py-20 border-b border-[#24302B] bg-[#121A17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="space-y-3 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
               <Layers className="w-4 h-4" />
               <span>{isEn ? "Step by Step" : "Passo a Passo da Carreira"}</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111A16] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2F5F3] tracking-tight">
               {isEn
                 ? "How working with clients shaped the way I design"
                 : "Como o contato com clientes moldou meu jeito de projetar"}
@@ -214,23 +214,23 @@ export default function AboutPageClient() {
             {stages.map((stage, idx) => (
               <div
                 key={stage.period}
-                className="p-6 sm:p-7 rounded-sm border border-[#D8E3DD] bg-[#F6F9F7] flex flex-col justify-between space-y-5"
+                className="p-6 sm:p-7 rounded-sm border border-[#24302B] bg-[#0B100E] flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-mono border-b border-[#D8E3DD] pb-3">
-                    <span className="text-[#0A7B64] font-bold">0{idx + 1}</span>
-                    <span className="text-[#51635B]">{stage.period}</span>
+                  <div className="flex items-center justify-between text-xs font-mono border-b border-[#24302B] pb-3">
+                    <span className="text-[#3DDBB0] font-bold">0{idx + 1}</span>
+                    <span className="text-[#8C9C95]">{stage.period}</span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#0A7B64] font-semibold block">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#3DDBB0] font-semibold block">
                       {stage.org}
                     </span>
-                    <h3 className="text-lg font-semibold text-[#111A16] tracking-tight pt-0.5">
+                    <h3 className="text-lg font-semibold text-[#F2F5F3] tracking-tight pt-0.5">
                       {stage.role}
                     </h3>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-[#2B3933] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#BCC8C2] leading-relaxed">
                   {stage.shift}
                 </p>
               </div>
@@ -240,14 +240,14 @@ export default function AboutPageClient() {
       </section>
 
       {/* 04. Day-to-Day Collaboration */}
-      <section className="py-20 border-b border-[#D8E3DD] bg-[#F6F9F7]">
+      <section className="py-20 border-b border-[#24302B] bg-[#0B100E]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="space-y-3 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
               <Wrench className="w-4 h-4" />
               <span>{isEn ? "How I Collaborate" : "Trabalho em Equipe"}</span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111A16] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2F5F3] tracking-tight">
               {isEn
                 ? "Connecting business rules, UX, and development"
                 : "Conectando negócio, design e desenvolvimento sem ruído"}
@@ -258,18 +258,18 @@ export default function AboutPageClient() {
             {collab.map((block) => (
               <div
                 key={block.code}
-                className="p-7 rounded-sm border border-[#D8E3DD] bg-white space-y-4 shadow-2xs"
+                className="p-7 rounded-sm border border-[#24302B] bg-[#121A17] space-y-4 shadow-2xs"
               >
-                <span className="text-xs font-mono text-[#0A7B64] font-bold uppercase tracking-widest block">
+                <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-widest block">
                   [{block.code}]
                 </span>
-                <h3 className="text-xl font-semibold text-[#111A16] tracking-tight">
+                <h3 className="text-xl font-semibold text-[#F2F5F3] tracking-tight">
                   {block.title}
                 </h3>
-                <ul className="space-y-2.5 text-sm text-[#2B3933]">
+                <ul className="space-y-2.5 text-sm text-[#BCC8C2]">
                   {block.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#0A7B64] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3DDBB0] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -291,14 +291,14 @@ export default function AboutPageClient() {
       <PhilosophyBlock />
 
       {/* 07. Next Step */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#121A17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="p-8 rounded-sm border border-[#D8E3DD] border-l-4 border-l-[#0A7B64] bg-[#F6F9F7] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="p-8 rounded-sm border border-[#24302B] border-l-4 border-l-[#2BB894] bg-[#0B100E] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-widest block">
+              <span className="text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-widest block">
                 {isEn ? "Next Step" : "Próximo Passo"}
               </span>
-              <h2 className="text-2xl font-semibold text-[#111A16] tracking-tight">
+              <h2 className="text-2xl font-semibold text-[#F2F5F3] tracking-tight">
                 {isEn
                   ? "See this experience in practice in the ALFA ERP case or get in touch"
                   : "Veja tudo isso aplicado no case do ALFA ERP ou me chame para conversar"}
@@ -307,14 +307,14 @@ export default function AboutPageClient() {
             <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono text-xs uppercase tracking-wider">
               <Link
                 href="/work/erp-enterprise-redesign"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A7B64] text-white font-semibold hover:bg-[#086350] transition-colors rounded-sm"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#0E8F73] text-white font-semibold hover:bg-[#10A383] transition-colors rounded-sm"
               >
                 <span>{isEn ? "ALFA ERP Case" : "Ver Case ALFA ERP"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-[#CBD8D1] bg-white text-[#111A16] hover:border-[#0A7B64] hover:text-[#0A7B64] transition-colors rounded-sm font-medium"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[#2C3833] bg-[#121A17] text-[#F2F5F3] hover:border-[#2BB894] hover:text-[#3DDBB0] transition-colors rounded-sm font-medium"
               >
                 <span>{isEn ? "Contact" : "Contato"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

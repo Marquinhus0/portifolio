@@ -14,26 +14,26 @@ export default function ExperienceTimeline() {
   return (
     <section
       id="experiencia"
-      className="scroll-mt-20 py-20 md:py-28 border-b border-[#D8E3DD] bg-[#F6F9F7]"
+      className="scroll-mt-20 py-20 md:py-28 border-b border-[#24302B] bg-[#0B100E]"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D8E3DD]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#24302B]">
           <div className="space-y-3 max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
               <span>
                 {isEn
                   ? "Professional Experience"
                   : "Experiência Profissional"}
               </span>
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111A16]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F2F5F3]">
               {isEn
                 ? "From ERP Business Analyst to Product Designer"
                 : "De Analista de Negócios ERP a Product Designer"}
             </h2>
-            <p className="text-sm sm:text-base text-[#2B3933] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#BCC8C2] leading-relaxed">
               {isEn
                 ? "My path at ALFA Software combines hands-on experience from 15+ ERP implementations with daily Product Design work."
                 : "Minha trajetória na ALFA Software junta a vivência em mais de 15 implantações de ERP com o trabalho diário de Product Design."}
@@ -42,8 +42,8 @@ export default function ExperienceTimeline() {
         </div>
 
         {/* Career Evolution Banner */}
-        <div className="p-6 sm:p-8 rounded-sm bg-white border border-[#D8E3DD] shadow-sm space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-wider">
+        <div className="p-6 sm:p-8 rounded-sm bg-[#121A17] border border-[#24302B] shadow-sm space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
             <span className="inline-flex items-center gap-2">
               <Briefcase className="w-4 h-4" />
               <span>
@@ -52,7 +52,7 @@ export default function ExperienceTimeline() {
                   : "Evolução na ALFA Software (2020 - Atual)"}
               </span>
             </span>
-            <span className="text-[#51635B]">
+            <span className="text-[#8C9C95]">
               {isEn
                 ? "15+ ERP Implementations • Auto Parts"
                 : "15+ Implantações de ERP • Autopeças"}
@@ -60,14 +60,14 @@ export default function ExperienceTimeline() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
-            <div className="md:col-span-5 p-5 rounded-sm bg-[#F6F9F7] border border-[#D8E3DD] space-y-2">
-              <span className="text-xs font-mono font-bold text-[#51635B] uppercase tracking-wider block">
+            <div className="md:col-span-5 p-5 rounded-sm bg-[#0B100E] border border-[#24302B] space-y-2">
+              <span className="text-xs font-mono font-bold text-[#8C9C95] uppercase tracking-wider block">
                 2020 - 2023 • ALFA Software
               </span>
-              <h3 className="text-lg font-semibold text-[#111A16]">
+              <h3 className="text-lg font-semibold text-[#F2F5F3]">
                 {isEn ? "ERP Business Analyst" : "Analista de Negócios ERP"}
               </h3>
-              <p className="text-xs text-[#2B3933] leading-relaxed">
+              <p className="text-xs text-[#BCC8C2] leading-relaxed">
                 {isEn
                   ? "Participated in 15+ ERP implementations (Purchasing, Sales, Inventory, Finance), trained clients, created visual guides, and built the company's official customer feedback model."
                   : "Participei de mais de 15 implantações de ERP (Compras, Vendas, Estoque e Financeiro), treinei equipes de clientes e criei o modelo oficial de feedbacks da empresa."}
@@ -75,19 +75,19 @@ export default function ExperienceTimeline() {
             </div>
 
             <div className="md:col-span-1 flex justify-center">
-              <div className="w-10 h-10 rounded-full bg-[#E3F3EE] border border-[#0A7B64]/30 flex items-center justify-center text-[#0A7B64]">
+              <div className="w-10 h-10 rounded-full bg-[#0F2A22] border border-[#2BB894]/30 flex items-center justify-center text-[#3DDBB0]">
                 <ArrowRight className="w-5 h-5" />
               </div>
             </div>
 
-            <div className="md:col-span-5 p-5 rounded-sm bg-[#E3F3EE]/60 border-2 border-[#0A7B64] space-y-2">
-              <span className="text-xs font-mono font-bold text-[#0A7B64] uppercase tracking-wider block">
+            <div className="md:col-span-5 p-5 rounded-sm bg-[#0F2A22]/60 border-2 border-[#2BB894] space-y-2">
+              <span className="text-xs font-mono font-bold text-[#3DDBB0] uppercase tracking-wider block">
                 {isEn ? "2023 - Present • ALFA Software" : "2023 - Atual • ALFA Software"}
               </span>
-              <h3 className="text-lg font-semibold text-[#111A16]">
+              <h3 className="text-lg font-semibold text-[#F2F5F3]">
                 Product Designer
               </h3>
-              <p className="text-xs text-[#111A16] leading-relaxed">
+              <p className="text-xs text-[#F2F5F3] leading-relaxed">
                 {isEn
                   ? "Now applying that business foundation to lead user research, simplify flows, design interfaces and Figma components, and validate features (QA) with developers."
                   : "Hoje aplico esse conhecimento do negócio para ouvir usuários, simplificar fluxos, desenhar interfaces e componentes no Figma e testar entregas (QA) com os desenvolvedores."}
@@ -97,7 +97,7 @@ export default function ExperienceTimeline() {
         </div>
 
         {/* Timeline Items */}
-        <div className="divide-y divide-[#D8E3DD] bg-white border border-[#D8E3DD] rounded-sm px-6 sm:px-8 shadow-sm">
+        <div className="divide-y divide-[#24302B] bg-[#121A17] border border-[#24302B] rounded-sm px-6 sm:px-8 shadow-sm">
           {items.map((item) => (
             <div
               key={`${item.company}-${item.period}`}
@@ -105,23 +105,23 @@ export default function ExperienceTimeline() {
             >
               {/* Period & Domain */}
               <div className="lg:col-span-3 space-y-1.5">
-                <span className="inline-block px-2.5 py-1 text-xs font-mono font-semibold text-[#0A7B64] bg-[#E3F3EE] rounded-sm uppercase tracking-wider">
+                <span className="inline-block px-2.5 py-1 text-xs font-mono font-semibold text-[#3DDBB0] bg-[#0F2A22] rounded-sm uppercase tracking-wider">
                   {item.period}
                 </span>
-                <span className="text-xs font-mono text-[#51635B] block pt-1">
+                <span className="text-xs font-mono text-[#8C9C95] block pt-1">
                   {item.domain}
                 </span>
               </div>
 
               {/* Role & Company */}
               <div className="lg:col-span-4 space-y-2">
-                <h3 className="text-xl sm:text-2xl font-semibold text-[#111A16] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-semibold text-[#F2F5F3] tracking-tight">
                   {item.role}
                 </h3>
-                <p className="text-sm font-mono font-medium text-[#0A7B64]">
+                <p className="text-sm font-mono font-medium text-[#3DDBB0]">
                   {item.company}
                 </p>
-                <p className="text-xs sm:text-sm text-[#2B3933] leading-relaxed pt-1">
+                <p className="text-xs sm:text-sm text-[#BCC8C2] leading-relaxed pt-1">
                   {item.description}
                 </p>
               </div>
@@ -129,27 +129,27 @@ export default function ExperienceTimeline() {
               {/* Responsibilities & Results */}
               <div className="lg:col-span-5 space-y-4">
                 <div className="space-y-2">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#51635B] font-semibold block">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#8C9C95] font-semibold block">
                     {t.respLabel}
                   </span>
-                  <ul className="space-y-1.5 text-xs text-[#2B3933] leading-relaxed">
+                  <ul className="space-y-1.5 text-xs text-[#BCC8C2] leading-relaxed">
                     {item.responsibilities.map((resp, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#0A7B64] font-bold select-none">—</span>
+                        <span className="text-[#3DDBB0] font-bold select-none">—</span>
                         <span>{resp}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="space-y-1.5 pt-3 border-t border-[#ECF3EF]">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#0A7B64] font-semibold block">
+                <div className="space-y-1.5 pt-3 border-t border-[#18211D]">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold block">
                     {t.impactLabel}
                   </span>
-                  <ul className="space-y-1.5 text-xs text-[#111A16]">
+                  <ul className="space-y-1.5 text-xs text-[#F2F5F3]">
                     {item.impacts.map((imp, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0A7B64] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#3DDBB0] shrink-0 mt-0.5" />
                         <span>{imp}</span>
                       </li>
                     ))}
@@ -160,7 +160,7 @@ export default function ExperienceTimeline() {
                   {item.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-0.5 text-[11px] font-mono text-[#2B3933] bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm"
+                      className="px-2.5 py-0.5 text-[11px] font-mono text-[#BCC8C2] bg-[#0B100E] border border-[#24302B] rounded-sm"
                     >
                       {tech}
                     </span>
@@ -172,8 +172,8 @@ export default function ExperienceTimeline() {
         </div>
 
         {/* Simple Date Note */}
-        <div className="p-4 rounded-sm bg-white border border-[#D8E3DD] text-xs font-mono text-[#51635B] flex items-center gap-2.5">
-          <Layers className="w-4 h-4 text-[#0A7B64] shrink-0" />
+        <div className="p-4 rounded-sm bg-[#121A17] border border-[#24302B] text-xs font-mono text-[#8C9C95] flex items-center gap-2.5">
+          <Layers className="w-4 h-4 text-[#3DDBB0] shrink-0" />
           <span>
             {isEn
               ? "Note on 2020 dates: Both ISBET (6 months) and the start at ALFA Software occurred in 2020 and are listed by year."

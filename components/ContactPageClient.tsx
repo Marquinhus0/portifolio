@@ -160,18 +160,18 @@ export default function ContactPageClient() {
   };
 
   return (
-    <div className="py-16 md:py-24 bg-[#F6F9F7] text-[#111A16] min-h-screen">
+    <div className="py-16 md:py-24 bg-[#0B100E] text-[#F2F5F3] min-h-screen">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-14">
         {/* Header */}
-        <div className="space-y-4 max-w-3xl border-b border-[#D8E3DD] pb-10">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+        <div className="space-y-4 max-w-3xl border-b border-[#24302B] pb-10">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
             <span>{isEn ? "Get in Touch" : "Fale Comigo"}</span>
           </span>
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#111A16] leading-none">
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#F2F5F3] leading-none">
             {isEn ? "Contact" : "Contato"}
           </h1>
-          <p className="text-base sm:text-xl text-[#2B3933] leading-relaxed pt-1">
+          <p className="text-base sm:text-xl text-[#BCC8C2] leading-relaxed pt-1">
             {isEn
               ? "Available for Product Designer roles, B2B SaaS & ERP product squads, and complex enterprise management systems."
               : "Disponível para oportunidades como Product Designer, projetos de UX para softwares de gestão (ERP), plataformas SaaS B2B e sistemas corporativos complexos."}
@@ -182,21 +182,21 @@ export default function ContactPageClient() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Interactive Briefing Composer */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-6 sm:p-8 rounded-sm border border-[#D8E3DD] bg-white space-y-6 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECF3EF] pb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-semibold flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#0A7B64]" />
+            <div className="p-6 sm:p-8 rounded-sm border border-[#24302B] bg-[#121A17] space-y-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#18211D] pb-4">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#3DDBB0] font-semibold flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#3DDBB0]" />
                   <span>{isEn ? "Quick Brief & Direct Send" : "Briefing Rápido & Envio Direto"}</span>
                 </span>
-                <span className="text-xs font-mono text-[#111A16] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+                <span className="text-xs font-mono text-[#F2F5F3] flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
                   <span>{isEn ? "Fast response" : "Resposta rápida"}</span>
                 </span>
               </div>
 
               {/* Topic Selector */}
               <div className="space-y-2.5">
-                <span className="text-[11px] font-mono text-[#51635B] font-semibold uppercase tracking-widest block">
+                <span className="text-[11px] font-mono text-[#8C9C95] font-semibold uppercase tracking-widest block">
                   {isEn ? "01. Inquiry Goal" : "01. Objetivo do contato"}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -209,8 +209,8 @@ export default function ContactPageClient() {
                         onClick={() => setTopicIdx(idx)}
                         className={`px-3 py-2 text-xs font-mono transition-colors border rounded-sm ${
                           active
-                            ? "bg-[#E3F3EE] border-[#0A7B64] text-[#0A7B64] font-semibold"
-                            : "bg-[#F6F9F7] border-[#D8E3DD] text-[#2B3933] hover:border-[#0A7B64]"
+                            ? "bg-[#0F2A22] border-[#2BB894] text-[#3DDBB0] font-semibold"
+                            : "bg-[#0B100E] border-[#24302B] text-[#BCC8C2] hover:border-[#2BB894]"
                         }`}
                       >
                         {item}
@@ -222,7 +222,7 @@ export default function ContactPageClient() {
 
               {/* Work Model Selector */}
               <div className="space-y-2.5">
-                <span className="text-[11px] font-mono text-[#51635B] font-semibold uppercase tracking-widest block">
+                <span className="text-[11px] font-mono text-[#8C9C95] font-semibold uppercase tracking-widest block">
                   {isEn ? "02. Work Model" : "02. Modelo / Disponibilidade"}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -235,8 +235,8 @@ export default function ContactPageClient() {
                         onClick={() => setModelIdx(idx)}
                         className={`px-3 py-1.5 text-xs font-mono transition-colors border rounded-sm ${
                           active
-                            ? "bg-[#111A16] text-white border-[#111A16] font-semibold"
-                            : "bg-[#F6F9F7] border-[#D8E3DD] text-[#2B3933] hover:border-[#0A7B64]"
+                            ? "bg-[#0E8F73] text-white border-[#F2F5F3] font-semibold"
+                            : "bg-[#0B100E] border-[#24302B] text-[#BCC8C2] hover:border-[#2BB894]"
                         }`}
                       >
                         {model}
@@ -249,7 +249,7 @@ export default function ContactPageClient() {
               {/* Context Inputs */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="text-[11px] font-mono text-[#51635B] font-semibold uppercase tracking-wider block">
+                  <label htmlFor="contact-name" className="text-[11px] font-mono text-[#8C9C95] font-semibold uppercase tracking-wider block">
                     {isEn ? "Your Name" : "Seu Nome"}
                   </label>
                   <input
@@ -258,11 +258,11 @@ export default function ContactPageClient() {
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder={isEn ? "e.g. Alex Morgan" : "Ex: Ana Paula"}
-                    className="w-full px-3.5 py-2.5 bg-[#F6F9F7] border border-[#CBD8D1] focus:border-[#0A7B64] focus:bg-white rounded-sm text-sm text-[#111A16] placeholder:text-[#51635B]/60 outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 bg-[#0B100E] border border-[#2C3833] focus:border-[#2BB894] focus:bg-[#121A17] rounded-sm text-sm text-[#F2F5F3] placeholder:text-[#8C9C95]/60 outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-reply-email" className="text-[11px] font-mono text-[#51635B] font-semibold uppercase tracking-wider block">
+                  <label htmlFor="contact-reply-email" className="text-[11px] font-mono text-[#8C9C95] font-semibold uppercase tracking-wider block">
                     {isEn ? "Your Email" : "Seu E-mail"}
                   </label>
                   <input
@@ -271,11 +271,11 @@ export default function ContactPageClient() {
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
                     placeholder={isEn ? "alex@company.com" : "ana@empresa.com"}
-                    className="w-full px-3.5 py-2.5 bg-[#F6F9F7] border border-[#CBD8D1] focus:border-[#0A7B64] focus:bg-white rounded-sm text-sm text-[#111A16] placeholder:text-[#51635B]/60 outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 bg-[#0B100E] border border-[#2C3833] focus:border-[#2BB894] focus:bg-[#121A17] rounded-sm text-sm text-[#F2F5F3] placeholder:text-[#8C9C95]/60 outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-company" className="text-[11px] font-mono text-[#51635B] font-semibold uppercase tracking-wider block">
+                  <label htmlFor="contact-company" className="text-[11px] font-mono text-[#8C9C95] font-semibold uppercase tracking-wider block">
                     {isEn ? "Company / Team" : "Empresa / Time"}
                   </label>
                   <input
@@ -284,13 +284,13 @@ export default function ContactPageClient() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={isEn ? "Product Team" : "Time de Produto"}
-                    className="w-full px-3.5 py-2.5 bg-[#F6F9F7] border border-[#CBD8D1] focus:border-[#0A7B64] focus:bg-white rounded-sm text-sm text-[#111A16] placeholder:text-[#51635B]/60 outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 bg-[#0B100E] border border-[#2C3833] focus:border-[#2BB894] focus:bg-[#121A17] rounded-sm text-sm text-[#F2F5F3] placeholder:text-[#8C9C95]/60 outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="text-[11px] font-mono text-[#51635B] font-semibold uppercase tracking-wider block">
+                <label htmlFor="contact-message" className="text-[11px] font-mono text-[#8C9C95] font-semibold uppercase tracking-wider block">
                   {isEn ? "03. Quick Context" : "03. Contexto rápido"}
                 </label>
                 <textarea
@@ -303,13 +303,13 @@ export default function ContactPageClient() {
                       ? "Share the role, product scope, or best time for a quick chat..."
                       : "Compartilhe brevemente a vaga, escopo do produto ou melhor horário para conversarmos..."
                   }
-                  className="w-full px-3.5 py-3 bg-[#F6F9F7] border border-[#CBD8D1] focus:border-[#0A7B64] focus:bg-white rounded-sm text-sm text-[#111A16] placeholder:text-[#51635B]/60 outline-none transition-colors resize-none"
+                  className="w-full px-3.5 py-3 bg-[#0B100E] border border-[#2C3833] focus:border-[#2BB894] focus:bg-[#121A17] rounded-sm text-sm text-[#F2F5F3] placeholder:text-[#8C9C95]/60 outline-none transition-colors resize-none"
                 />
               </div>
 
               {/* Status Feedback Banner */}
               {submitState.status === "sent" && (
-                <div className="p-3.5 border border-[#0A7B64] bg-[#E3F3EE] text-[#0A7B64] text-xs font-mono font-semibold flex items-center gap-2 rounded-sm">
+                <div className="p-3.5 border border-[#2BB894] bg-[#0F2A22] text-[#3DDBB0] text-xs font-mono font-semibold flex items-center gap-2 rounded-sm">
                   <Check className="w-4 h-4 shrink-0" />
                   <span>
                     {isEn
@@ -319,8 +319,8 @@ export default function ContactPageClient() {
                 </div>
               )}
               {(submitState.status === "fallback" || submitState.status === "error") && (
-                <div className="p-3.5 border border-[#D97706] bg-[#FEF3C7] text-[#92400E] text-xs font-mono flex items-start gap-2 leading-relaxed rounded-sm">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" />
+                <div className="p-3.5 border border-[#D97706] bg-[#3A2A0A] text-[#FCD34D] text-xs font-mono flex items-start gap-2 leading-relaxed rounded-sm">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#F59E0B]" />
                   <span>{submitState.note}</span>
                 </div>
               )}
@@ -331,7 +331,7 @@ export default function ContactPageClient() {
                   type="button"
                   onClick={handleDirectSend}
                   disabled={submitState.status === "sending"}
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#0A7B64] text-white font-semibold text-xs font-mono uppercase tracking-wider hover:bg-[#086350] disabled:opacity-60 transition-colors rounded-sm"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#0E8F73] text-white font-semibold text-xs font-mono uppercase tracking-wider hover:bg-[#10A383] disabled:opacity-60 transition-colors rounded-sm"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
@@ -346,7 +346,7 @@ export default function ContactPageClient() {
                 </button>
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#111A16] text-white font-medium text-xs font-mono uppercase tracking-wider hover:bg-[#0A7B64] transition-colors rounded-sm"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#0E8F73] text-white font-medium text-xs font-mono uppercase tracking-wider hover:bg-[#10A383] transition-colors rounded-sm"
                 >
                   <span>{isEn ? "Email App" : "App de E-mail"}</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -354,12 +354,12 @@ export default function ContactPageClient() {
                 <button
                   type="button"
                   onClick={handleCopyBrief}
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#F6F9F7] border border-[#CBD8D1] hover:border-[#0A7B64] text-[#111A16] font-mono text-xs uppercase tracking-wider transition-colors rounded-sm"
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-[#0B100E] border border-[#2C3833] hover:border-[#2BB894] text-[#F2F5F3] font-mono text-xs uppercase tracking-wider transition-colors rounded-sm"
                 >
                   {copiedBrief ? (
                     <>
-                      <Check className="w-4 h-4 text-[#0A7B64]" />
-                      <span className="text-[#0A7B64] font-semibold">
+                      <Check className="w-4 h-4 text-[#3DDBB0]" />
+                      <span className="text-[#3DDBB0] font-semibold">
                         {isEn ? "Copied!" : "Copiado!"}
                       </span>
                     </>
@@ -376,25 +376,25 @@ export default function ContactPageClient() {
 
           {/* Direct Channels & Quick Shortcuts */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 rounded-sm border border-[#D8E3DD] bg-white space-y-5 shadow-sm">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-semibold block border-b border-[#ECF3EF] pb-4">
+            <div className="p-6 sm:p-8 rounded-sm border border-[#24302B] bg-[#121A17] space-y-5 shadow-sm">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#3DDBB0] font-semibold block border-b border-[#18211D] pb-4">
                 {isEn ? "Direct Channel" : "Canal Direto"}
               </span>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm text-sm font-mono text-[#111A16]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#0B100E] border border-[#24302B] rounded-sm text-sm font-mono text-[#F2F5F3]">
                 <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="w-5 h-5 text-[#0A7B64] shrink-0" />
+                  <Mail className="w-5 h-5 text-[#3DDBB0] shrink-0" />
                   <span className="truncate font-medium">{email}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-1.5 bg-white border border-[#CBD8D1] hover:border-[#0A7B64] text-xs font-mono uppercase tracking-wider text-[#111A16] transition-colors rounded-sm shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-1.5 bg-[#121A17] border border-[#2C3833] hover:border-[#2BB894] text-xs font-mono uppercase tracking-wider text-[#F2F5F3] transition-colors rounded-sm shrink-0"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#0A7B64]" />
-                      <span className="text-[#0A7B64] font-semibold">
+                      <Check className="w-3.5 h-3.5 text-[#3DDBB0]" />
+                      <span className="text-[#3DDBB0] font-semibold">
                         {isEn ? "Copied!" : "Copiado!"}
                       </span>
                     </>
@@ -412,59 +412,59 @@ export default function ContactPageClient() {
                   href="https://linkedin.com/in/marcusritta"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-4 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] rounded-sm transition-all group"
+                  className="flex items-center justify-between p-4 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] rounded-sm transition-all group"
                 >
                   <div className="space-y-0.5">
-                    <span className="text-sm font-semibold text-[#111A16] block group-hover:text-[#0A7B64] transition-colors">
+                    <span className="text-sm font-semibold text-[#F2F5F3] block group-hover:text-[#3DDBB0] transition-colors">
                       LinkedIn
                     </span>
-                    <span className="text-xs font-mono text-[#51635B]">/in/marcusritta</span>
+                    <span className="text-xs font-mono text-[#8C9C95]">/in/marcusritta</span>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#51635B] group-hover:text-[#0A7B64] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[#8C9C95] group-hover:text-[#3DDBB0] transition-colors" />
                 </a>
 
                 <Link
                   href="/resume"
-                  className="flex items-center justify-between p-4 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] rounded-sm transition-all group"
+                  className="flex items-center justify-between p-4 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] rounded-sm transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <FileText className="w-4 h-4 text-[#0A7B64]" />
+                    <FileText className="w-4 h-4 text-[#3DDBB0]" />
                     <div className="space-y-0.5">
-                      <span className="text-sm font-semibold text-[#111A16] block group-hover:text-[#0A7B64] transition-colors">
+                      <span className="text-sm font-semibold text-[#F2F5F3] block group-hover:text-[#3DDBB0] transition-colors">
                         {isEn ? "Full Resume & PDF" : "Currículo Completo & PDF"}
                       </span>
-                      <span className="text-xs font-mono text-[#51635B]">
+                      <span className="text-xs font-mono text-[#8C9C95]">
                         {isEn
                           ? "Experience, education, and print-ready sheet"
                           : "Experiência, formação e versão para impressão"}
                       </span>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#51635B] group-hover:text-[#0A7B64] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[#8C9C95] group-hover:text-[#3DDBB0] transition-colors" />
                 </Link>
 
                 <Link
                   href="/work/erp-enterprise-redesign"
-                  className="flex items-center justify-between p-4 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] rounded-sm transition-all group"
+                  className="flex items-center justify-between p-4 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] rounded-sm transition-all group"
                 >
                   <div className="flex items-center gap-3">
-                    <Briefcase className="w-4 h-4 text-[#0A7B64]" />
+                    <Briefcase className="w-4 h-4 text-[#3DDBB0]" />
                     <div className="space-y-0.5">
-                      <span className="text-sm font-semibold text-[#111A16] block group-hover:text-[#0A7B64] transition-colors">
+                      <span className="text-sm font-semibold text-[#F2F5F3] block group-hover:text-[#3DDBB0] transition-colors">
                         {isEn ? "ALFA ERP Real Case & Studies" : "Case Real ALFA ERP & Estudos"}
                       </span>
-                      <span className="text-xs font-mono text-[#51635B]">
+                      <span className="text-xs font-mono text-[#8C9C95]">
                         ALFA ERP (NDA-Safe), SupplyHub, Flow CRM, FRAME &amp; PULSE
                       </span>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#51635B] group-hover:text-[#0A7B64] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[#8C9C95] group-hover:text-[#3DDBB0] transition-colors" />
                 </Link>
               </div>
             </div>
 
-            <div className="p-6 rounded-sm border border-[#0A7B64]/30 bg-[#E3F3EE]/60 font-mono text-xs text-[#111A16] space-y-2">
-              <span className="text-[#0A7B64] font-bold uppercase tracking-wider block">
+            <div className="p-6 rounded-sm border border-[#2BB894]/30 bg-[#0F2A22]/60 font-mono text-xs text-[#F2F5F3] space-y-2">
+              <span className="text-[#3DDBB0] font-bold uppercase tracking-wider block">
                 {isEn ? "[Availability Status]" : "[Status de Disponibilidade]"}
               </span>
               <p className="leading-relaxed">

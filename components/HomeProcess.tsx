@@ -63,7 +63,7 @@ export default function HomeProcess() {
       ];
 
   return (
-    <section id="processo" className="scroll-mt-20 border-b border-[#D8E3DD] bg-white py-20 md:py-28">
+    <section id="processo" className="scroll-mt-20 border-b border-[#24302B] bg-[#121A17] py-20 md:py-28">
       <div className="mx-auto max-w-7xl space-y-14 px-6 sm:px-8">
         <SectionHeading
           index="02"
@@ -76,20 +76,20 @@ export default function HomeProcess() {
           }
         />
 
-        <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-[#D8E3DD] ring-1 ring-[#D8E3DD] md:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-[#24302B] ring-1 ring-[#24302B] md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-5 bg-white p-7">
+            <li key={step.title} className="flex flex-col gap-5 bg-[#121A17] p-7">
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E3F3EE] text-[#0A7B64]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F2A22] text-[#3DDBB0]">
                   <step.icon className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-xs tabular-nums text-[#51635B]">0{i + 1}</span>
+                <span className="font-mono text-xs tabular-nums text-[#8C9C95]">0{i + 1}</span>
               </div>
               <div className="space-y-2">
-                <h3 className="text-lg font-semibold tracking-tight text-[#111A16]">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-[#2B3933]">{step.body}</p>
+                <h3 className="text-lg font-semibold tracking-tight text-[#F2F5F3]">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-[#BCC8C2]">{step.body}</p>
               </div>
-              <p className="mt-auto border-t border-[#ECF3EF] pt-4 text-xs font-medium text-[#0A7B64]">
+              <p className="mt-auto border-t border-[#18211D] pt-4 text-xs font-medium text-[#3DDBB0]">
                 → {step.output}
               </p>
             </li>

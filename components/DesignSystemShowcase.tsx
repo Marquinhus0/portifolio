@@ -577,7 +577,7 @@ export default function DesignSystemShowcase() {
                           ? "bg-neutral-800 text-neutral-500 cursor-not-allowed"
                           : needsApproval
                           ? "bg-amber-400 text-[#080808] hover:bg-amber-300"
-                          : "bg-[#13E1BC] text-[#080808] hover:bg-white"
+                          : "bg-[#13E1BC] text-[#080808] hover:bg-[#121A17]"
                       }`}
                     >
                       {!isNcmValid || isMarginBlocked
@@ -643,7 +643,7 @@ export default function DesignSystemShowcase() {
                             setApprovalConfirmed(false);
                             setIsApprovalModalOpen(true);
                           }}
-                          className="px-4 py-2 bg-[#13E1BC] text-[#080808] font-mono text-xs font-semibold uppercase tracking-wider hover:bg-white transition-colors rounded-sm"
+                          className="px-4 py-2 bg-[#13E1BC] text-[#080808] font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#121A17] transition-colors rounded-sm"
                         >
                           {isEn ? "Open Approval Modal" : "Abrir Modal de Alçada"}
                         </button>

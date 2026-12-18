@@ -26,31 +26,31 @@ export default function FrameInteractiveVideoCaseStudy({
   prevCase,
 }: FrameInteractiveVideoCaseStudyProps) {
   return (
-    <article className="min-h-screen bg-[#F6F9F7] text-[#111A16] font-sans antialiased">
+    <article className="min-h-screen bg-[#0B100E] text-[#F2F5F3] font-sans antialiased">
       {/* Top Bar */}
-      <div className="border-b border-[#D8E3DD] bg-white">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 h-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#51635B]">
+      <div className="border-b border-[#24302B] bg-[#121A17]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 h-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#8C9C95]">
           <Link
             href="/#projetos"
-            className="inline-flex items-center gap-2 text-[#2B3933] hover:text-[#0A7B64] font-medium transition-colors"
+            className="inline-flex items-center gap-2 text-[#BCC8C2] hover:text-[#3DDBB0] font-medium transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar para projetos</span>
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest bg-[#E3F3EE] text-[#0A7B64] border border-[#0A7B64]/30 font-semibold rounded-sm">
+            <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest bg-[#0F2A22] text-[#3DDBB0] border border-[#2BB894]/30 font-semibold rounded-sm">
               ESTUDO AUTORAL • PLAYER UX
             </span>
             <Link
               href={`/work/${prevCase.slug}`}
-              className="hidden sm:inline-flex px-2 py-0.5 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] text-[#2B3933] rounded-sm"
+              className="hidden sm:inline-flex px-2 py-0.5 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
             >
               ← [{prevCase.number}]
             </Link>
             <Link
               href={`/work/${nextCase.slug}`}
-              className="hidden sm:inline-flex px-2 py-0.5 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] text-[#2B3933] rounded-sm"
+              className="hidden sm:inline-flex px-2 py-0.5 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
             >
               [{nextCase.number}] →
             </Link>
@@ -61,7 +61,7 @@ export default function FrameInteractiveVideoCaseStudy({
       {/* Sticky Section Nav */}
       <nav
         aria-label="Seções do projeto"
-        className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#D8E3DD] py-2.5 px-6 sm:px-8 overflow-x-auto scrollbar-none"
+        className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#24302B] py-2.5 px-6 sm:px-8 overflow-x-auto scrollbar-none"
       >
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-mono min-w-max">
           {[
@@ -73,7 +73,7 @@ export default function FrameInteractiveVideoCaseStudy({
             <a
               key={item.href}
               href={item.href}
-              className="px-3 py-1.5 rounded-sm text-[#2B3933] hover:text-[#0A7B64] hover:bg-[#E3F3EE]/60 transition-colors"
+              className="px-3 py-1.5 rounded-sm text-[#BCC8C2] hover:text-[#3DDBB0] hover:bg-[#0F2A22]/60 transition-colors"
             >
               {item.label}
             </a>
@@ -82,29 +82,29 @@ export default function FrameInteractiveVideoCaseStudy({
       </nav>
 
       {/* 01. Abertura + Player Interativo em Destaque */}
-      <section id="workspace" className="scroll-mt-28 py-12 border-b border-[#D8E3DD]">
+      <section id="workspace" className="scroll-mt-28 py-12 border-b border-[#24302B]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#E3F3EE] border border-[#0A7B64]/25 text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#0F2A22] border border-[#2BB894]/25 text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>04 • VÍDEO INTERATIVO &amp; ESTUDO</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111A16] leading-[1.12]">
+              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F2F5F3] leading-[1.12]">
                 FRAME: Player com Painel de Apoio e Notas Sincronizadas
               </h1>
 
-              <p className="text-base text-[#2B3933] leading-relaxed">
+              <p className="text-base text-[#BCC8C2] leading-relaxed">
                 Plantas, busca na fala e anotações funcionam ao lado do vídeo, para estudar sem pausar a aula nem abrir outras abas.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-2 text-xs font-mono shrink-0">
-              <span className="px-3 py-1.5 bg-white border border-[#D8E3DD] rounded-sm text-[#111A16]">
+              <span className="px-3 py-1.5 bg-[#121A17] border border-[#24302B] rounded-sm text-[#F2F5F3]">
                 Product Designer • UX/UI &amp; React
               </span>
-              <span className="px-3 py-1.5 bg-white border border-[#D8E3DD] rounded-sm text-[#0A7B64] font-semibold">
+              <span className="px-3 py-1.5 bg-[#121A17] border border-[#24302B] rounded-sm text-[#3DDBB0] font-semibold">
                 Estudo Autoral (4 semanas)
               </span>
             </div>
@@ -112,19 +112,19 @@ export default function FrameInteractiveVideoCaseStudy({
 
           {/* Player Funcional */}
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#51635B]">
-              <strong className="font-mono uppercase text-[#0A7B64]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8C9C95]">
+              <strong className="font-mono uppercase text-[#3DDBB0]">
                 Simulador Interativo do Player FRAME
               </strong>
               <span>
-                Teste as 3 aulas, clique nos pontos da barra, abra a planta ou salve notas com <code className="px-1 bg-white border border-[#D8E3DD]">B</code>.
+                Teste as 3 aulas, clique nos pontos da barra, abra a planta ou salve notas com <code className="px-1 bg-[#121A17] border border-[#24302B]">B</code>.
               </span>
             </div>
             <FramePlayerShowcase />
           </div>
 
-          <div className="p-3.5 rounded-sm bg-white border border-[#D8E3DD] border-l-4 border-l-[#0A7B64] flex items-center gap-3 text-xs text-[#2B3933]">
-            <ShieldCheck className="w-4 h-4 text-[#0A7B64] shrink-0" />
+          <div className="p-3.5 rounded-sm bg-[#121A17] border border-[#24302B] border-l-4 border-l-[#2BB894] flex items-center gap-3 text-xs text-[#BCC8C2]">
+            <ShieldCheck className="w-4 h-4 text-[#3DDBB0] shrink-0" />
             <p>
               <strong>Nota:</strong> Estudo autoral criado para demonstrar arquitetura de player, sincronia por minuto e prototipação em código.
             </p>
@@ -135,40 +135,40 @@ export default function FrameInteractiveVideoCaseStudy({
       <CaseQuickRead slug="frame-interactive-video" />
 
       {/* 02. Problema vs. Solução */}
-      <section id="problema" className="scroll-mt-28 py-14 border-b border-[#D8E3DD] bg-white">
+      <section id="problema" className="scroll-mt-28 py-14 border-b border-[#24302B] bg-[#121A17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
           <div className="max-w-2xl space-y-1.5">
-            <span className="text-xs font-mono text-[#0A7B64] font-bold uppercase tracking-wider block">
+            <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider block">
               02. O Problema &amp; A Solução
             </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111A16]">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F2F5F3]">
               Por que players comuns atrapalham quem estuda
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
-            <div className="p-6 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-[#D8E3DD] pb-2">
-                <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#FEF3C7] text-[#92400E] rounded-sm">
+            <div className="p-6 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-3">
+              <div className="flex items-center justify-between border-b border-[#24302B] pb-2">
+                <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#3A2A0A] text-[#FCD34D] rounded-sm">
                   ANTES (PLAYERS COMUNS)
                 </span>
-                <Layers className="w-4 h-4 text-[#92400E]" />
+                <Layers className="w-4 h-4 text-[#FCD34D]" />
               </div>
-              <ul className="space-y-2 text-[#2B3933]">
+              <ul className="space-y-2 text-[#BCC8C2]">
                 <li>• Links e PDFs escondidos abaixo do vídeo.</li>
                 <li>• Barra de tempo lisa sem mostrar onde começa cada assunto.</li>
                 <li>• Precisar pausar a fala toda hora para ler ou anotar.</li>
               </ul>
             </div>
 
-            <div className="p-6 bg-white border-2 border-[#0A7B64] rounded-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-[#ECF3EF] pb-2">
-                <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#E3F3EE] text-[#0A7B64] rounded-sm">
+            <div className="p-6 bg-[#121A17] border-2 border-[#2BB894] rounded-sm space-y-3">
+              <div className="flex items-center justify-between border-b border-[#18211D] pb-2">
+                <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#0F2A22] text-[#3DDBB0] rounded-sm">
                   DEPOIS (FRAME)
                 </span>
-                <CheckCircle2 className="w-4 h-4 text-[#0A7B64]" />
+                <CheckCircle2 className="w-4 h-4 text-[#3DDBB0]" />
               </div>
-              <ul className="space-y-2 text-[#111A16]">
+              <ul className="space-y-2 text-[#F2F5F3]">
                 <li>• Painel ao lado do vídeo sincronizado ao segundo atual.</li>
                 <li>• Pontos clicáveis na barra com prévia do tema.</li>
                 <li>• Notas salvam o minuto sozinhas e baixam em `.md`.</li>
@@ -179,13 +179,13 @@ export default function FrameInteractiveVideoCaseStudy({
       </section>
 
       {/* 03. Principais Decisões de Design */}
-      <section id="decisoes" className="scroll-mt-28 py-14 border-b border-[#D8E3DD]">
+      <section id="decisoes" className="scroll-mt-28 py-14 border-b border-[#24302B]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
           <div className="max-w-2xl space-y-1.5">
-            <span className="text-xs font-mono text-[#0A7B64] font-bold uppercase tracking-wider block">
+            <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider block">
               03. Principais Decisões de Design
             </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111A16]">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F2F5F3]">
               Escolhas que guiam a experiência
             </h2>
           </div>
@@ -210,19 +210,19 @@ export default function FrameInteractiveVideoCaseStudy({
             ].map((dec) => (
               <div
                 key={dec.title}
-                className="p-5 bg-white border border-[#D8E3DD] rounded-sm space-y-2.5"
+                className="p-5 bg-[#121A17] border border-[#24302B] rounded-sm space-y-2.5"
               >
-                <h3 className="text-sm font-semibold text-[#111A16] border-b border-[#ECF3EF] pb-2">
+                <h3 className="text-sm font-semibold text-[#F2F5F3] border-b border-[#18211D] pb-2">
                   {dec.title}
                 </h3>
-                <p className="text-[#2B3933]">
-                  <strong className="text-[#92400E] font-mono uppercase text-[10px] block">
+                <p className="text-[#BCC8C2]">
+                  <strong className="text-[#FCD34D] font-mono uppercase text-[10px] block">
                     Problema:
                   </strong>
                   {dec.problem}
                 </p>
-                <p className="text-[#111A16] font-medium">
-                  <strong className="text-[#0A7B64] font-mono uppercase text-[10px] block">
+                <p className="text-[#F2F5F3] font-medium">
+                  <strong className="text-[#3DDBB0] font-mono uppercase text-[10px] block">
                     Solução:
                   </strong>
                   {dec.choice}
@@ -234,48 +234,48 @@ export default function FrameInteractiveVideoCaseStudy({
       </section>
 
       {/* 04. Como Medir & Aprendizados */}
-      <section id="resultados" className="scroll-mt-28 py-14 border-b border-[#D8E3DD] bg-white">
+      <section id="resultados" className="scroll-mt-28 py-14 border-b border-[#24302B] bg-[#121A17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
           <div className="max-w-2xl space-y-1.5">
-            <span className="text-xs font-mono text-[#0A7B64] font-bold uppercase tracking-wider block">
+            <span className="text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider block">
               04. Como Medir &amp; Aprendizados
             </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111A16]">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#F2F5F3]">
               Indicadores para validar em testes reais
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
-            <div className="p-5 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#0A7B64] font-bold">
+            <div className="p-5 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#3DDBB0] font-bold">
                 01 • Foco Contínuo
               </span>
-              <h3 className="text-sm font-semibold text-[#111A16]">
+              <h3 className="text-sm font-semibold text-[#F2F5F3]">
                 Consultas sem pausar
               </h3>
-              <p className="text-[#2B3933]">
+              <p className="text-[#BCC8C2]">
                 Quantas vezes o aluno abre a planta ou a fala sem parar o vídeo.
               </p>
             </div>
-            <div className="p-5 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#0A7B64] font-bold">
+            <div className="p-5 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#3DDBB0] font-bold">
                 02 • Revisão
               </span>
-              <h3 className="text-sm font-semibold text-[#111A16]">
+              <h3 className="text-sm font-semibold text-[#F2F5F3]">
                 Tempo até achar um trecho
               </h3>
-              <p className="text-[#2B3933]">
+              <p className="text-[#BCC8C2]">
                 Segundos gastos usando marcadores e busca na fala versus barra comum.
               </p>
             </div>
-            <div className="p-5 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#0A7B64] font-bold">
+            <div className="p-5 bg-[#0B100E] border border-[#24302B] rounded-sm space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[#3DDBB0] font-bold">
                 03 • Retenção
               </span>
-              <h3 className="text-sm font-semibold text-[#111A16]">
+              <h3 className="text-sm font-semibold text-[#F2F5F3]">
                 Notas baixadas
               </h3>
-              <p className="text-[#2B3933]">
+              <p className="text-[#BCC8C2]">
                 Aulas concluídas com anotações salvas e exportadas no final.
               </p>
             </div>
@@ -285,9 +285,9 @@ export default function FrameInteractiveVideoCaseStudy({
             {caseStudy.learnings.map((learning, idx) => (
               <div
                 key={idx}
-                className="p-4 bg-[#E3F3EE]/45 border border-[#0A7B64]/25 rounded-sm flex items-start gap-2.5 text-[#111A16]"
+                className="p-4 bg-[#0F2A22]/45 border border-[#2BB894]/25 rounded-sm flex items-start gap-2.5 text-[#F2F5F3]"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#0A7B64] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#3DDBB0] shrink-0 mt-0.5" />
                 <span>{learning}</span>
               </div>
             ))}

@@ -24,28 +24,28 @@ export default function SectionHeading({
       <div className="max-w-3xl space-y-4">
         <p
           className={`flex items-center gap-3 text-sm font-medium ${
-            dark ? "text-[#5EE0BF]" : "text-[#0A7B64]"
+            dark ? "text-[#5EE0BF]" : "text-[#3DDBB0]"
           }`}
         >
           {index && (
             <span
-              className={`font-mono text-xs tabular-nums ${dark ? "text-white/50" : "text-[#51635B]"}`}
+              className={`font-mono text-xs tabular-nums ${dark ? "text-white/50" : "text-[#8C9C95]"}`}
             >
               {index}
             </span>
           )}
-          <span className={`h-px w-8 ${dark ? "bg-white/30" : "bg-[#BDCDC4]"}`} aria-hidden />
+          <span className={`h-px w-8 ${dark ? "bg-white/30" : "bg-[#3A4A43]"}`} aria-hidden />
           {eyebrow}
         </p>
         <h2
           className={`text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl ${
-            dark ? "text-white" : "text-[#111A16]"
+            dark ? "text-white" : "text-[#F2F5F3]"
           }`}
         >
           {title}
         </h2>
         {description && (
-          <p className={`text-base leading-relaxed sm:text-lg ${dark ? "text-white/70" : "text-[#2B3933]"}`}>
+          <p className={`text-base leading-relaxed sm:text-lg ${dark ? "text-white/70" : "text-[#BCC8C2]"}`}>
             {description}
           </p>
         )}

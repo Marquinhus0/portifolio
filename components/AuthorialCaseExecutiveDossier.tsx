@@ -565,34 +565,34 @@ export default function AuthorialCaseExecutiveDossier({
           ? "Executive Product Design Summary"
           : "Resumo do Projeto de Product Design"
       }
-      className="bg-[#F6F9F7] text-[#111A16] border-b-2 border-[#0A7B64] font-sans antialiased"
+      className="bg-[#0B100E] text-[#F2F5F3] border-b-2 border-[#2BB894] font-sans antialiased"
     >
       {/* Top Editorial Breadcrumb */}
-      <div className="border-b border-[#D8E3DD] bg-white">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 h-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#51635B]">
+      <div className="border-b border-[#24302B] bg-[#121A17]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 h-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#8C9C95]">
           <Link
             href="/#projetos"
-            className="inline-flex items-center gap-2 text-[#2B3933] hover:text-[#0A7B64] font-medium transition-colors"
+            className="inline-flex items-center gap-2 text-[#BCC8C2] hover:text-[#3DDBB0] font-medium transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{isEn ? "Back to projects" : "Voltar para projetos"}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest bg-[#E3F3EE] text-[#0A7B64] border border-[#0A7B64]/30 font-semibold rounded-sm">
+            <span className="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-widest bg-[#0F2A22] text-[#3DDBB0] border border-[#2BB894]/30 font-semibold rounded-sm">
               {isEn
                 ? "INDEPENDENT STUDY • DEMO DATA"
                 : "ESTUDO AUTORAL • DADOS FICTÍCIOS"}
             </span>
             <Link
               href={`/work/${prevCase.slug}`}
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] text-[#2B3933] rounded-sm"
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
             >
               <span>← [{prevCase.number}]</span>
             </Link>
             <Link
               href={`/work/${nextCase.slug}`}
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-[#F6F9F7] border border-[#D8E3DD] hover:border-[#0A7B64] text-[#2B3933] rounded-sm"
+              className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-[#0B100E] border border-[#24302B] hover:border-[#2BB894] text-[#BCC8C2] rounded-sm"
             >
               <span>[{nextCase.number}] →</span>
             </Link>
@@ -603,25 +603,25 @@ export default function AuthorialCaseExecutiveDossier({
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-14 space-y-12">
         {/* Title & Executive Overview */}
         <div className="space-y-4 max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#E3F3EE] border border-[#0A7B64]/25 text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#0F2A22] border border-[#2BB894]/25 text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{data.badge}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111A16] leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F2F5F3] leading-[1.1]">
             {data.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#2B3933] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#BCC8C2] leading-relaxed">
             {data.subtitle}
           </p>
         </div>
 
         {/* Authorial Transparency Notice */}
-        <div className="p-4 sm:p-5 rounded-sm bg-white border border-[#D8E3DD] border-l-4 border-l-[#0A7B64] flex items-start gap-3 text-xs text-[#2B3933] shadow-2xs">
-          <ShieldCheck className="w-5 h-5 text-[#0A7B64] shrink-0 mt-0.5" />
+        <div className="p-4 sm:p-5 rounded-sm bg-[#121A17] border border-[#24302B] border-l-4 border-l-[#2BB894] flex items-start gap-3 text-xs text-[#BCC8C2] shadow-2xs">
+          <ShieldCheck className="w-5 h-5 text-[#3DDBB0] shrink-0 mt-0.5" />
           <div className="space-y-1 leading-relaxed">
-            <strong className="font-mono uppercase tracking-wider text-[#111A16] block">
+            <strong className="font-mono uppercase tracking-wider text-[#F2F5F3] block">
               {isEn
                 ? "Project Note: Independent Product Design Study"
                 : "Sobre este Projeto: Estudo Autoral de Product Design"}
@@ -636,28 +636,28 @@ export default function AuthorialCaseExecutiveDossier({
 
         {/* Context & My Role Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 p-6 bg-white border border-[#D8E3DD] rounded-sm space-y-4 shadow-2xs">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-bold block">
+          <div className="lg:col-span-6 p-6 bg-[#121A17] border border-[#24302B] rounded-sm space-y-4 shadow-2xs">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#3DDBB0] font-bold block">
               {isEn ? "01. Overview & Business Context" : "01. Visão Geral & Contexto"}
             </span>
-            <p className="text-xs sm:text-sm text-[#111A16] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F2F5F3] leading-relaxed">
               {data.overview}
             </p>
-            <p className="text-xs sm:text-sm text-[#2B3933] leading-relaxed pt-2 border-t border-[#ECF3EF]">
+            <p className="text-xs sm:text-sm text-[#BCC8C2] leading-relaxed pt-2 border-t border-[#18211D]">
               {data.businessContext}
             </p>
           </div>
 
-          <div className="lg:col-span-6 p-6 bg-white border border-[#D8E3DD] rounded-sm space-y-4 shadow-2xs">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-bold block">
+          <div className="lg:col-span-6 p-6 bg-[#121A17] border border-[#24302B] rounded-sm space-y-4 shadow-2xs">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#3DDBB0] font-bold block">
               {isEn
                 ? "02. My Role & What I Built"
                 : "02. Meu Papel & Entregas"}
             </span>
-            <ul className="space-y-2 text-xs sm:text-sm text-[#2B3933]">
+            <ul className="space-y-2 text-xs sm:text-sm text-[#BCC8C2]">
               {data.roleResponsibilities.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0A7B64] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#3DDBB0] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -667,18 +667,18 @@ export default function AuthorialCaseExecutiveDossier({
 
         {/* As-Is vs To-Be Workflow Comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="p-6 bg-white border border-[#D8E3DD] rounded-sm space-y-3">
-            <div className="flex items-center justify-between border-b border-[#ECF3EF] pb-2.5">
-              <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#FEF3C7] text-[#92400E] rounded-sm">
+          <div className="p-6 bg-[#121A17] border border-[#24302B] rounded-sm space-y-3">
+            <div className="flex items-center justify-between border-b border-[#18211D] pb-2.5">
+              <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#3A2A0A] text-[#FCD34D] rounded-sm">
                 {isEn ? "BEFORE (COMMON FRICTION)" : "COMO COSTUMA SER (PROBLEMA)"}
               </span>
-              <Layers className="w-4 h-4 text-[#92400E]" />
+              <Layers className="w-4 h-4 text-[#FCD34D]" />
             </div>
-            <div className="space-y-2 text-xs text-[#2B3933]">
+            <div className="space-y-2 text-xs text-[#BCC8C2]">
               {data.asIsSteps.map((s) => (
                 <div
                   key={s}
-                  className="p-3 bg-[#F6F9F7] border border-[#D8E3DD] rounded-sm"
+                  className="p-3 bg-[#0B100E] border border-[#24302B] rounded-sm"
                 >
                   {s}
                 </div>
@@ -686,20 +686,20 @@ export default function AuthorialCaseExecutiveDossier({
             </div>
           </div>
 
-          <div className="p-6 bg-white border-2 border-[#0A7B64] rounded-sm space-y-3 shadow-2xs">
-            <div className="flex items-center justify-between border-b border-[#ECF3EF] pb-2.5">
-              <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#E3F3EE] text-[#0A7B64] rounded-sm">
+          <div className="p-6 bg-[#121A17] border-2 border-[#2BB894] rounded-sm space-y-3 shadow-2xs">
+            <div className="flex items-center justify-between border-b border-[#18211D] pb-2.5">
+              <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-[#0F2A22] text-[#3DDBB0] rounded-sm">
                 {isEn
                   ? "PROPOSED FLOW (SOLUTION)"
                   : "COMO FICOU (SOLUÇÃO PROPOSTA)"}
               </span>
-              <GitBranch className="w-4 h-4 text-[#0A7B64]" />
+              <GitBranch className="w-4 h-4 text-[#3DDBB0]" />
             </div>
-            <div className="space-y-2 text-xs text-[#111A16] font-medium">
+            <div className="space-y-2 text-xs text-[#F2F5F3] font-medium">
               {data.toBeSteps.map((s) => (
                 <div
                   key={s}
-                  className="p-3 bg-[#E3F3EE]/50 border border-[#0A7B64]/30 rounded-sm"
+                  className="p-3 bg-[#0F2A22]/50 border border-[#2BB894]/30 rounded-sm"
                 >
                   {s}
                 </div>
@@ -710,7 +710,7 @@ export default function AuthorialCaseExecutiveDossier({
 
         {/* Key Design Decisions & Trade-offs */}
         <div className="space-y-4">
-          <span className="text-xs font-mono uppercase tracking-wider text-[#0A7B64] font-bold block">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#3DDBB0] font-bold block">
             {isEn
               ? "03. Key Design Decisions & Trade-offs"
               : "03. Principais Decisões de Design"}
@@ -720,32 +720,32 @@ export default function AuthorialCaseExecutiveDossier({
             {data.decisions.map((dec) => (
               <div
                 key={dec.title}
-                className="p-5 bg-white border border-[#D8E3DD] rounded-sm flex flex-col justify-between space-y-3 shadow-2xs text-xs"
+                className="p-5 bg-[#121A17] border border-[#24302B] rounded-sm flex flex-col justify-between space-y-3 shadow-2xs text-xs"
               >
                 <div className="space-y-2.5">
-                  <h2 className="text-sm font-semibold text-[#111A16] border-b border-[#ECF3EF] pb-2">
+                  <h2 className="text-sm font-semibold text-[#F2F5F3] border-b border-[#18211D] pb-2">
                     {dec.title}
                   </h2>
-                  <p className="text-[#2B3933]">
-                    <strong className="text-[#92400E] font-mono uppercase text-[10px] block">
+                  <p className="text-[#BCC8C2]">
+                    <strong className="text-[#FCD34D] font-mono uppercase text-[10px] block">
                       {isEn ? "Problem:" : "Problema:"}
                     </strong>
                     {dec.problem}
                   </p>
-                  <p className="text-[#2B3933]">
-                    <strong className="text-[#51635B] font-mono uppercase text-[10px] block">
+                  <p className="text-[#BCC8C2]">
+                    <strong className="text-[#8C9C95] font-mono uppercase text-[10px] block">
                       {isEn ? "Options Considered:" : "O que avaliei:"}
                     </strong>
                     {dec.alternatives}
                   </p>
-                  <p className="text-[#111A16] font-medium">
-                    <strong className="text-[#0A7B64] font-mono uppercase text-[10px] block">
+                  <p className="text-[#F2F5F3] font-medium">
+                    <strong className="text-[#3DDBB0] font-mono uppercase text-[10px] block">
                       {isEn ? "Choice Made:" : "Escolha feita:"}
                     </strong>
                     {dec.decision}
                   </p>
                 </div>
-                <div className="pt-2.5 border-t border-[#ECF3EF] text-[11px] font-mono text-[#0A7B64]">
+                <div className="pt-2.5 border-t border-[#18211D] text-[11px] font-mono text-[#3DDBB0]">
                   {dec.outcome}
                 </div>
               </div>
@@ -754,9 +754,9 @@ export default function AuthorialCaseExecutiveDossier({
         </div>
 
         {/* Functional Validation & QA Criteria + Jump to Interactive Prototype */}
-        <div className="p-6 bg-white border border-[#D8E3DD] rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="p-6 bg-[#121A17] border border-[#24302B] rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#0A7B64] font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#3DDBB0] font-bold uppercase tracking-wider">
               <ClipboardCheck className="w-4 h-4" />
               <span>
                 {isEn
@@ -764,7 +764,7 @@ export default function AuthorialCaseExecutiveDossier({
                   : "04. Regras Testadas no Protótipo (QA)"}
               </span>
             </div>
-            <ul className="space-y-1.5 text-xs text-[#2B3933]">
+            <ul className="space-y-1.5 text-xs text-[#BCC8C2]">
               {data.qaCriteria.map((qc) => (
                 <li key={qc}>• {qc}</li>
               ))}
@@ -773,7 +773,7 @@ export default function AuthorialCaseExecutiveDossier({
 
           <a
             href="#workspace"
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A7B64] hover:bg-[#086350] text-white text-xs font-mono font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0 self-start lg:self-center"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[#0E8F73] hover:bg-[#10A383] text-white text-xs font-mono font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0 self-start lg:self-center"
           >
             <span>
               {isEn

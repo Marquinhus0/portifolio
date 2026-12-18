@@ -8,7 +8,7 @@
 
 ## 1. Princípios e Sistema Visual
 
-- **Direção Visual**: Estritamente em preto, branco e tons de cinza (`#000000` a `#FFFFFF`).
+- **Direção Visual**: tema escuro (fundo `#0B100E`, superfícies `#121A17`, bordas `#24302B`) com verde-água `#3DDBB0` como destaque. Os mockups de produto mantêm as cores originais de cada case.
 - **Estética**: Swiss Design editorial, minimalista, refinada, com grid rigoroso e foco absoluto em tipografia e hierarquia de informação.
 - **Tipografia**: Inter & Geist com forte contraste de escala (Display, H1, H2, H3, Body e Metadata Monospaced).
 - **Sem Falsos Dados**: Nenhum dado, métrica ou cliente fictício foi inventado. Toda a estrutura e layout estão prontos com placeholders arquiteturais.

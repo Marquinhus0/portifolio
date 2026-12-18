@@ -61,20 +61,20 @@ export default function WorkPageClient() {
   const otherCases = filteredCases.filter((c) => !B2B_SLUGS.has(c.slug));
 
   return (
-    <div className="min-h-screen bg-[#F6F9F7] py-16 text-[#111A16] md:py-24">
+    <div className="min-h-screen bg-[#0B100E] py-16 text-[#F2F5F3] md:py-24">
       <div className="mx-auto max-w-7xl space-y-12 px-6 sm:px-8">
         <header className="max-w-3xl space-y-5">
-          <p className="flex items-center gap-3 text-sm font-medium text-[#0A7B64]">
-            <span className="h-px w-8 bg-[#BDCDC4]" aria-hidden />
+          <p className="flex items-center gap-3 text-sm font-medium text-[#3DDBB0]">
+            <span className="h-px w-8 bg-[#3A4A43]" aria-hidden />
             {isEn ? "Projects" : "Projetos"}
           </p>
           <h1 className="text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
             {t.title}
           </h1>
-          <p className="text-lg leading-relaxed text-[#2B3933]">{t.subtitle}</p>
+          <p className="text-lg leading-relaxed text-[#BCC8C2]">{t.subtitle}</p>
         </header>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[#D8E3DD] py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[#24302B] py-4">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.filterLabel}>
             {filters.map((f) => (
               <button
@@ -84,18 +84,18 @@ export default function WorkPageClient() {
                 onClick={() => setSelectedFilter(f.key)}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   selectedFilter === f.key
-                    ? "bg-[#111A16] text-white"
-                    : "bg-white text-[#2B3933] ring-1 ring-inset ring-[#D8E3DD] hover:ring-[#111A16]"
+                    ? "bg-[#0E8F73] text-white"
+                    : "bg-[#121A17] text-[#BCC8C2] ring-1 ring-inset ring-[#24302B] hover:ring-[#F2F5F3]"
                 }`}
               >
                 {f.label}
-                <span className={`text-xs tabular-nums ${selectedFilter === f.key ? "text-white/60" : "text-[#51635B]"}`}>
+                <span className={`text-xs tabular-nums ${selectedFilter === f.key ? "text-white/60" : "text-[#8C9C95]"}`}>
                   {f.count}
                 </span>
               </button>
             ))}
           </div>
-          <span className="text-sm text-[#51635B]" aria-live="polite">
+          <span className="text-sm text-[#8C9C95]" aria-live="polite">
             {t.showing(filteredCases.length, casesData.length)}
           </span>
         </div>
@@ -111,7 +111,7 @@ export default function WorkPageClient() {
         {otherCases.length > 0 && (
           <div className="space-y-6">
             {featureCases.length > 0 && (
-              <h2 className="border-t border-[#D8E3DD] pt-10 text-2xl font-semibold tracking-tight">
+              <h2 className="border-t border-[#24302B] pt-10 text-2xl font-semibold tracking-tight">
                 {isEn ? "Explorations" : "Explorações"}
               </h2>
             )}
@@ -123,12 +123,12 @@ export default function WorkPageClient() {
           </div>
         )}
 
-        <section className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-white p-8 ring-1 ring-[#D8E3DD] lg:flex-row lg:items-center">
+        <section className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#121A17] p-8 ring-1 ring-[#24302B] lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl font-semibold tracking-tight">
               {isEn ? "Want to see how I make decisions?" : "Quer ver como eu tomo decisões?"}
             </h2>
-            <p className="text-[#2B3933]">
+            <p className="text-[#BCC8C2]">
               {isEn
                 ? "The UX Decision Lab walks through diagnosis, prioritization, trade-offs and acceptance criteria in B2B scenarios."
                 : "O UX Decision Lab passa por diagnóstico, priorização, trade-offs e critérios de aceite em cenários B2B."}
@@ -137,14 +137,14 @@ export default function WorkPageClient() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/decision-lab"
-              className="inline-flex items-center gap-2 rounded-full bg-[#111A16] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0A7B64]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0E8F73] px-5 py-3 text-sm font-semibold text-white hover:bg-[#10A383]"
             >
               {isEn ? "Open Decision Lab" : "Abrir Decision Lab"}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/resume"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-inset ring-[#D8E3DD] hover:ring-[#111A16]"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-inset ring-[#24302B] hover:ring-[#F2F5F3]"
             >
               {isEn ? "Resume" : "Currículo"}
             </Link>

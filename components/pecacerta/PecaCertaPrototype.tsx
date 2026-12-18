@@ -227,7 +227,7 @@ export default function PecaCertaPrototype({
       {/* Controles e notas */}
       <div className="space-y-6 lg:col-span-5 lg:pt-6">
         <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#51635B]">{labels.scenariosLabel}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C9C95]">{labels.scenariosLabel}</p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={labels.scenariosLabel}>
             {SCENARIOS.map((s) => (
               <button
@@ -238,8 +238,8 @@ export default function PecaCertaPrototype({
                 onClick={() => reset(s.id)}
                 className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                   scenario === s.id
-                    ? "bg-[#111A16] text-white"
-                    : "bg-white text-[#2B3933] ring-1 ring-inset ring-[#D8E3DD] hover:ring-[#111A16]"
+                    ? "bg-[#0E8F73] text-white"
+                    : "bg-[#121A17] text-[#BCC8C2] ring-1 ring-inset ring-[#24302B] hover:ring-[#F2F5F3]"
                 }`}
               >
                 {s[locale]}
@@ -248,20 +248,20 @@ export default function PecaCertaPrototype({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-6 ring-1 ring-[#D8E3DD]" aria-live="polite">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#E8590C]">{labels.whyLabel}</p>
-          <h4 className="mt-2 text-lg font-semibold tracking-tight text-[#111A16]">{note.title}</h4>
-          <p className="mt-2 text-sm leading-relaxed text-[#2B3933]">{note.body}</p>
+        <div className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B]" aria-live="polite">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#FB923C]">{labels.whyLabel}</p>
+          <h4 className="mt-2 text-lg font-semibold tracking-tight text-[#F2F5F3]">{note.title}</h4>
+          <p className="mt-2 text-sm leading-relaxed text-[#BCC8C2]">{note.body}</p>
         </div>
 
-        <ol className="flex flex-wrap gap-1.5 text-xs text-[#51635B]">
+        <ol className="flex flex-wrap gap-1.5 text-xs text-[#8C9C95]">
           {(["home", "vehicle", "results", "cart", "tracking"] as Screen[]).map((s, i) => {
             const order = ["home", "notFound", "vehicle", "results", "cart", "queued", "tracking"];
             const done = order.indexOf(screen) >= order.indexOf(s);
             return (
               <li
                 key={s}
-                className={`rounded-full px-2.5 py-1 tabular-nums ${done ? "bg-[#FFE8D9] text-[#B23F05]" : "bg-[#ECF3EF]"}`}
+                className={`rounded-full px-2.5 py-1 tabular-nums ${done ? "bg-[#3A1F10] text-[#FDBA74]" : "bg-[#18211D]"}`}
               >
                 {i + 1}. {STEP_LABELS[locale][s]}
               </li>
@@ -269,12 +269,12 @@ export default function PecaCertaPrototype({
           })}
         </ol>
 
-        <div className="flex items-center justify-between gap-4 text-xs text-[#51635B]">
+        <div className="flex items-center justify-between gap-4 text-xs text-[#8C9C95]">
           <span>{labels.uiNote}</span>
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#0A7B64] hover:text-[#086350]"
+            className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {labels.resetLabel}

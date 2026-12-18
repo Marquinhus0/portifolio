@@ -26,7 +26,7 @@ export default function HomeJourney() {
       ];
 
   return (
-    <section id="sobre" className="scroll-mt-20 border-b border-[#D8E3DD] bg-[#F6F9F7] py-20 md:py-28">
+    <section id="sobre" className="scroll-mt-20 border-b border-[#24302B] bg-[#0B100E] py-20 md:py-28">
       <div id="experiencia" className="mx-auto max-w-7xl scroll-mt-20 space-y-14 px-6 sm:px-8">
         <SectionHeading
           index="03"
@@ -46,7 +46,7 @@ export default function HomeJourney() {
           action={
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A7B64] hover:text-[#086350]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
             >
               {isEn ? "Full story" : "História completa"}
               <ArrowRight className="h-4 w-4" />
@@ -61,22 +61,22 @@ export default function HomeJourney() {
                 <div className="flex flex-col items-center">
                   <span
                     className={`mt-1.5 h-3 w-3 rounded-full ring-4 ${
-                      i === 0 ? "bg-[#0A7B64] ring-[#E3F3EE]" : "bg-[#BDCDC4] ring-[#F6F9F7]"
+                      i === 0 ? "bg-[#0E8F73] ring-[#0F2A22]" : "bg-[#3A4A43] ring-[#0B100E]"
                     }`}
                   />
-                  {i < experience.length - 1 && <span className="mt-2 w-px flex-1 bg-[#D8E3DD]" />}
+                  {i < experience.length - 1 && <span className="mt-2 w-px flex-1 bg-[#24302B]" />}
                 </div>
                 <div className="space-y-2">
-                  <p className="text-xs font-medium tabular-nums text-[#51635B]">
+                  <p className="text-xs font-medium tabular-nums text-[#8C9C95]">
                     {item.period} · {item.company}
                   </p>
-                  <h3 className="text-xl font-semibold tracking-tight text-[#111A16]">{item.role}</h3>
-                  <p className="max-w-xl text-sm leading-relaxed text-[#2B3933]">{item.description}</p>
+                  <h3 className="text-xl font-semibold tracking-tight text-[#F2F5F3]">{item.role}</h3>
+                  <p className="max-w-xl text-sm leading-relaxed text-[#BCC8C2]">{item.description}</p>
                   {item.impacts.length > 0 && i < 2 && (
                     <ul className="space-y-1 pt-1">
                       {item.impacts.slice(0, 2).map((impact) => (
-                        <li key={impact} className="flex gap-2 text-sm text-[#111A16]">
-                          <span className="text-[#0A7B64]">✓</span>
+                        <li key={impact} className="flex gap-2 text-sm text-[#F2F5F3]">
+                          <span className="text-[#3DDBB0]">✓</span>
                           <span>{impact}</span>
                         </li>
                       ))}
@@ -88,19 +88,19 @@ export default function HomeJourney() {
           </ol>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-white p-7 ring-1 ring-[#D8E3DD] sm:p-8">
-              <h3 className="text-lg font-semibold tracking-tight text-[#111A16]">
+            <div className="rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B] sm:p-8">
+              <h3 className="text-lg font-semibold tracking-tight text-[#F2F5F3]">
                 {isEn ? "Toolkit" : "Caixa de ferramentas"}
               </h3>
               <div className="mt-6 space-y-6">
                 {toolkit.map((group) => (
                   <div key={group.area} className="space-y-2.5">
-                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#51635B]">{group.area}</p>
+                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#8C9C95]">{group.area}</p>
                     <ul className="flex flex-wrap gap-1.5">
                       {group.items.map((skill) => (
                         <li
                           key={skill}
-                          className="rounded-full bg-[#F6F9F7] px-3 py-1 text-sm text-[#111A16] ring-1 ring-inset ring-[#E2EBE6]"
+                          className="rounded-full bg-[#0B100E] px-3 py-1 text-sm text-[#F2F5F3] ring-1 ring-inset ring-[#1E2925]"
                         >
                           {skill}
                         </li>
@@ -111,7 +111,7 @@ export default function HomeJourney() {
               </div>
               <Link
                 href="/resume"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#0A7B64] hover:text-[#086350]"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
               >
                 {isEn ? "See full resume" : "Ver currículo completo"}
                 <ArrowRight className="h-4 w-4" />

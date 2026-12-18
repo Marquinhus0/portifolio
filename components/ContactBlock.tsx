@@ -23,11 +23,11 @@ export default function ContactBlock() {
   };
 
   return (
-    <section id="contato" className="scroll-mt-20 bg-[#F6F9F7] px-4 py-16 sm:px-6 md:py-24">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#0E1613] px-6 py-14 sm:px-12 md:py-20">
+    <section id="contato" className="scroll-mt-20 bg-[#0B100E] px-4 py-16 sm:px-6 md:py-24">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#121A17] ring-1 ring-[#24302B] px-6 py-14 sm:px-12 md:py-20">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#0A7B64]/40 blur-3xl"
+          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#0E8F73]/40 blur-3xl"
         />
         <div
           aria-hidden
@@ -74,7 +74,7 @@ export default function ContactBlock() {
               href={`mailto:${email}?subject=${encodeURIComponent(
                 isEn ? "Product Designer opportunity — via portfolio" : "Oportunidade Product Designer — via portfólio"
               )}`}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#5EE0BF] px-5 py-4 text-sm font-semibold text-[#0E1613] transition-colors hover:bg-white"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#5EE0BF] px-5 py-4 text-sm font-semibold text-[#0E1613] transition-colors hover:bg-[#8AF0D4]"
             >
               {isEn ? "Send an email" : "Enviar e-mail"}
               <ArrowUpRight className="h-4 w-4" />

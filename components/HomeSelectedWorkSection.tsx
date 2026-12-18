@@ -25,7 +25,7 @@ export default function HomeSelectedWorkSection() {
   const explorations = casesData.filter((c) => !FEATURED_ORDER.includes(c.slug));
 
   return (
-    <section id="projetos" className="scroll-mt-20 border-b border-[#D8E3DD] bg-[#F6F9F7] py-20 md:py-28">
+    <section id="projetos" className="scroll-mt-20 border-b border-[#24302B] bg-[#0B100E] py-20 md:py-28">
       <div className="mx-auto max-w-7xl space-y-14 px-6 sm:px-8">
         <SectionHeading
           index="01"
@@ -39,7 +39,7 @@ export default function HomeSelectedWorkSection() {
           action={
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A7B64] hover:text-[#086350]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
             >
               {isEn ? "All projects" : "Todos os projetos"}
               <ArrowRight className="h-4 w-4" />
@@ -54,12 +54,12 @@ export default function HomeSelectedWorkSection() {
         </div>
 
         <div className="space-y-6 pt-6">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[#D8E3DD] pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[#24302B] pt-10">
             <div>
-              <h3 className="text-2xl font-semibold tracking-tight text-[#111A16]">
+              <h3 className="text-2xl font-semibold tracking-tight text-[#F2F5F3]">
                 {isEn ? "Explorations" : "Explorações"}
               </h3>
-              <p className="mt-1 text-sm text-[#51635B]">
+              <p className="mt-1 text-sm text-[#8C9C95]">
                 {isEn
                   ? "Shorter studies outside B2B, to practice interaction and mobile UI."
                   : "Estudos mais curtos fora do B2B, para praticar interação e UI mobile."}
@@ -76,7 +76,7 @@ export default function HomeSelectedWorkSection() {
 
             <Link
               href="/decision-lab"
-              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-[#111A16] p-6 text-white transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-[#0F2A22] p-6 text-white ring-1 ring-[#1F4A3D] transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
             >
               <div
                 aria-hidden

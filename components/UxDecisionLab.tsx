@@ -43,45 +43,45 @@ export default function UxDecisionLab() {
   const isLastStep = state.currentStepIndex === steps.length - 1;
 
   return (
-    <div className="min-h-screen bg-[#F6F9F7]">
+    <div className="min-h-screen bg-[#0B100E]">
       {/* Header Section (Editorial Light) */}
-      <section className="pt-14 pb-10 border-b border-[#D8E3DD] bg-white">
+      <section className="pt-14 pb-10 border-b border-[#24302B] bg-[#121A17]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono text-[#0A7B64] font-semibold uppercase tracking-widest flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+            <span className="text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-widest flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
               <span>{copy.eyebrow}</span>
             </span>
-            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#2B3933]">
-              <span className="px-2.5 py-0.5 border border-[#D8E3DD] bg-[#F6F9F7] rounded-sm font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#BCC8C2]">
+              <span className="px-2.5 py-0.5 border border-[#24302B] bg-[#0B100E] rounded-sm font-medium">
                 {isEn ? "Discovery & Prioritization" : "Discovery & Priorização"}
               </span>
-              <span className="px-2.5 py-0.5 border border-[#D8E3DD] bg-[#F6F9F7] rounded-sm font-medium">
+              <span className="px-2.5 py-0.5 border border-[#24302B] bg-[#0B100E] rounded-sm font-medium">
                 {isEn ? "Trade-off Matrix" : "Matriz de Trade-offs"}
               </span>
-              <span className="px-2.5 py-0.5 border border-[#D8E3DD] bg-[#F6F9F7] rounded-sm font-medium">
+              <span className="px-2.5 py-0.5 border border-[#24302B] bg-[#0B100E] rounded-sm font-medium">
                 {isEn ? "QA Acceptance Coverage" : "Critérios de Aceite QA"}
               </span>
             </div>
           </div>
 
           <div className="max-w-4xl space-y-3">
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111A16] leading-[1.08]">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F2F5F3] leading-[1.08]">
               {copy.pageTitle}
             </h1>
-            <p className="text-sm sm:text-lg text-[#2B3933] leading-relaxed max-w-3xl">
+            <p className="text-sm sm:text-lg text-[#BCC8C2] leading-relaxed max-w-3xl">
               {copy.pageSubtitle}
             </p>
           </div>
 
-          <p className="text-xs font-mono text-[#111A16] border-l-4 border-[#0A7B64] bg-[#E3F3EE]/60 pl-3.5 py-1.5 rounded-r-sm">
+          <p className="text-xs font-mono text-[#F2F5F3] border-l-4 border-[#2BB894] bg-[#0F2A22]/60 pl-3.5 py-1.5 rounded-r-sm">
             {copy.ndaNotice}
           </p>
         </div>
       </section>
 
       {/* Main 8-Step Interactive Simulator Workspace */}
-      <section className="py-10 md:py-14 border-b border-[#D8E3DD]">
+      <section className="py-10 md:py-14 border-b border-[#24302B]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-6">
           <LabStepperHeader
             locale={locale}
@@ -238,7 +238,7 @@ export default function UxDecisionLab() {
                   <button
                     type="button"
                     onClick={nextStep}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#13E1BC] text-[#080808] font-semibold hover:bg-white transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#13E1BC] text-[#080808] font-semibold hover:bg-[#121A17] transition-colors"
                   >
                     <span>
                       {state.currentStepIndex === steps.length - 2
