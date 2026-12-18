@@ -13,6 +13,7 @@ export function getSiteUrl(): string {
 }
 
 export const COVER_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "peca-certa-mobile-b2b": { width: 1600, height: 1000 },
   "pulse-social-network": { width: 1600, height: 1000 },
   "frame-interactive-video": { width: 1216, height: 760 },
   "flow-crm-b2b": { width: 1544, height: 965 },

@@ -8,7 +8,7 @@
 
 ## 1. Princípios e Sistema Visual
 
-- **Direção Visual**: Estritamente em preto, branco e tons de cinza (`#000000` a `#FFFFFF`).
+- **Direção Visual**: tema escuro (fundo `#0B100E`, superfícies `#121A17`, bordas `#24302B`) com verde-água `#3DDBB0` como destaque. Os mockups de produto mantêm as cores originais de cada case.
 - **Estética**: Swiss Design editorial, minimalista, refinada, com grid rigoroso e foco absoluto em tipografia e hierarquia de informação.
 - **Tipografia**: Inter & Geist com forte contraste de escala (Display, H1, H2, H3, Body e Metadata Monospaced).
 - **Sem Falsos Dados**: Nenhum dado, métrica ou cliente fictício foi inventado. Toda a estrutura e layout estão prontos com placeholders arquiteturais.
@@ -60,7 +60,21 @@ Port/
 
 ---
 
-## 3. Como Adicionar ou Atualizar Cases
+## 3. Cases
+
+| # | Case | Tipo |
+|---|------|------|
+| 01 | ALFA ERP | Case real (NDA) |
+| 02 | Peça Certa: pedido de autopeças pela placa (mobile B2B) | Estudo autoral |
+| 03 | SupplyHub: cotações e compras B2B | Estudo autoral |
+| 04 | Flow CRM: funil de vendas B2B | Estudo autoral |
+| 05 | Frame: player de aulas | Exploração |
+| 06 | Pulse: comunidades mobile | Exploração |
+
+O resumo bilíngue exibido nos cards (Home e /work) fica em [`data/caseCards.ts`](./data/caseCards.ts).
+O conteúdo do Peça Certa fica em [`data/pecaCerta.ts`](./data/pecaCerta.ts).
+
+## 3.1 Como Adicionar ou Atualizar Cases
 
 Todo o conteúdo dos cases está **100% desacoplado da camada visual**.
 

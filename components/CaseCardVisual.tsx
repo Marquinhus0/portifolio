@@ -18,25 +18,29 @@ const CASE_COVERS: Record<
     accentHex: string;
   }
 > = {
+  "peca-certa-mobile-b2b": {
+    src: "/cases/peca-certa-cover.jpg",
+    accentHex: "#E8590C",
+  },
   "pulse-social-network": {
-    src: "/cases/pulse-cover.jpg",
-    accentHex: "#ffffff",
+    src: "/cases/pulse-dark-cover.jpg",
+    accentHex: "#8b7cf6",
   },
   "frame-interactive-video": {
-    src: "/cases/frame-cover.jpg",
+    src: "/cases/frame-studio-cover.jpg",
     accentHex: "#ff5352",
   },
   "flow-crm-b2b": {
-    src: "/cases/flow-crm-cover.jpg",
-    accentHex: "#1683E8",
+    src: "/cases/flow-crm-studio-cover.jpg",
+    accentHex: "#e8a317",
   },
   "supplyhub-procurement-b2b": {
     src: "/cases/supplyhub-cover.jpg",
     accentHex: "#16845a",
   },
   "erp-enterprise-redesign": {
-    src: "/cases/erp-enterprise-cover.jpg",
-    accentHex: "#13E1BC",
+    src: "/cases/erp-alfa-cover.jpg",
+    accentHex: "#4c8dff",
   },
 };
 

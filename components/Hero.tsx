@@ -1,15 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Briefcase,
-  CheckCircle2,
-  Compass,
-  Layers,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Hero() {
@@ -18,213 +10,109 @@ export default function Hero() {
 
   const copy = isEn
     ? {
-        positioning:
-          "Product Designer | Discovery & Product Strategy | UX/UI | ERP & SaaS B2B",
-        name: "Marcus Ritta",
-        roleTitle: "Product Designer",
-        headline:
-          "Making dense ERP and B2B workflows clear to operate.",
+        status: "Open to Mid-level Product Designer roles · Remote / Hybrid",
+        kicker: "Marcus Ritta — Product Designer",
+        headlineStart: "I make ERP and B2B software",
+        headlineEmphasis: "easy to operate",
+        headlineEnd: "every day.",
         description:
-          "I design ERP, B2B SaaS, and business software, aligning user research, business rules, and engineering so daily operations run with less friction.",
-        ctaProjects: "Explore projects",
-        ctaTrajectory: "See my journey",
-        ctaResume: "View resume",
-        dossierHeader: "Real Product Experience",
-        dossierLocation: "Brazil • Remote / Hybrid",
-        alfaRole: "ALFA Software • Auto Parts ERP (2020 - Present)",
-        alfaSummary:
-          "Product Designer since 2023 and former Business Analyst (2020 to 2023), having participated in 15+ ERP implementations directly with clients.",
-        highlights: [
-          "Discovery and user research based on real day-to-day operations",
-          "Clear workflows, interfaces, and Design System built in Figma",
-          "Close collaboration with developers (Front-End & APIs) and quality testing (QA)",
-        ],
-        bridgePillars: [
-          "Product Discovery",
-          "Business Analysis",
-          "UX Research",
-          "Information Architecture",
-          "UX/UI Design",
-          "ERP & B2B",
-          "Design Systems",
-          "Front-End & APIs",
-          "QA & Testing",
+          "Before designing screens, I spent three years implementing ERP systems inside auto parts companies. Today I bring that field knowledge to discovery, Figma flows, Design Systems and QA with engineering.",
+        ctaProjects: "See selected work",
+        ctaResume: "Resume",
+        facts: [
+          { value: "2020", label: "at ALFA Software, auto parts ERP" },
+          { value: "15+", label: "ERP rollouts followed on site" },
+          { value: "2023", label: "from Business Analyst to Product Designer" },
+          { value: "6", label: "case studies: 1 real, 5 independent" },
         ],
       }
     : {
-        positioning:
-          "Product Designer | Discovery & Product Strategy | UX/UI | ERP & SaaS B2B",
-        name: "Marcus Ritta",
-        roleTitle: "Product Designer",
-        headline:
-          "Deixando sistemas de ERP e softwares B2B mais simples de usar no dia a dia.",
+        status: "Disponível para Product Designer Pleno · Remoto / Híbrido",
+        kicker: "Marcus Ritta — Product Designer",
+        headlineStart: "Deixo ERPs e softwares B2B",
+        headlineEmphasis: "simples de operar",
+        headlineEnd: "no dia a dia.",
         description:
-          "Desenho produtos digitais com foco em ERP, SaaS B2B e sistemas de gestão, juntando entendimento do negócio, rotina dos usuários e parceria técnica com engenharia.",
-        ctaProjects: "Explorar projetos",
-        ctaTrajectory: "Conhecer minha trajetória",
-        ctaResume: "Acessar currículo",
-        dossierHeader: "Experiência Real em Produto",
-        dossierLocation: "Brasil • Remoto / Híbrido",
-        alfaRole: "ALFA Software • ERP para Autopeças (2020 - Atual)",
-        alfaSummary:
-          "Product Designer desde 2023 e ex-Analista de Negócios (2020 a 2023), com participação em mais de 15 implantações de ERP direto nos clientes.",
-        highlights: [
-          "Pesquisa e entendimento do problema direto com quem usa o sistema",
-          "Fluxos claros, interfaces e Design System organizados no Figma",
-          "Parceria próxima com desenvolvedores (Front-End e APIs) e testes de qualidade (QA)",
-        ],
-        bridgePillars: [
-          "Product Discovery",
-          "Análise de Negócios",
-          "UX Research",
-          "Arquitetura da Informação",
-          "UX/UI Design",
-          "Sistemas ERP & B2B",
-          "Design Systems",
-          "Front-End & APIs",
-          "QA & Testes",
+          "Antes de desenhar telas, passei três anos implantando ERP dentro de empresas de autopeças. Hoje levo essa vivência de campo para discovery, fluxos no Figma, Design System e QA junto com a engenharia.",
+        ctaProjects: "Ver projetos",
+        ctaResume: "Currículo",
+        facts: [
+          { value: "2020", label: "na ALFA Software, ERP de autopeças" },
+          { value: "15+", label: "implantações de ERP acompanhadas" },
+          { value: "2023", label: "de Analista de Negócios a Product Designer" },
+          { value: "6", label: "cases: 1 real e 5 estudos autorais" },
         ],
       };
 
   return (
-    <section className="relative pt-12 pb-16 md:pt-20 md:pb-24 border-b border-[#D8E3DD] bg-[#F6F9F7] overflow-hidden">
-      <div className="absolute -top-24 right-0 w-[32rem] h-[32rem] bg-[#0A7B64]/[0.05] rounded-full blur-3xl pointer-events-none -z-10" />
+    <section className="relative overflow-hidden border-b border-[#24302B] bg-[#0B100E]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[#0E8F73]/[0.07] blur-3xl"
+      />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-        {/* Top Positioning Pill */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D8E3DD] pb-5">
-          <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-sm bg-[#E3F3EE] border border-[#0A7B64]/25 text-xs font-mono text-[#0A7B64] font-medium">
-            <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
-            <span>{copy.positioning}</span>
-          </div>
-          <span className="text-xs font-mono text-[#51635B]">
-            {copy.dossierLocation}
+      <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-16 sm:px-8 md:pb-20 md:pt-24">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#121A17] px-3 py-1.5 text-xs font-medium text-[#BCC8C2] ring-1 ring-inset ring-[#24302B]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0E8F73] opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0E8F73]" />
+            </span>
+            {copy.status}
           </span>
         </div>
 
-        {/* Main 12-Col Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-2">
-              <p className="text-xs sm:text-sm font-mono uppercase tracking-widest text-[#0A7B64] font-semibold">
-                {copy.name} | {copy.roleTitle}
-              </p>
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-tight text-[#111A16] leading-[1.08]">
-                {copy.headline}
-              </h1>
-            </div>
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-8">
+            <p className="text-sm font-medium text-[#8C9C95]">{copy.kicker}</p>
+            <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] text-[#F2F5F3] sm:text-6xl lg:text-[5.25rem]">
+              {copy.headlineStart}{" "}
+              <span className="relative whitespace-nowrap text-[#3DDBB0]">
+                {copy.headlineEmphasis}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 300 12"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1 left-0 h-3 w-full text-[#3DDBB0]/30"
+                >
+                  <path d="M2 9C60 3 140 2 298 7" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+                </svg>
+              </span>{" "}
+              {copy.headlineEnd}
+            </h1>
+          </div>
 
-            <p className="text-base sm:text-lg text-[#2B3933] font-normal leading-relaxed max-w-2xl">
-              {copy.description}
-            </p>
-
-            {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
-              <a
+          <div className="flex flex-col justify-end gap-8 lg:col-span-4">
+            <p className="text-base leading-relaxed text-[#BCC8C2] sm:text-lg">{copy.description}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
                 href="#projetos"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-5 py-3.5 bg-[#0A7B64] text-white font-semibold hover:bg-[#086350] transition-colors rounded-sm shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0E8F73] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#10A383]"
               >
-                <span>{copy.ctaProjects}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href="#experiencia"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-5 py-3.5 bg-white text-[#111A16] font-medium border border-[#BDCDC4] hover:border-[#0A7B64] hover:text-[#0A7B64] transition-colors rounded-sm"
-              >
-                <span>{copy.ctaTrajectory}</span>
-                <Compass className="w-3.5 h-3.5 text-[#0A7B64]" />
-              </a>
-
+                {copy.ctaProjects}
+                <ArrowDown className="h-4 w-4" />
+              </Link>
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider px-4 py-3.5 text-[#2B3933] hover:text-[#0A7B64] border border-transparent hover:border-[#D8E3DD] hover:bg-white transition-colors rounded-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-[#121A17] px-5 py-3 text-sm font-semibold text-[#F2F5F3] ring-1 ring-inset ring-[#24302B] transition-colors hover:ring-[#2BB894] hover:text-[#3DDBB0]"
               >
-                <span>{copy.ctaResume}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#0A7B64]" />
+                {copy.ctaResume}
+                <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
+        </div>
 
-          {/* Right Column (5 cols): Quick Summary Card */}
-          <div className="lg:col-span-5">
-            <div className="bg-white border border-[#D8E3DD] rounded-sm p-6 sm:p-7 shadow-[0_8px_30px_rgb(17,26,22,0.04)] space-y-5 relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-[#0A7B64]" />
-
-              <div className="flex items-center justify-between gap-2 border-b border-[#ECF3EF] pb-3.5 text-xs font-mono">
-                <span className="text-[#0A7B64] font-semibold uppercase tracking-wider flex items-center gap-2">
-                  <Briefcase className="w-3.5 h-3.5 shrink-0" />
-                  <span>{copy.dossierHeader}</span>
-                </span>
-                <span className="px-2 py-0.5 bg-[#ECF3EF] text-[#2B3933] rounded-sm text-[11px]">
-                  {isEn ? "15+ Rollouts" : "15+ Implantações"}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <h2 className="text-base sm:text-lg font-semibold text-[#111A16] tracking-tight">
-                  {copy.alfaRole}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#2B3933] leading-relaxed">
-                  {copy.alfaSummary}
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 pt-1 border-t border-[#ECF3EF]">
-                {copy.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-xs text-[#2B3933] leading-relaxed"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#0A7B64] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-3.5 border-t border-[#ECF3EF] flex items-center justify-between gap-3 text-xs font-mono">
-                <span className="inline-flex items-center gap-1.5 text-[#51635B]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#0A7B64]" />
-                  <span>
-                    {isEn
-                      ? "1 Real ERP Case + 4 Authorial Projects"
-                      : "1 Case Real ERP + 4 Projetos Autorais"}
-                  </span>
-                </span>
-                <Link
-                  href="/work/erp-enterprise-redesign"
-                  className="text-[#0A7B64] font-semibold hover:underline inline-flex items-center gap-1"
-                >
-                  <span>{isEn ? "See ALFA ERP" : "Ver ALFA ERP"}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#24302B] ring-1 ring-[#24302B] md:mt-20 lg:grid-cols-4">
+          {copy.facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col gap-1 bg-[#121A17] p-5 sm:p-6">
+              <dt className="order-2 text-sm leading-snug text-[#8C9C95]">{fact.label}</dt>
+              <dd className="order-1 text-3xl font-semibold tracking-tight text-[#F2F5F3] tabular-nums sm:text-4xl">
+                {fact.value}
+              </dd>
             </div>
-          </div>
-        </div>
-
-        {/* Specialties Strip */}
-        <div className="pt-6 border-t border-[#D8E3DD] flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {copy.bridgePillars.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 text-xs font-mono text-[#2B3933] bg-white border border-[#D8E3DD] rounded-sm"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <span className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono text-[#51635B]">
-            <Layers className="w-3.5 h-3.5 text-[#0A7B64]" />
-            <span>
-              {isEn
-                ? "Business + UX + Front-End + QA"
-                : "Negócios + UX + Front-End + QA"}
-            </span>
-          </span>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
