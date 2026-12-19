@@ -1,842 +1,617 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Clock,
-  ShieldCheck,
-  FileText,
-  FolderGit2,
-} from "lucide-react";
-import { CaseStudy } from "@/types";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check, Info, Minus, X } from "lucide-react";
+import type { CaseStudy } from "@/types";
+import { SUPPLY_CONTENT } from "@/data/supply";
+import { useLanguage } from "@/context/LanguageContext";
+import SupplyWorkspace from "./supply/SupplyWorkspace";
 import CaseFooterNav from "./CaseFooterNav";
-import SupplyHubWorkspace from "./SupplyHubWorkspace";
 
-interface SupplyHubCaseStudyProps {
-  caseStudy: CaseStudy;
-  nextCase: CaseStudy;
-  prevCase: CaseStudy;
+const ACCENT = "#2FB673";
+const ACCENT_SOFT = "#6FD9A2";
+const ON_ACCENT = "#04130B";
+
+function Section({
+  id,
+  eyebrow,
+  title,
+  intro,
+  children,
+  tone = "base",
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  children: ReactNode;
+  tone?: "base" | "raised" | "deep";
+}) {
+  const bg = tone === "raised" ? "bg-[#0F1513]" : tone === "deep" ? "bg-[#060807]" : "bg-[#0B100E]";
+  return (
+    <section id={id} className={`scroll-mt-32 border-b border-[#1E2925] py-20 md:py-24 ${bg}`}>
+      <div className="mx-auto max-w-7xl space-y-12 px-6 sm:px-8">
+        <div className="max-w-3xl space-y-4">
+          <p className="flex items-center gap-3 text-sm font-medium" style={{ color: ACCENT_SOFT }}>
+            <span className="h-px w-8" style={{ background: ACCENT }} aria-hidden />
+            {eyebrow}
+          </p>
+          <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#F2F5F3] sm:text-[2.75rem]">{title}</h2>
+          {intro && <p className="text-base leading-relaxed text-[#BCC8C2] sm:text-lg">{intro}</p>}
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Pin({ n, className = "" }: { n: number; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute z-10 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px] font-semibold ring-2 ring-[#060807] ${className}`}
+      style={{ background: ACCENT, color: ON_ACCENT }}
+    >
+      {n}
+    </span>
+  );
 }
 
 export default function SupplyHubCaseStudy({
+  caseStudy,
   prevCase,
   nextCase,
-}: SupplyHubCaseStudyProps) {
-  const [activeNav, setActiveNav] = useState("overview");
-  const [selectedTreeNode, setSelectedTreeNode] = useState<string>("dashboard");
-  const [selectedRole, setSelectedRole] = useState<
-    "comprador" | "gerente" | "diretor" | "fornecedor"
-  >("comprador");
+}: {
+  caseStudy: CaseStudy;
+  prevCase: CaseStudy;
+  nextCase: CaseStudy;
+}) {
+  const { locale } = useLanguage();
+  const c = SUPPLY_CONTENT[locale];
+  const [active, setActive] = useState(c.nav[0].id);
 
-  const scrollToSection = (id: string) => {
-    setActiveNav(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -124;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
-  };
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    c.nav.forEach((n) => {
+      const el = document.getElementById(n.id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [c.nav]);
 
-  const navItems = [
-    { id: "overview", label: "01. Visão Geral" },
-    { id: "problema", label: "02. Problema & Fluxo" },
-    { id: "regras", label: "03. Regras de Compra" },
-    { id: "workspace", label: "04. Protótipo Interativo" },
-    { id: "arquitetura", label: "05. Mapa de Telas" },
-    { id: "rbac", label: "06. Permissões" },
-    { id: "metricas", label: "07. Como Medir" },
-    { id: "aprendizados", label: "08. Aprendizados" },
-  ];
 
   return (
-    <div className="bg-[#080808] text-white min-h-screen selection:bg-[#16845a] selection:text-white font-sans antialiased">
-      {/* STICKY SUBNAV BAR */}
-      <nav className="sticky top-16 z-30 bg-[#080808]/95 backdrop-blur-md border-b border-neutral-800 py-2.5 px-4 overflow-x-auto scrollbar-none">
-        <div className="max-w-7xl mx-auto flex items-center space-x-1 sm:space-x-2 text-xs font-mono min-w-max">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`px-3 py-1.5 rounded-sm transition-all ${
-                activeNav === item.id
-                  ? "bg-[#16845a] text-white font-bold shadow-md shadow-[#16845a]/20"
-                  : "text-neutral-400 hover:text-white hover:bg-neutral-900"
+    <article className="bg-[#0B100E] text-[#F2F5F3]">
+      {/* HERO */}
+      <header className="relative overflow-hidden border-b border-[#1E2925] bg-[#060807]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-32 h-[34rem] w-[34rem] rounded-full blur-3xl"
+          style={{ background: `${ACCENT}1F` }}
+        />
+        <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-10 sm:px-8 md:pt-14">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
+            <Link href="/work" className="inline-flex items-center gap-2 text-[#8C9C95] hover:text-[#F2F5F3]">
+              <ArrowLeft className="h-4 w-4" />
+              {c.back}
+            </Link>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#121A17] px-3 py-1.5 text-xs font-medium text-[#BCC8C2] ring-1 ring-inset ring-[#24302B]">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: ACCENT }} />
+              {c.badge}
+            </span>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="space-y-6 lg:col-span-8">
+              <p className="text-sm font-medium text-[#8C9C95]">{c.kicker}</p>
+              <h1 className="text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+                {c.title}
+                <span style={{ color: ACCENT }}>.</span>
+              </h1>
+              <p className="max-w-2xl text-lg leading-relaxed text-[#BCC8C2] sm:text-xl">{c.subtitle}</p>
+            </div>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:col-span-4">
+              {c.meta.map((m) => (
+                <div key={m.label} className="space-y-1 border-t border-[#24302B] pt-3">
+                  <dt className="text-xs text-[#8C9C95]">{m.label}</dt>
+                  <dd className="text-sm font-medium text-[#F2F5F3]">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {caseStudy.coverImage && (
+            <figure className="mt-14 overflow-hidden rounded-3xl ring-1 ring-white/10" style={{ background: "#08130D" }}>
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={caseStudy.coverImage}
+                  alt={
+                    locale === "en"
+                      ? "SupplyHub: the quote map comparing suppliers by total cost, and the approval summary with limits by amount"
+                      : "SupplyHub: mapa de cotação comparando fornecedores pelo custo total e resumo de aprovação com alçadas por valor"
+                  }
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1216px"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+          )}
+
+          <p className="mt-6 flex items-start gap-3 rounded-2xl bg-[#121A17] p-4 text-sm leading-relaxed text-[#BCC8C2] ring-1 ring-[#24302B]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" style={{ color: ACCENT_SOFT }} />
+            {c.transparency}
+          </p>
+        </div>
+      </header>
+
+      {/* SUBNAV */}
+      <nav
+        aria-label={locale === "en" ? "Case sections" : "Seções do case"}
+        className="sticky top-16 z-30 border-b border-[#1E2925] bg-[#0B100E]/90 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
+          {c.nav.map((n) => (
+            <a
+              key={n.id}
+              href={`#${n.id}`}
+              aria-current={active === n.id ? "true" : undefined}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-sm transition-colors ${
+                active === n.id ? "font-medium" : "text-[#8C9C95] hover:bg-[#121A17] hover:text-[#F2F5F3]"
               }`}
+              style={active === n.id ? { background: ACCENT, color: ON_ACCENT } : undefined}
             >
-              {item.label}
-            </button>
+              {n.label}
+            </a>
           ))}
         </div>
       </nav>
 
-      {/* 01. VISÃO GERAL */}
-      <section id="overview" className="pt-14 pb-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-          <div className="space-y-6 max-w-4xl">
-            <div className="space-y-3">
-              <p className="text-sm font-medium" style={{ color: "#3cd68e" }}>Detalhamento do projeto</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                Fluxo, regras, protótipo navegável e como medir
-              </h2>
-              <p className="text-sm text-neutral-400 max-w-2xl">
-                O resumo acima mostra problema, decisões e critérios. Daqui para baixo está o detalhamento completo do SupplyHub, com o protótipo funcionando em código.
+      {/* RESUMO */}
+      <section id="resumo" className="scroll-mt-32 border-b border-[#1E2925] bg-[#0F1513] py-16 md:py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 px-6 sm:px-8 md:grid-cols-2">
+          {c.tldr.map((item, i) => (
+            <div key={item.label} className="space-y-3 border-t border-[#1E2925] py-7">
+              <p className="font-mono text-xs tabular-nums text-[#8C9C95]">
+                0{i + 1} · <span className="font-sans font-semibold text-[#F2F5F3]">{item.label}</span>
               </p>
+              <p className="text-lg leading-relaxed text-[#BCC8C2]">{item.text}</p>
             </div>
-
-            <div className="p-6 border-l-4 border-[#16845a] bg-neutral-900/70 border-y border-r border-neutral-800 rounded-r-sm space-y-3 shadow-2xl">
-              <blockquote className="text-xl sm:text-2xl text-white font-light leading-relaxed">
-                &ldquo;Quando as cotações saem de e-mails perdidos e entram em uma tabela clara, a empresa compra melhor, erra menos e aprova mais rápido.&rdquo;
-              </blockquote>
-              <p className="text-sm text-neutral-300 leading-relaxed font-normal">
-                Este projeto autoral resolve as dores mais comuns do setor de compras: comparar fornecedores somando impostos e frete, negociar descontos por volume e encaminhar cada pedido para o aprovador certo.
-              </p>
-            </div>
-          </div>
-
-          {/* Hero Interface Banner */}
-          <div className="space-y-4 pt-4">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <div className="flex items-center space-x-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#16845a] animate-pulse"></span>
-                <span className="text-[#3cd68e] font-bold uppercase tracking-wider">
-                  Visão da Tela: Comparação de Propostas // Cotação #8492
-                </span>
-              </div>
-              <span className="text-[11px] text-neutral-400 bg-neutral-900 px-2.5 py-1 border border-neutral-800 rounded-sm">
-                Painel de Compras B2B
-              </span>
-            </div>
-
-            <div className="border border-neutral-800 bg-[#070b0e] rounded-sm shadow-2xl overflow-hidden relative group font-mono text-xs select-none">
-              <div className="absolute top-0 right-1/4 w-80 h-32 bg-[#16845a]/10 rounded-full blur-3xl pointer-events-none" />
-
-              <div className="flex items-center justify-between px-4 py-2.5 bg-neutral-900 border-b border-neutral-800">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
-                  <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                  <span className="text-neutral-300 text-[11px] ml-2 font-medium">
-                    SUPPLYHUB // Comparativo Direto • 3 Fornecedores
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-[10px]">
-                  <span className="px-2 py-0.5 bg-[#16845a]/20 text-[#3cd68e] border border-[#16845a]/40 rounded font-bold">
-                    ✓ LIBERADO PELA DIRETORIA
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative aspect-[16/10] w-full bg-[#f8faf9] overflow-hidden group/hero">
-                <Image
-                  src="/cases/supplyhub-cover.jpg"
-                  alt="Painel de Compras B2B SUPPLYHUB"
-                  fill
-                  className="object-cover object-top transition-transform duration-700 ease-out group-hover/hero:scale-[1.01]"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* 02. O PROBLEMA E O FLUXO */}
-      <section id="problema" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-          <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-              02. O DIA A DIA DE QUEM COMPRA
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Por que comprar por e-mail e planilha gera tanto erro
-            </h2>
-            <p className="text-base text-neutral-300 leading-relaxed font-normal">
-              Em empresas médias e grandes, o comprador fala com vários fornecedores ao mesmo tempo. Sem uma tela única, a rotina vira um vai e volta de mensagens no WhatsApp, PDFs diferentes e planilhas difíceis de manter em dia.
-            </p>
-          </div>
+      {/* PROBLEMA */}
+      <Section id="problema" eyebrow={c.problem.eyebrow} title={c.problem.title} intro={c.problem.intro}>
+        <div className="rounded-3xl bg-[#060807] p-6 ring-1 ring-[#1E2925] sm:p-10">
+          <h3 className="text-lg font-semibold">{c.problem.journeyTitle}</h3>
+          <ol className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-6">
+            {c.problem.journey.map((st, i) => {
+              const last = i === c.problem.journey.length - 1;
+              return (
+                <li key={st.step} className="relative flex gap-3 md:flex-col">
+                  <div
+                    className="flex h-full flex-1 flex-col gap-3 rounded-2xl p-4"
+                    style={{
+                      background: i === 0 ? "rgba(61,219,176,0.06)" : `rgba(232,163,23,${0.03 + i * 0.022})`,
+                      boxShadow: `0 0 0 1px ${i === 0 ? "rgba(61,219,176,0.25)" : last ? `${ACCENT}66` : "#24302B"}`,
+                    }}
+                  >
+                    <p className="font-mono text-[11px] tabular-nums text-[#8C9C95]">0{i + 1}</p>
+                    <p className="text-sm leading-snug text-[#F2F5F3]">{st.step}</p>
+                    {st.cost && (
+                      <span
+                        className="mt-auto inline-block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                        style={{ background: `${ACCENT}22`, color: ACCENT_SOFT }}
+                      >
+                        {st.cost}
+                      </span>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-8 text-xs text-[#8C9C95]">{c.problem.journeyNote}</p>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
-            <div className="p-6 bg-neutral-900/50 border border-rose-950/60 rounded-sm space-y-4 shadow-lg">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                <div className="flex items-center space-x-2 text-rose-400">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                  <span className="font-bold text-sm uppercase">Como costuma acontecer</span>
-                </div>
-                <span className="text-[10px] text-neutral-500">Várias ferramentas soltas</span>
-              </div>
-              <ul className="space-y-3 text-neutral-300 text-xs">
-                <li className="flex items-start space-x-2">
-                  <span className="text-rose-500 font-bold shrink-0">✕</span>
-                  <span><strong>Trabalho manual: </strong>O comprador digita preço por preço dos PDFs para dentro de uma planilha.</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-rose-500 font-bold shrink-0">✕</span>
-                  <span><strong>Custo escondido: </strong>Fica ruim comparar quem cobra frete à parte ou prazos muito diferentes.</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-rose-500 font-bold shrink-0">✕</span>
-                  <span><strong>Aprovação no escuro: </strong>O diretor recebe pedido por mensagem sem ver as outras cotações nem o orçamento do mês.</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-rose-500 font-bold shrink-0">✕</span>
-                  <span><strong>Entrega sem aviso: </strong>Depois de fechar a compra, ninguém sabe onde o pedido está até o caminhão encostar.</span>
-                </li>
-              </ul>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {c.problem.insights.map((ins, i) => (
+            <div key={ins.title} className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B]">
+              <p className="font-mono text-xs text-[#8C9C95]">Insight 0{i + 1}</p>
+              <p className="mt-3 text-lg font-semibold tracking-tight">{ins.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#BCC8C2]">{ins.body}</p>
             </div>
+          ))}
+        </div>
+      </Section>
 
-            <div className="p-6 bg-[#0c1813] border border-[#16845a]/60 rounded-sm space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                <div className="flex items-center space-x-2 text-[#3cd68e]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#16845a] animate-pulse" />
-                  <span className="font-bold text-sm uppercase">Com o SupplyHub</span>
-                </div>
-                <span className="text-[10px] bg-[#16845a]/20 text-[#3cd68e] px-2 py-0.5 rounded font-bold">Tudo conectado</span>
-              </div>
-              <ul className="space-y-3 text-neutral-300 text-xs">
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#3cd68e] font-bold shrink-0">✓</span>
-                  <span><strong>Busca rápida: </strong>Catálogo único filtrando itens com estoque pronto e fornecedores confiáveis.</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#3cd68e] font-bold shrink-0">✓</span>
-                  <span><strong>Custo final somado: </strong>A tabela junta preço da peça, impostos e frete para mostrar a melhor oferta real.</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#3cd68e] font-bold shrink-0">✓</span>
-                  <span><strong>Negociação registrada: </strong>Pedidos de desconto e prazo ficam salvos na própria tela, sem perder histórico.</span>
-                </li>
-                <li className="flex items-start space-x-2">
-                  <span className="text-[#3cd68e] font-bold shrink-0">✓</span>
-                  <span><strong>Aprovação certa: </strong>Compras pequenas passam direto; valores maiores vão sozinhos para o gestor responsável.</span>
-                </li>
-              </ul>
-            </div>
+      {/* BENCHMARK */}
+      <Section id="benchmark" tone="raised" eyebrow={c.benchmark.eyebrow} title={c.benchmark.title} intro={c.benchmark.intro}>
+        <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+          <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+            <span className="col-span-2">{c.benchmark.cols.product}</span>
+            <span className="col-span-4">{c.benchmark.cols.strong}</span>
+            <span className="col-span-6">{c.benchmark.cols.breaks}</span>
           </div>
+          {c.benchmark.rows.map((r) => (
+            <div key={r.product} className="grid grid-cols-1 gap-2 border-t border-[#1E2925] bg-[#0B100E] px-6 py-5 md:grid-cols-12 md:gap-6">
+              <p className="font-semibold md:col-span-2">{r.product}</p>
+              <p className="flex gap-2 text-sm text-[#BCC8C2] md:col-span-4">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBB0]" />
+                {r.strong}
+              </p>
+              <p className="flex gap-2 text-sm text-[#F2F5F3] md:col-span-6">
+                <X className="mt-0.5 h-4 w-4 shrink-0" style={{ color: ACCENT_SOFT }} />
+                {r.breaks}
+              </p>
+            </div>
+          ))}
+          <div className="flex items-start gap-3 border-t border-[#1E2925] px-6 py-5" style={{ background: `${ACCENT}14` }}>
+            <ArrowRight className="mt-0.5 h-4 w-4 shrink-0" style={{ color: ACCENT_SOFT }} />
+            <p className="font-medium">{c.benchmark.takeaway}</p>
+          </div>
+        </div>
+      </Section>
 
-          <div className="space-y-4 pt-4">
-            <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider block">
-              Os 7 passos da compra dentro do sistema
-            </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-xs font-mono">
-              {[
-                { step: "01", name: "Busca", desc: "Achar o item" },
-                { step: "02", name: "Comparação", desc: "Custo somado" },
-                { step: "03", name: "Cotação", desc: "Pedir preços" },
-                { step: "04", name: "Negociação", desc: "Pedir desconto" },
-                { step: "05", name: "Aprovação", desc: "Por limite de R$" },
-                { step: "06", name: "Pedido", desc: "Ordem emitida" },
-                { step: "07", name: "Entrega", desc: "Rastreio simples" },
-              ].map((item, idx) => (
-                <div
-                  key={item.step}
-                  className="p-3 bg-neutral-900/60 border border-neutral-800 rounded-sm space-y-1 relative group hover:border-[#16845a] transition-colors"
+      {/* PESSOAS */}
+      <Section id="pessoas" eyebrow={c.users.eyebrow} title={c.users.title} intro={c.users.intro}>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {c.users.personas.map((p, i) => (
+            <div key={p.name} className="flex flex-col gap-5 rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B]">
+              <div className="flex items-center gap-4">
+                <span
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-semibold"
+                  style={{ background: ["#2FB673", "#3F6FD8", "#C9772B"][i], color: i === 0 ? ON_ACCENT : "#fff" }}
+                  aria-hidden
                 >
-                  <span className="text-[10px] text-[#3cd68e] font-bold block">{item.step}</span>
-                  <strong className="text-white text-xs block">{item.name}</strong>
-                  <span className="text-[10px] text-neutral-400 block">{item.desc}</span>
-                  {idx < 6 && (
-                    <span className="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 text-neutral-600 z-10">
-                      →
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 03. REGRAS DE COMPRA */}
-      <section id="regras" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
-          <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-              03. REGRAS DE NEGÓCIO NA PRÁTICA
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Controle de valores sem travar a operação
-            </h2>
-            <p className="text-base text-neutral-300 leading-relaxed font-normal">
-              Comprar para uma empresa é diferente de comprar em loja online comum. Cada pedido precisa respeitar o orçamento do setor, prazos de resposta e limites de aprovação.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
-            <div className="p-5 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <div className="flex items-center gap-2 text-[#3cd68e]">
-                <ShieldCheck className="w-4 h-4" />
-                <span className="font-bold uppercase tracking-wider">Limites por Valor</span>
-              </div>
-              <p className="text-neutral-300 text-xs leading-relaxed">
-                Compras até <strong>R$ 5.000</strong> são liberadas pelo próprio comprador. De <strong>R$ 5 mil a R$ 25 mil</strong> passam pelo Gerente. Acima disso, vão para a Diretoria.
-              </p>
-              <div className="pt-2 border-t border-neutral-800 text-[11px] text-neutral-400">
-                Agiliza compras do dia a dia e protege valores altos.
-              </div>
-            </div>
-
-            <div className="p-5 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <div className="flex items-center gap-2 text-[#3cd68e]">
-                <Clock className="w-4 h-4" />
-                <span className="font-bold uppercase tracking-wider">Prazo de Resposta</span>
-              </div>
-              <p className="text-neutral-300 text-xs leading-relaxed">
-                Cada cotação tem um relógio claro (24h a 72h). Se um fornecedor atrasar, o pedido não trava: o comprador já pode fechar com a melhor resposta recebida.
-              </p>
-              <div className="pt-2 border-t border-neutral-800 text-[11px] text-neutral-400">
-                Evita filas paradas esperando retorno de orçamento.
-              </div>
-            </div>
-
-            <div className="p-5 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <div className="flex items-center gap-2 text-[#3cd68e]">
-                <FileText className="w-4 h-4" />
-                <span className="font-bold uppercase tracking-wider">Histórico Claro</span>
-              </div>
-              <p className="text-neutral-300 text-xs leading-relaxed">
-                Todo desconto negociado, mudança de prazo ou frete grátis fica gravado com data e responsável, evitando combinados soltos fora do sistema.
-              </p>
-              <div className="pt-2 border-t border-neutral-800 text-[11px] text-neutral-400">
-                Dá tranquilidade para o financeiro conferir qualquer compra depois.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 04. PROTÓTIPO INTERATIVO */}
-      <section id="workspace" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-4 max-w-3xl">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#16845a] animate-pulse" />
-                <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-                  04. TESTE O SISTEMA NA PRÁTICA
+                  {p.name[0]}
                 </span>
+                <div>
+                  <p className="font-semibold">{p.name}</p>
+                  <p className="text-sm text-[#8C9C95]">{p.role}</p>
+                </div>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                Simulador Interativo do SupplyHub
-              </h2>
-              <p className="text-base text-neutral-300 leading-relaxed font-normal">
-                Clique livremente pelo sistema abaixo: mude de módulo no menu lateral, compare fornecedores lado a lado, simule um pedido de desconto e aprove compras pendentes.
-              </p>
+              <dl className="space-y-4 border-t border-[#1E2925] pt-5 text-sm">
+                {(
+                  [
+                    [c.users.labels.moment, p.moment, "#8C9C95"],
+                    [c.users.labels.need, p.need, "#3DDBB0"],
+                    [c.users.labels.pain, p.pain, ACCENT_SOFT],
+                  ] as const
+                ).map(([label, text, color]) => (
+                  <div key={label} className="space-y-1">
+                    <dt className="text-xs font-semibold uppercase tracking-wider" style={{ color }}>
+                      {label}
+                    </dt>
+                    <dd className="leading-relaxed text-[#F2F5F3]">{text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-400">
-              <span className="px-2.5 py-1 bg-[#16845a]/20 text-[#3cd68e] border border-[#16845a]/40 rounded font-bold">
-                Protótipo Navegável • Dados Fictícios
-              </span>
-            </div>
-          </div>
-
-          <div className="relative">
-            <SupplyHubWorkspace />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs pt-4 border-t border-neutral-800 text-neutral-400">
-            <div className="p-3 bg-neutral-900/40 rounded border border-neutral-800">
-              <strong className="text-white block mb-1">1. Menu Lateral</strong>
-              Alterne entre <em>Dashboard</em>, <em>Pesquisa</em>, <em>Cotações</em>, <em>Pedidos</em> e <em>Aprovações</em>.
-            </div>
-            <div className="p-3 bg-neutral-900/40 rounded border border-neutral-800">
-              <strong className="text-white block mb-1">2. Abas Internas</strong>
-              Use as abas do topo para ver cada etapa dentro do módulo escolhido.
-            </div>
-            <div className="p-3 bg-neutral-900/40 rounded border border-neutral-800">
-              <strong className="text-white block mb-1">3. Negociação e Aprovação</strong>
-              Ajuste o controle de desconto na <em>Mesa de Negociação</em> e aprove pedidos na <em>Central de Aprovações</em>.
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      {/* 05. MAPA DE TELAS */}
-      <section id="arquitetura" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-          <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-              05. ORGANIZAÇÃO DAS TELAS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Mapa simples para achar tudo em até 2 cliques
-            </h2>
-            <p className="text-base text-neutral-300 leading-relaxed font-normal">
-              Separei as telas de operação diária das telas de gestão para que o comprador não se perca em menus longos. Clique nos itens abaixo para ver o papel de cada área:
-            </p>
-          </div>
+      {/* ENQUADRAMENTO */}
+      <Section id="enquadramento" tone="raised" eyebrow={c.framing.eyebrow} title={c.framing.title}>
+        <blockquote
+          className="rounded-3xl bg-[#121A17] p-8 text-2xl font-medium leading-snug tracking-tight ring-1 ring-[#24302B] sm:p-12 sm:text-3xl"
+          style={{ boxShadow: `inset 6px 0 0 ${ACCENT}` }}
+        >
+          {c.framing.hmw}
+        </blockquote>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 font-mono text-xs">
-            <div className="lg:col-span-6 p-6 bg-neutral-900/60 border border-neutral-800 rounded-sm space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3 text-neutral-400">
-                <span className="font-bold text-white uppercase flex items-center gap-2">
-                  <FolderGit2 className="w-4 h-4 text-[#3cd68e]" />
-                  Árvore de Módulos
-                </span>
-                <span className="text-[10px]">Clique para ver detalhes</span>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.framing.principlesTitle}</h3>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {c.framing.principles.map((p, i) => (
+              <div key={p.title} className="rounded-2xl p-6 ring-1 ring-[#24302B]">
+                <p className="text-4xl font-semibold tabular-nums" style={{ color: ACCENT_SOFT }}>
+                  {i + 1}
+                </p>
+                <p className="mt-4 font-semibold">{p.title}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#BCC8C2]">{p.body}</p>
               </div>
-
-              <div className="space-y-2 text-xs leading-relaxed">
-                <div className="font-bold text-[#3cd68e] text-sm">SUPPLYHUB</div>
-                <div className="pl-4 space-y-3 border-l-2 border-neutral-800">
-                  <div>
-                    <button
-                      onClick={() => setSelectedTreeNode("dashboard")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "dashboard"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Dashboard
-                    </button>
-                  </div>
-
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setSelectedTreeNode("pesquisa")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "pesquisa"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Pesquisa
-                    </button>
-                    <div className="pl-4 space-y-0.5 text-neutral-400">
-                      <div>│   ├── Busca de produtos</div>
-                      <div>│   ├── Filtros</div>
-                      <div>│   ├── Resultados</div>
-                      <div>│   └── Ficha do item</div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setSelectedTreeNode("cotacoes")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "cotacoes"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Cotações
-                    </button>
-                    <div className="pl-4 space-y-0.5 text-neutral-400">
-                      <div>│   ├── Lista de cotações</div>
-                      <div>│   ├── Nova cotação</div>
-                      <div>│   ├── Comparar fornecedores</div>
-                      <div>│   └── Mesa de negociação</div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setSelectedTreeNode("pedidos")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "pedidos"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Pedidos
-                    </button>
-                    <div className="pl-4 space-y-0.5 text-neutral-400">
-                      <div>│   ├── Todos</div>
-                      <div>│   ├── Em aprovação</div>
-                      <div>│   ├── Confirmados</div>
-                      <div>│   ├── Enviados</div>
-                      <div>│   └── Entregues</div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setSelectedTreeNode("fornecedores")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "fornecedores"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Fornecedores
-                    </button>
-                    <div className="pl-4 space-y-0.5 text-neutral-400">
-                      <div>│   ├── Lista</div>
-                      <div>│   ├── Perfil e nota</div>
-                      <div>│   └── Histórico</div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => setSelectedTreeNode("aprovacoes")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "aprovacoes"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Aprovações
-                    </button>
-                    <div className="pl-4 space-y-0.5 text-neutral-400">
-                      <div>│   ├── Pendentes</div>
-                      <div>│   ├── Aprovadas</div>
-                      <div>│   └── Recusadas</div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <button
-                      onClick={() => setSelectedTreeNode("relatorios")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "relatorios"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      ├── Relatórios
-                    </button>
-                  </div>
-
-                  <div>
-                    <button
-                      onClick={() => setSelectedTreeNode("configuracoes")}
-                      className={`text-left px-2 py-1 rounded transition-colors ${
-                        selectedTreeNode === "configuracoes"
-                          ? "bg-[#16845a] text-white font-bold"
-                          : "text-white hover:text-[#3cd68e]"
-                      }`}
-                    >
-                      └── Configurações
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 p-6 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                <span className="text-xs text-[#3cd68e] font-bold uppercase">
-                  O que faz este módulo
-                </span>
-                <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-300 text-[10px]">
-                  {selectedTreeNode.toUpperCase()}
-                </span>
-              </div>
-
-              {selectedTreeNode === "dashboard" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Painel Inicial do Comprador</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Mostra logo na entrada os números do dia: cotações abertas, entregas a caminho, pedidos esperando aprovação e evolução dos gastos no semestre.
-                  </p>
-                  <div className="p-3 bg-black/40 rounded border border-neutral-800 space-y-1 text-[11px] text-neutral-400">
-                    <strong className="text-white block">Por que foi feito assim:</strong>
-                    A lista das últimas cotações aparece logo abaixo dos números para o comprador retomar o trabalho em 1 clique.
-                  </div>
-                </div>
-              )}
-
-              {selectedTreeNode === "pesquisa" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Busca de Itens e Catálogo</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Busca rápida por código da peça, marca ou nome técnico, com filtros simples de pronta entrega e tipo de frete.
-                  </p>
-                  <div className="p-3 bg-black/40 rounded border border-neutral-800 space-y-1 text-[11px] text-neutral-400">
-                    <strong className="text-white block">Fluxo interno:</strong>
-                    Busca → Filtros rápidos → Lista com estoque → Ficha do produto mostrando quem fornece.
-                  </div>
-                </div>
-              )}
-
-              {selectedTreeNode === "cotacoes" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Cotações e Comparação</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Área principal do sistema. Dispara pedidos de preço para vários fornecedores de uma vez e monta a tabela comparativa somando impostos e frete.
-                  </p>
-                  <div className="p-3 bg-black/40 rounded border border-neutral-800 space-y-1 text-[11px] text-neutral-400">
-                    <strong className="text-white block">Mesa de Negociação:</strong>
-                    Permite testar descontos e prazos de pagamento (30, 60 ou 90 dias) vendo a economia na hora.
-                  </div>
-                </div>
-              )}
-
-              {selectedTreeNode === "pedidos" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Acompanhamento de Pedidos</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Organiza as compras por etapa: <em>Em aprovação</em>, <em>Confirmados</em>, <em>Enviados</em> e <em>Entregues</em>, mostrando transportadora e previsão de chegada.
-                  </p>
-                  <div className="p-3 bg-black/40 rounded border border-neutral-800 space-y-1 text-[11px] text-neutral-400">
-                    <strong className="text-white block">Benefício:</strong>
-                    Ajuda o estoque a se preparar para receber a mercadoria e avisa cedo se houver atraso.
-                  </div>
-                </div>
-              )}
-
-              {selectedTreeNode === "fornecedores" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Cadastro e Nota dos Fornecedores</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Mostra o histórico real de cada parceiro: pontualidade nas entregas, taxa de devolução e itens que ele costuma fornecer.
-                  </p>
-                  <div className="p-3 bg-black/40 rounded border border-neutral-800 space-y-1 text-[11px] text-neutral-400">
-                    <strong className="text-white block">Cuidado prático:</strong>
-                    Fornecedores que atrasam com frequência recebem um alerta visível na hora da cotação.
-                  </div>
-                </div>
-              )}
-
-              {selectedTreeNode === "aprovacoes" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Central de Aprovações</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Fila limpa para gerentes e diretores. Mostra o valor do pedido, quanto ainda resta de orçamento no setor, a justificativa do comprador e os botões de aprovar ou recusar.
-                  </p>
-                </div>
-              )}
-
-              {selectedTreeNode === "relatorios" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Relatórios de Economia</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Resumo claro de quanto a empresa economizou negociando, tempo médio para fechar compras e gastos por departamento.
-                  </p>
-                </div>
-              )}
-
-              {selectedTreeNode === "configuracoes" && (
-                <div className="space-y-3">
-                  <h3 className="text-base font-bold text-white">Ajustes da Empresa</h3>
-                  <p className="text-neutral-300 text-xs leading-relaxed">
-                    Onde a empresa define os limites de valor de cada cargo, cadastra usuários e ajusta avisos de estoque mínimo.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 06. PERMISSÕES POR PERFIL */}
-      <section id="rbac" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
-          <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-              06. QUEM PODE VER E FAZER O QUÊ
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Permissões separadas para cada perfil
-            </h2>
-            <p className="text-base text-neutral-300 leading-relaxed font-normal">
-              Compradores, gerentes, diretores e fornecedores externos usam o mesmo sistema, mas cada um vê apenas o que faz sentido para o seu papel:
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2 text-xs font-mono">
-            {[
-              { id: "comprador", label: "Comprador" },
-              { id: "gerente", label: "Gerente de Compras" },
-              { id: "diretor", label: "Diretoria / Financeiro" },
-              { id: "fornecedor", label: "Fornecedor Externo" },
-            ].map((role) => (
-              <button
-                key={role.id}
-                onClick={() =>
-                  setSelectedRole(
-                    role.id as "comprador" | "gerente" | "diretor" | "fornecedor"
-                  )
-                }
-                className={`px-4 py-2 rounded-sm border transition-colors ${
-                  selectedRole === role.id
-                    ? "bg-[#16845a] text-white font-bold border-[#16845a]"
-                    : "bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:text-white"
-                }`}
-              >
-                {role.label}
-              </button>
             ))}
           </div>
+        </div>
 
-          <div className="p-6 bg-neutral-900/50 border border-neutral-800 rounded-sm font-mono text-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-              <span className="font-bold text-white uppercase">
-                Visão selecionada:{" "}
-                <span className="text-[#3cd68e]">
-                  {selectedRole === "comprador" && "Comprador"}
-                  {selectedRole === "gerente" && "Gerente de Compras"}
-                  {selectedRole === "diretor" && "Diretoria / Financeiro"}
-                  {selectedRole === "fornecedor" && "Fornecedor Externo"}
-                </span>
-              </span>
-              <span className="text-[10px] text-neutral-400">Segurança de dados</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 bg-black/40 rounded border border-neutral-800 space-y-2">
-                <span className="text-neutral-500 uppercase text-[10px] font-bold block">
-                  Catálogo de Produtos
-                </span>
-                <p className="text-white font-bold">
-                  {selectedRole === "fornecedor" ? "Só os próprios itens" : "Acesso completo"}
-                </p>
-                <span className="text-neutral-400 text-[11px] block">
-                  {selectedRole === "fornecedor"
-                    ? "Nunca vê preços ou itens de concorrentes."
-                    : "Consulta todos os fornecedores cadastrados."}
-                </span>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.framing.hypothesesTitle}</h3>
+          <div className="overflow-hidden rounded-2xl bg-[#0B100E] ring-1 ring-[#24302B]">
+            {c.framing.hypotheses.map((h, i) => (
+              <div key={h.hypothesis} className="grid grid-cols-1 gap-3 border-t border-[#1E2925] p-6 first:border-t-0 md:grid-cols-12 md:gap-8">
+                <p className="font-mono text-xs tabular-nums text-[#8C9C95] md:col-span-1">H{i + 1}</p>
+                <p className="font-medium md:col-span-5">{h.hypothesis}</p>
+                <p className="text-sm leading-relaxed text-[#BCC8C2] md:col-span-6">{h.test}</p>
               </div>
-
-              <div className="p-4 bg-black/40 rounded border border-neutral-800 space-y-2">
-                <span className="text-neutral-500 uppercase text-[10px] font-bold block">
-                  Abrir Cotações
-                </span>
-                <p className="text-white font-bold">
-                  {selectedRole === "fornecedor" ? "Apenas responde" : "Liberado"}
-                </p>
-                <span className="text-neutral-400 text-[11px] block">
-                  {selectedRole === "fornecedor"
-                    ? "Envia preços e prazos quando convidado."
-                    : "Cria cotações e negocia descontos."}
-                </span>
-              </div>
-
-              <div className="p-4 bg-black/40 rounded border border-neutral-800 space-y-2">
-                <span className="text-neutral-500 uppercase text-[10px] font-bold block">
-                  Limite de Aprovação
-                </span>
-                <p className="text-[#3cd68e] font-bold">
-                  {selectedRole === "comprador" && "Até R$ 5.000"}
-                  {selectedRole === "gerente" && "Até R$ 25.000"}
-                  {selectedRole === "diretor" && "Sem limite"}
-                  {selectedRole === "fornecedor" && "Não aprova"}
-                </p>
-                <span className="text-neutral-400 text-[11px] block">
-                  {selectedRole === "comprador" && "Acima disso vai para a gerência."}
-                  {selectedRole === "gerente" && "Aprova compras médias da equipe."}
-                  {selectedRole === "diretor" && "Aprova grandes compras e contratos."}
-                  {selectedRole === "fornecedor" && "Sem acesso à área financeira."}
-                </span>
-              </div>
-
-              <div className="p-4 bg-black/40 rounded border border-neutral-800 space-y-2">
-                <span className="text-neutral-500 uppercase text-[10px] font-bold block">
-                  Regras da Empresa
-                </span>
-                <p className="text-white font-bold">
-                  {selectedRole === "gerente" || selectedRole === "diretor"
-                    ? "Pode editar"
-                    : "Somente leitura"}
-                </p>
-                <span className="text-neutral-400 text-[11px] block">
-                  Ajuste de tetos de gasto e permissões da equipe.
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* 07. COMO MEDIR */}
-      <section id="metricas" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
-          <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-              07. COMO MEDIR O SUCESSO (METAS DO ESTUDO)
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Indicadores que eu acompanharia em produção
-            </h2>
-            <p className="text-base text-neutral-300 leading-relaxed font-normal">
-              Por ser um estudo autoral, não inventei resultados falsos. Em vez disso, defini as 3 métricas práticas que mostrariam se a plataforma está funcionando bem:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
-            <div className="p-5 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <span className="text-xs text-[#3cd68e] font-bold block uppercase">
-                Indicador 01: Velocidade
-              </span>
-              <strong className="text-white text-sm block">Tempo até fechar a cotação</strong>
-              <p className="text-neutral-400 text-xs leading-relaxed">
-                Quantas horas leva desde o envio do pedido de orçamento até a escolha do fornecedor vencedor.
-              </p>
-              <span className="text-[11px] text-neutral-500 block pt-2 border-t border-neutral-800">
-                Meta do desenho: cair de dias em planilhas para poucas horas na mesma tela.
-              </span>
-            </div>
-
-            <div className="p-5 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <span className="text-xs text-[#3cd68e] font-bold block uppercase">
-                Indicador 02: Economia Real
-              </span>
-              <strong className="text-white text-sm block">Desconto obtido no custo final</strong>
-              <p className="text-neutral-400 text-xs leading-relaxed">
-                Diferença entre as primeiras ofertas recebidas e o valor fechado após comparar e negociar.
-              </p>
-              <span className="text-[11px] text-neutral-500 block pt-2 border-t border-neutral-800">
-                Meta do desenho: evitar escolhas enganosas onde o frete anula o desconto.
-              </span>
-            </div>
-
-            <div className="p-5 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <span className="text-xs text-[#3cd68e] font-bold block uppercase">
-                Indicador 03: Controle
-              </span>
-              <strong className="text-white text-sm block">Compras dentro da regra</strong>
-              <p className="text-neutral-400 text-xs leading-relaxed">
-                Total de pedidos aprovados seguindo o limite certo de cada cargo e com histórico registrado.
-              </p>
-              <span className="text-[11px] text-neutral-500 block pt-2 border-t border-neutral-800">
-                Meta do desenho: acabar com aprovações informais perdidas no celular.
-              </span>
-            </div>
+      {/* ARQUITETURA */}
+      <Section id="arquitetura" eyebrow={c.architecture.eyebrow} title={c.architecture.title} intro={c.architecture.intro}>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.architecture.mapTitle}</h3>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {c.architecture.map.map((col, i) => (
+              <div key={col.area} className="rounded-2xl bg-[#121A17] p-5 ring-1 ring-[#24302B]">
+                <p className="flex items-center gap-2 font-semibold">
+                  <span
+                    className="flex h-6 w-6 items-center justify-center rounded-lg font-mono text-[11px]"
+                    style={i === 0 ? { background: ACCENT, color: ON_ACCENT } : { background: "#1E2925", color: ACCENT_SOFT }}
+                  >
+                    {i + 1}
+                  </span>
+                  {col.area}
+                </p>
+                <p className="mt-2 text-sm text-[#F2F5F3]">{col.question}</p>
+                <ul className="mt-3 space-y-1.5 border-l border-[#24302B] pl-3">
+                  {col.items.map((it) => (
+                    <li key={it} className="text-sm text-[#BCC8C2]">
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* 08. APRENDIZADOS */}
-      <section id="aprendizados" className="py-20 border-b border-neutral-800 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
-          <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono text-[#3cd68e] uppercase tracking-widest font-semibold block">
-              08. O QUE ESTE PROJETO REFORÇOU
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Aprendizados desenhando para compras B2B
-            </h2>
-          </div>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.architecture.stagesTitle}</h3>
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+            {c.architecture.stages.map((st, i) => (
+              <li key={st.name} className="relative rounded-2xl p-4 ring-1 ring-[#24302B]" style={{ background: `rgba(47,182,115,${0.03 + i * 0.03})` }}>
+                <p className="font-mono text-[11px] tabular-nums text-[#8C9C95]">0{i + 1}</p>
+                <p className="mt-1 font-semibold">{st.name}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#BCC8C2]">{st.exit}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
-            <div className="p-6 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <strong className="text-white text-sm block">
-                1. Tabelas densas continuam fáceis de ler com alinhamento claro
-              </strong>
-              <p className="text-neutral-300 text-xs leading-relaxed">
-                Quem compra dezenas de itens por dia precisa ver vários números ao mesmo tempo. Com alinhamento certo e destaque só onde precisa, a tabela fica densa sem cansar a leitura.
-              </p>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.architecture.cardTitle}</h3>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="rounded-3xl bg-[#060807] p-8 ring-1 ring-[#1E2925] sm:p-12 lg:col-span-7">
+              <div className="relative mx-auto max-w-[260px] rounded-xl bg-white text-[#17201C] shadow-2xl">
+                <div className="relative border-b border-[#EEF1EF] px-4 py-3">
+                  <p className="flex items-center gap-2 text-[14px] font-semibold">
+                    <span className="rounded bg-[#16845A] px-1 text-[11px] font-bold text-white">{locale === "en" ? "1st" : "1º"}</span>
+                    Fortpack Distribuidora
+                  </p>
+                  <span className="mt-1.5 inline-block rounded bg-[#E7F5EE] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#0F6B47]">
+                    {locale === "en" ? "Lowest total cost" : "Menor custo total"}
+                  </span>
+                  <Pin n={1} className="-left-11 top-3" />
+                </div>
+                <div className="relative space-y-2 px-4 py-3 text-[12.5px] tabular-nums">
+                  <p className="flex justify-between">
+                    <span className="text-[#6B7872]">{locale === "en" ? "Pallet" : "Palete"}</span>
+                    <span>R$ 97,50</span>
+                  </p>
+                  <p className="flex justify-between">
+                    <span className="text-[#6B7872]">{locale === "en" ? "Stretch film" : "Filme stretch"}</span>
+                    <span className="rounded bg-[#E7F5EE] px-1.5 font-medium text-[#0F6B47]">R$ 36,90</span>
+                  </p>
+                  <p className="flex justify-between">
+                    <span className="text-[#6B7872]">{locale === "en" ? "Tape" : "Fita"}</span>
+                    <span className="rounded bg-[#E7F5EE] px-1.5 font-medium text-[#0F6B47]">R$ 3,95</span>
+                  </p>
+                  <Pin n={2} className="-right-11 top-9" />
+                </div>
+                <div className="relative bg-[#F6F8F7] px-4 py-3">
+                  <p className="flex justify-between text-[12px] text-[#5B6862]">
+                    <span>{locale === "en" ? "Freight" : "Frete"}</span>
+                    <span>{locale === "en" ? "Free (CIF)" : "Grátis (CIF)"}</span>
+                  </p>
+                  <p className="mt-1 flex items-baseline justify-between">
+                    <span className="text-[12px] font-semibold">{locale === "en" ? "Total cost" : "Custo total"}</span>
+                    <span className="text-[17px] font-bold tabular-nums text-[#0F6B47]">R$ 57.550,50</span>
+                  </p>
+                  <Pin n={3} className="-left-11 top-5" />
+                </div>
+                <div className="relative px-4 py-3 text-[12px] text-[#4B5852]">
+                  <p>{locale === "en" ? "5 days · 21 days" : "5 dias · 21 dias"}</p>
+                  <Pin n={4} className="-right-11 top-2" />
+                </div>
+              </div>
             </div>
-
-            <div className="p-6 bg-neutral-900/50 border border-neutral-800 rounded-sm space-y-3">
-              <strong className="text-white text-sm block">
-                2. Olhar só o preço unitário leva a compras ruins
-              </strong>
-              <p className="text-neutral-300 text-xs leading-relaxed">
-                Em compras entre empresas, frete e impostos mudam a conta. Somar o custo real direto na tela ajuda o comprador e o financeiro a comparar propostas sem erro.
-              </p>
-            </div>
+            <ol className="space-y-5 lg:col-span-5">
+              {c.architecture.pins.map((p, i) => (
+                <li key={p.title} className="flex gap-4">
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold"
+                    style={{ background: ACCENT, color: ON_ACCENT }}
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-semibold">{p.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#BCC8C2]">{p.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
-      </section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} tone="dark" />
-    </div>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.permissions.title}</h3>
+          <p className="text-sm text-[#BCC8C2]">{c.permissions.intro}</p>
+          <div className="overflow-x-auto rounded-2xl ring-1 ring-[#24302B]">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-[#121A17] text-xs text-[#8C9C95]">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-medium">
+                    {locale === "en" ? "Role" : "Papel"}
+                  </th>
+                  {c.permissions.actions.map((a) => (
+                    <th key={a} scope="col" className="px-4 py-3 text-center font-medium">
+                      {a}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {c.permissions.roles.map((r) => (
+                  <tr key={r.role} className="border-t border-[#1E2925]">
+                    <th scope="row" className="px-5 py-3.5 font-medium">
+                      {r.role}
+                      <span className="block text-xs font-normal text-[#8C9C95]">{r.limit}</span>
+                    </th>
+                    {r.can.map((ok, i) => (
+                      <td key={i} className="px-4 py-3.5 text-center">
+                        {ok ? (
+                          <Check className="mx-auto h-4 w-4" style={{ color: ACCENT }} aria-label={locale === "en" ? "Yes" : "Sim"} />
+                        ) : (
+                          <Minus className="mx-auto h-4 w-4 text-[#4A5A53]" aria-label={locale === "en" ? "No" : "Não"} />
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Section>
+
+      {/* DECISÕES */}
+      <Section id="decisoes" tone="raised" eyebrow={c.decisions.eyebrow} title={c.decisions.title} intro={c.decisions.intro}>
+        <div className="space-y-4">
+          {c.decisions.items.map((d, i) => (
+            <details
+              key={d.title}
+              open={i === 0}
+              className="group rounded-3xl bg-[#0B100E] ring-1 ring-[#1E2925] open:bg-[#121A17] open:ring-[#24302B]"
+            >
+              <summary className="flex cursor-pointer list-none items-center gap-5 p-6 sm:p-7 [&::-webkit-details-marker]:hidden">
+                <span className="font-mono text-sm tabular-nums text-[#8C9C95]">0{i + 1}</span>
+                <span className="flex-1 text-xl font-semibold tracking-tight">{d.title}</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E2925] text-lg transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div className="grid grid-cols-1 gap-6 px-6 pb-7 sm:px-7 md:grid-cols-2">
+                {(
+                  [
+                    ["problem", d.problem, "#8C9C95"],
+                    ["choice", d.choice, "#3DDBB0"],
+                    ["discarded", d.discarded, ACCENT_SOFT],
+                    ["tradeoff", d.tradeoff, "#F2F5F3"],
+                  ] as const
+                ).map(([key, text, color]) => (
+                  <div key={key} className="space-y-1.5 border-t border-[#24302B] pt-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color }}>
+                      {c.decisions.labels[key]}
+                    </p>
+                    <p className="text-sm leading-relaxed text-[#BCC8C2]">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* PROTÓTIPO */}
+      <Section id="prototipo" tone="deep" eyebrow={c.prototype.eyebrow} title={c.prototype.title} intro={c.prototype.intro}>
+        <SupplyWorkspace />
+        <div className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B]">
+          <p className="font-semibold">{c.prototype.tryTitle}</p>
+          <ol className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2.5 md:grid-cols-2 lg:grid-cols-3">
+            {c.prototype.tries.map((tr, i) => (
+              <li key={tr} className="flex gap-3 text-sm text-[#BCC8C2]">
+                <span className="font-mono text-xs tabular-nums" style={{ color: ACCENT_SOFT }}>
+                  0{i + 1}
+                </span>
+                {tr}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* ESTADOS */}
+      <Section id="estados" eyebrow={c.states.eyebrow} title={c.states.title} intro={c.states.intro}>
+        <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+          <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+            <span className="col-span-3">{c.states.cols.state}</span>
+            <span className="col-span-4">{c.states.cols.when}</span>
+            <span className="col-span-5">{c.states.cols.response}</span>
+          </div>
+          {c.states.items.map((st) => (
+            <div key={st.state} className="grid grid-cols-1 gap-2 border-t border-[#1E2925] px-6 py-5 md:grid-cols-12 md:gap-6">
+              <p className="font-semibold md:col-span-3">{st.state}</p>
+              <p className="text-sm text-[#8C9C95] md:col-span-4">{st.when}</p>
+              <p className="text-sm leading-relaxed text-[#F2F5F3] md:col-span-5">{st.response}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* MÉTRICAS */}
+      <Section id="medir" tone="deep" eyebrow={c.metrics.eyebrow} title={c.metrics.title} intro={c.metrics.intro}>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {c.metrics.items.map((m) => (
+            <div key={m.metric} className="flex flex-col gap-4 rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10">
+              <span className="w-fit rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/70">
+                {c.metrics.targetLabel}
+              </span>
+              <p className="text-4xl font-semibold tabular-nums tracking-tight" style={{ color: ACCENT_SOFT }}>
+                {m.target}
+              </p>
+              <div className="space-y-1">
+                <p className="font-semibold">{m.metric}</p>
+                <p className="text-sm leading-relaxed text-white/60">{m.how}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-white/50">{c.metrics.note}</p>
+      </Section>
+
+      {/* APRENDIZADOS */}
+      <Section id="aprendizados" tone="raised" eyebrow={c.learnings.eyebrow} title={c.learnings.title}>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <ol className="space-y-6 lg:col-span-7">
+            {c.learnings.items.map((l, i) => (
+              <li key={l} className="flex gap-5">
+                <span className="font-mono text-sm tabular-nums" style={{ color: ACCENT_SOFT }}>
+                  0{i + 1}
+                </span>
+                <p className="text-lg leading-relaxed">{l}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B] lg:col-span-5">
+            <p className="font-semibold">{c.learnings.nextTitle}</p>
+            <ul className="mt-4 space-y-3 text-sm text-[#BCC8C2]">
+              {c.learnings.next.map((n) => (
+                <li key={n} className="flex gap-2.5">
+                  <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBB0]" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+    </article>
   );
 }

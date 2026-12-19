@@ -368,9 +368,9 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-02",
     slug: "supplyhub-procurement-b2b",
-    coverImage: "/cases/supplyhub-cover.jpg",
+    coverImage: "/cases/supplyhub-studio-cover.jpg",
     number: "03",
-    title: "SUPPLYHUB: Plataforma B2B de Compras & Cotações",
+    title: "SupplyHub: comprar pelo custo total, aprovar com contexto",
     subtitle:
       "Estudo autoral para organizar compras corporativas: abertura de pedido, cotação com vários fornecedores, cálculo do custo real (com impostos e frete) e aprovação por valor.",
     category: "Estudo Autoral B2B • Compras & Fornecedores",
@@ -391,7 +391,7 @@ export const casesData: CaseStudy[] = [
     conceptBadge: "ESTUDO AUTORAL B2B",
 
     overview:
-      "O SUPPLYHUB é um estudo autoral criado para organizar o ciclo de compras entre empresas: do pedido interno à comparação justa entre fornecedores e aprovação da diretoria.",
+      "O SupplyHub é um estudo autoral criado para organizar o ciclo de compras entre empresas: do pedido interno à comparação justa entre fornecedores e aprovação da diretoria.",
     context:
       "Em muitas indústrias e distribuidoras, as cotações chegam por e-mail e PDFs diferentes. Fica difícil somar preço unitário, impostos e frete sem errar na planilha ou atrasar a aprovação.",
     problem:
@@ -408,7 +408,16 @@ export const casesData: CaseStudy[] = [
           "Perde horas copiando valores de PDFs diferentes para montar planilhas na mão.",
       },
       {
-        target: "Perfil 02: Diretora Financeira (Cláudia, 48)",
+        target: "Perfil 02: Gerente de Compras (Bruno, 41)",
+        needs:
+          "Ver o comparativo e o motivo da escolha antes de aprovar, sem abrir planilha.",
+        behaviors:
+          "Aprova pedidos entre reuniões, muitas vezes pelo celular.",
+        painPoints:
+          "Aprovar sem contexto ou devolver pedindo mais informação e atrasar a compra.",
+      },
+      {
+        target: "Perfil 03: Diretora Financeira (Cláudia, 48)",
         needs:
           "Aprovar compras grandes com rapidez, vendo quanto foi economizado e por que aquele fornecedor foi escolhido.",
         behaviors:
@@ -489,7 +498,7 @@ export const casesData: CaseStudy[] = [
 
     prototype: {
       description:
-        "Painel interativo do SUPPLYHUB com tabela de cotações, comparação de fornecedores e fluxo de aprovação.",
+        "Painel interativo do SupplyHub com tabela de cotações, comparação de fornecedores e fluxo de aprovação.",
       type: "Protótipo Interativo de Compras B2B",
       linkPlaceholder: "Disponível nesta página",
     },
@@ -505,7 +514,7 @@ export const casesData: CaseStudy[] = [
 
     solution: {
       summary:
-        "O SUPPLYHUB substitui planilhas soltas por uma tela única onde comprar bem e aprovar com segurança fica simples.",
+        "O SupplyHub substitui planilhas soltas por uma tela única onde comprar bem e aprovar com segurança fica simples.",
       keyFeatures: [
         {
           title: "Comparação Automática de Custo Total",

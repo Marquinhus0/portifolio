@@ -35,8 +35,8 @@ const CASE_COVERS: Record<
     accentHex: "#e8a317",
   },
   "supplyhub-procurement-b2b": {
-    src: "/cases/supplyhub-cover.jpg",
-    accentHex: "#16845a",
+    src: "/cases/supplyhub-studio-cover.jpg",
+    accentHex: "#2fb673",
   },
   "erp-enterprise-redesign": {
     src: "/cases/erp-alfa-cover.jpg",

@@ -1,6 +1,5 @@
 import dynamic from "next/dynamic";
 import { CaseStudy } from "@/types";
-import AuthorialCaseExecutiveDossier from "./AuthorialCaseExecutiveDossier";
 
 function CaseStudyLoadingSkeleton() {
   return (
@@ -92,18 +91,11 @@ export default function CaseStudyView({
       );
     case "supplyhub-procurement-b2b":
       return (
-        <div>
-          <AuthorialCaseExecutiveDossier
-            caseStudy={caseStudy}
-            nextCase={nextCase}
-            prevCase={prevCase}
-          />
-          <SupplyHubCaseStudy
-            caseStudy={caseStudy}
-            nextCase={nextCase}
-            prevCase={prevCase}
-          />
-        </div>
+        <SupplyHubCaseStudy
+          caseStudy={caseStudy}
+          nextCase={nextCase}
+          prevCase={prevCase}
+        />
       );
     default:
       return (

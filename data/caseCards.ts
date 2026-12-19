@@ -94,7 +94,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
   "supplyhub-procurement-b2b": {
     kind: "authorial",
     platform: "web",
-    accent: "#16845A",
+    accent: "#2FB673",
     year: "2024",
     pt: {
       name: "SupplyHub",
