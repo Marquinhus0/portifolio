@@ -48,7 +48,7 @@ export default function CaseCard({
       }`}
     >
       {isReal && <span className="h-1.5 w-1.5 rounded-full bg-[#121A17]" />}
-      {card?.badge ?? (isReal ? (isEn ? "Real case" : "Case real") : isEn ? "Independent study" : "Estudo autoral")}
+      {card?.badge ?? (isReal ? (isEn ? "Professional case" : "Case profissional") : isEn ? "Independent study" : "Estudo autoral")}
     </span>
   );
 

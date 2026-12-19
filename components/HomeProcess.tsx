@@ -32,7 +32,7 @@ export default function HomeProcess() {
           icon: ShieldCheck,
           title: "Validate and ship",
           body: "I write acceptance criteria and error states, test the build with QA and follow the release with clients.",
-          output: "Delivery tested in production",
+          output: "Release reviewed before going live",
         },
       ]
     : [
@@ -58,7 +58,7 @@ export default function HomeProcess() {
           icon: ShieldCheck,
           title: "Validar e entregar",
           body: "Escrevo critérios de aceite e estados de erro, testo a entrega com QA e acompanho o lançamento nos clientes.",
-          output: "Entrega testada em produção",
+          output: "Entrega revisada antes de ir ao ar",
         },
       ];
 

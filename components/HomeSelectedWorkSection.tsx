@@ -33,8 +33,8 @@ export default function HomeSelectedWorkSection() {
           title={isEn ? "Products where clarity saves time" : "Produtos onde clareza economiza tempo"}
           description={
             isEn
-              ? "One real case from my work at ALFA Software, followed by independent studies in the same B2B universe: counter sales, purchasing, sales pipeline and now mobile ordering for repair shops."
-              : "Um case real do meu trabalho na ALFA Software e estudos autorais no mesmo universo B2B: balcão, compras, funil de vendas e, agora, pedido mobile para oficinas."
+              ? "One professional case from my work at ALFA Software, now in production, followed by independent studies in the same B2B universe: counter sales, purchasing, sales pipeline and mobile ordering for repair shops."
+              : "Um case profissional do meu trabalho na ALFA Software, hoje em produção, e estudos autorais no mesmo universo B2B: balcão, compras, funil de vendas e pedido mobile para oficinas."
           }
           action={
             <Link
@@ -67,38 +67,39 @@ export default function HomeSelectedWorkSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {explorations
               .filter((c) => CASE_CARDS[c.slug])
               .map((cs) => (
                 <CaseCard key={cs.id} caseStudy={cs} variant="compact" />
               ))}
-
-            <Link
-              href="/decision-lab"
-              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-[#0F2A22] p-6 text-white ring-1 ring-[#1F4A3D] transition-transform hover:-translate-y-0.5 motion-reduce:transform-none"
-            >
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-[radial-gradient(#ffffff1a_1px,transparent_1px)] [background-size:18px_18px]"
-              />
-              <div className="relative space-y-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
-                  <FlaskConical className="h-5 w-5 text-[#5EE0BF]" />
-                </span>
-                <h3 className="text-xl font-semibold tracking-tight">UX Decision Lab</h3>
-                <p className="text-sm leading-relaxed text-white/70">
-                  {isEn
-                    ? "An interactive simulator of how I diagnose a problem, prioritize, pick a solution and write acceptance criteria."
-                    : "Simulador interativo de como diagnostico um problema, priorizo, escolho a solução e escrevo critérios de aceite."}
-                </p>
-              </div>
-              <span className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-[#5EE0BF]">
-                {isEn ? "Try the simulator" : "Testar o simulador"}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
           </div>
+
+          <Link
+            href="/decision-lab"
+            className="group flex flex-col gap-4 rounded-2xl border border-[#24302B] px-5 py-4 transition-colors hover:border-[#33413B] hover:bg-[#0F1513] sm:flex-row sm:items-center"
+          >
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#121A17] ring-1 ring-[#24302B]">
+              <FlaskConical className="h-4 w-4 text-[#8C9C95]" aria-hidden />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-[#F2F5F3]">
+                UX Decision Lab
+                <span className="ml-2 text-xs font-normal text-[#8C9C95]">
+                  {isEn ? "Interactive exercise · fictional scenarios" : "Exercício interativo · cenários fictícios"}
+                </span>
+              </span>
+              <span className="mt-0.5 block text-sm text-[#8C9C95]">
+                {isEn
+                  ? "How I prioritize problems, choose a solution and plan tests, in a step-by-step simulator."
+                  : "Como priorizo problemas, escolho uma solução e planejo testes, num simulador passo a passo."}
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#3DDBB0]">
+              {isEn ? "Open" : "Abrir"}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </span>
+          </Link>
         </div>
       </div>
     </section>

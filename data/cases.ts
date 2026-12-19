@@ -10,9 +10,9 @@ export const casesData: CaseStudy[] = [
     number: "01",
     title: "ALFA ERP: Evolução da experiência de um sistema de gestão para autopeças",
     subtitle:
-      "Como redesenhei fluxos de vendas, fechamento de pedidos e reposição de estoque para deixar um sistema real mais claro, rápido e seguro no dia a dia.",
+      "Como redesenhei o balcão de vendas, o fechamento de pedidos e a sugestão de compras de um ERP de autopeças. As três rotinas estão em produção; as telas do case são reconstruções sob NDA.",
     category: "ERP Corporativo • Setor de Autopeças (Case Real)",
-    year: "2020 - Atual",
+    year: "2023 - Atual",
     company: "ALFA Software (Versão Anonimizada • NDA-Safe)",
     role: "Product Designer",
     duration: "Atuação Contínua em Produto Real",
@@ -29,7 +29,7 @@ export const casesData: CaseStudy[] = [
     conceptBadge: "NDA-SAFE",
 
     overview:
-      "O ALFA ERP é um sistema de gestão usado diariamente por distribuidoras e lojas de autopeças. Na ALFA Software, participei de perto da evolução do produto: entendi as dores dos clientes, organizei fluxos, desenhei telas no Figma e acompanhei a entrega junto aos desenvolvedores em frentes como vendas, fechamento de pedidos e compras.",
+      "O ALFA ERP é um sistema de gestão usado diariamente por distribuidoras e lojas de autopeças. Na ALFA Software, atuo na evolução do produto desde 2023 como Product Designer, depois de conduzir mais de 15 implantações como Analista de Negócios (2020–2023): entendi as dores dos clientes, organizei fluxos, desenhei telas no Figma e acompanhei a entrega junto aos desenvolvedores em frentes como vendas, fechamento de pedidos e compras.",
     context:
       "Meu trabalho conectava o que o cliente precisava na operação, as regras fiscais e comerciais do negócio e o que fazia sentido construir com o time técnico.",
     problem:
@@ -65,8 +65,8 @@ export const casesData: CaseStudy[] = [
         "Como transformar reclamações do suporte em melhorias claras para desenvolvimento e testes?",
       ],
       activities: [
-        "Participação direta em mais de 15 implantações completas em clientes B2B",
-        "Criação de um roteiro simples para registrar e priorizar feedbacks reais",
+        "Condução de mais de 15 implantações completas em clientes B2B (2020–2023)",
+        "Roteiro próprio para registrar e priorizar feedbacks",
         "Criação de guias visuais ilustrados para ajudar no treinamento dos clientes",
       ],
     },
@@ -75,7 +75,7 @@ export const casesData: CaseStudy[] = [
       {
         hypothesis: "Mostrar primeiro o essencial na rotina rápida",
         rationale:
-          "Deixar opções raras recolhidas mantém a tela limpa para 90% dos atendimentos sem tirar recursos avançados.",
+          "Deixar opções raras recolhidas mantém a tela limpa para a maior parte dos atendimentos sem tirar recursos avançados.",
       },
       {
         hypothesis: "Componentes padronizados + revisão de QA",
@@ -110,7 +110,7 @@ export const casesData: CaseStudy[] = [
     ],
 
     process: [
-      "01. Escuta em Campo & 15+ Implantações B2B",
+      "01. Escuta em Campo & Implantações B2B",
       "02. Organização dos Feedbacks dos Clientes",
       "03. Rascunhos, Fluxos & Protótipos no Figma",
       "04. Biblioteca de Componentes & Testes (QA)",
@@ -122,7 +122,7 @@ export const casesData: CaseStudy[] = [
       description:
         "Fluxo contínuo aplicado na ALFA Software para transformar problemas reais de uso em telas melhores.",
       diagramSteps: [
-        "Campo: Observação real em mais de 15 implantações em clientes",
+        "Campo: Observação em implantações e treinamentos",
         "Prioridade: Registro organizado das principais dores e dúvidas",
         "Design: Fluxos claros e componentes padronizados no Figma",
         "Entrega: Alinhamento com devs, testes de QA e apoio no treinamento",
@@ -145,8 +145,8 @@ export const casesData: CaseStudy[] = [
       description:
         "Padronização de tabelas, botões e alertas no Figma acompanhada de manuais ilustrados para os clientes.",
       systemHighlights: [
-        "Componentes prontos que aceleraram o desenho de novas telas do ERP",
-        "Base de apoio visual com passo a passo simples para reduzir chamados",
+        "Componentes reutilizáveis para as telas redesenhadas do ERP",
+        "Base de apoio visual com passo a passo simples para treinamento",
       ],
     },
 
@@ -162,8 +162,8 @@ export const casesData: CaseStudy[] = [
       description:
         "Revisão dos fluxos com usuários reais somada a testes detalhados antes da atualização e apoio no pós-entrega.",
       findings: [
-        "Menos dúvidas repetidas durante o treinamento de novos operadores",
-        "Fluxos críticos mais fáceis de entender sem depender de decorar códigos",
+        "Estoque livre × reservado confundia vendedores (achado de teste)",
+        "Erros fiscais e de desconto só apareciam na emissão (achado de teste)",
       ],
     },
 
@@ -172,14 +172,14 @@ export const casesData: CaseStudy[] = [
         "Evolução contínua de um ERP real baseada em vivência de campo, organização visual e parceria próxima com o desenvolvimento.",
       keyFeatures: [
         {
-          title: "15+ Implantações B2B na Prática",
+          title: "15+ Implantações Conduzidas (2020–2023)",
           description:
             "Contato direto com a operação real de Compras, Vendas, Estoque e Financeiro.",
         },
         {
-          title: "Roteiro Oficial de Feedbacks",
+          title: "Roteiro Próprio de Feedbacks",
           description:
-            "Método adotado internamente para organizar pedidos e dores reais dos clientes.",
+            "Roteiro de uso próprio para organizar pedidos e dores dos clientes.",
         },
         {
           title: "Componentes no Figma & QA",
@@ -196,28 +196,23 @@ export const casesData: CaseStudy[] = [
 
     results: {
       summary:
-        "Entregas reais construídas na ALFA Software (2020 - Atual), respeitando o sigilo do projeto:",
+        "Entregas na ALFA Software (2023 - Atual), respeitando o sigilo do projeto:",
       metrics: [
         {
           label: "Vivência Real",
-          value: "15+ Implantações B2B",
+          value: "15+ Implantações Conduzidas",
           type: "real",
         },
         {
-          label: "Processo Adotado",
-          value: "Método Oficial de Feedbacks",
-          type: "real",
-        },
-        {
-          label: "Resultado Prático",
-          value: "Treinamento Mais Simples",
+          label: "Status",
+          value: "Três Rotinas em Produção",
           type: "real",
         },
       ],
     },
 
     learnings: [
-      "Em sistemas de gestão usados 8 horas por dia, clareza visual vale muito mais do que efeitos decorativos.",
+      "Em sistemas de gestão usados o dia todo, clareza visual vale muito mais do que efeitos decorativos.",
       "Conhecer bem as regras de negócio ajuda o designer a conversar de igual para igual com engenharia e QA.",
       "Componentes organizados e bons guias visuais economizam tempo do time inteiro.",
     ],

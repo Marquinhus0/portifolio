@@ -46,8 +46,15 @@ type Approval = "rascunho" | "aguardando" | "aprovado" | "gerado";
 const UI = {
   pt: {
     modules: { balcao: "Balcão", fechamento: "Fechamento", compras: "Compras" } as Record<Module, string>,
-    before: "Antes",
-    after: "Depois",
+    before: "Tela anterior",
+    after: "Redesenho",
+    variantLabel: "Versão da tela",
+    badgeBefore: "Tela anterior · reconstrução",
+    badgeAfter: "Redesenho · reconstrução conceitual",
+    badgeAfterNote: "O redesenho está em produção. Esta tela é uma reconstrução do fluxo, não uma captura da versão implementada.",
+    badgeBeforeNote: "Recriada a partir da análise da tela antiga, com quantidades aproximadas de campos e ícones.",
+    notice:
+      "Representação conceitual baseada em padrões observados na experiência profissional. Interfaces, empresa fictícia e dados apresentados foram reconstruídos e não representam capturas literais do ambiente de produção.",
     reset: "Recomeçar",
     window: "ALFA ERP · Loja Centro",
     user: "Operador 03",
@@ -142,7 +149,7 @@ const UI = {
     } as Record<Approval, string>,
     simulateApprove: "Simular aprovação",
     // antes
-    legacyIcons: "11 ações sem rótulo",
+    legacyIcons: "Ações sem rótulo",
     legacyEmit: "Emitir NF",
     legacyError: "Rejeição 778: Informado NCM inexistente [nItem:2]",
     legacyErrorTitle: "Erro",
@@ -158,8 +165,15 @@ const UI = {
   },
   en: {
     modules: { balcao: "Counter", fechamento: "Checkout", compras: "Purchasing" } as Record<Module, string>,
-    before: "Before",
-    after: "After",
+    before: "Previous screen",
+    after: "Redesign",
+    variantLabel: "Screen version",
+    badgeBefore: "Previous screen · rebuild",
+    badgeAfter: "Redesign · conceptual rebuild",
+    badgeAfterNote: "The redesign is in production. This screen rebuilds the flow; it is not a capture of the shipped version.",
+    badgeBeforeNote: "Recreated from an analysis of the old screen, with approximate numbers of fields and icons.",
+    notice:
+      "Conceptual representation based on patterns observed in professional experience. Interfaces, the fictional company and the data shown were rebuilt and are not literal captures of the production environment.",
     reset: "Start over",
     window: "ALFA ERP · Downtown store",
     user: "Operator 03",
@@ -250,7 +264,7 @@ const UI = {
       gerado: "Order created",
     } as Record<Approval, string>,
     simulateApprove: "Simulate approval",
-    legacyIcons: "11 unlabeled actions",
+    legacyIcons: "Unlabeled actions",
     legacyEmit: "Issue invoice",
     legacyError: "Rejection 778: Invalid NCM informed [nItem:2]",
     legacyErrorTitle: "Error",
@@ -272,9 +286,9 @@ const NOTES: Record<"pt" | "en", Record<Module, Record<Variant, string[]>>> = {
   pt: {
     balcao: {
       antes: [
-        "Nove campos de busca: o vendedor precisa saber onde digitar código, referência ou veículo.",
+        "Vários campos de busca separados: o vendedor precisa saber onde digitar código, referência ou veículo.",
         "“Est.” soma livre e reservado. Dá para prometer uma peça que já tem dono.",
-        "Onze ícones sem nome por linha, e o pedido não aparece enquanto se cota.",
+        "Uma fileira de ícones sem nome por linha, e o pedido não aparece enquanto se cota.",
       ],
       depois: [
         "Uma busca só. O chip mostra como o termo foi lido: código, veículo ou peça.",
@@ -284,7 +298,7 @@ const NOTES: Record<"pt" | "en", Record<Module, Record<Variant, string[]>>> = {
     },
     fechamento: {
       antes: [
-        "Oito blocos de uma vez: placa e peso têm o mesmo peso do total.",
+        "Muitos blocos de uma vez: placa e peso têm o mesmo peso do total.",
         "Nenhum aviso durante o preenchimento.",
         "Clique em Emitir NF: o erro aparece só no fim, em linguagem técnica.",
       ],
@@ -296,7 +310,7 @@ const NOTES: Record<"pt" | "en", Record<Module, Record<Variant, string[]>>> = {
     },
     compras: {
       antes: [
-        "22 filtros no topo e nenhum atalho para o que é urgente.",
+        "Dezenas de filtros no topo e nenhum atalho para o que é urgente.",
         "Siglas como VDA, MED e MC exigem decorar o significado.",
         "Fornecedor e aprovação ficam fora da tela: o pedido acaba numa planilha.",
       ],
@@ -310,9 +324,9 @@ const NOTES: Record<"pt" | "en", Record<Module, Record<Variant, string[]>>> = {
   en: {
     balcao: {
       antes: [
-        "Nine search fields: sellers must know where to type a code, reference or vehicle.",
+        "Several separate search fields: sellers must know where to type a code, reference or vehicle.",
         "“Stk.” adds free and reserved. It's easy to promise a part that's already taken.",
-        "Eleven unlabeled icons per row, and the order is hidden while quoting.",
+        "A strip of unlabeled icons per row, and the order is hidden while quoting.",
       ],
       depois: [
         "One search. The chip shows how the term was read: code, vehicle or part.",
@@ -322,7 +336,7 @@ const NOTES: Record<"pt" | "en", Record<Module, Record<Variant, string[]>>> = {
     },
     fechamento: {
       antes: [
-        "Eight blocks at once: plate and weight weigh as much as the total.",
+        "Many blocks at once: plate and weight weigh as much as the total.",
         "No warnings while filling in.",
         "Click Issue invoice: the error only shows at the end, in technical language.",
       ],
@@ -334,7 +348,7 @@ const NOTES: Record<"pt" | "en", Record<Module, Record<Variant, string[]>>> = {
     },
     compras: {
       antes: [
-        "22 filters at the top and no shortcut to what's urgent.",
+        "Dozens of filters at the top and no shortcut to what's urgent.",
         "Acronyms like VDA, MED and MC must be memorized.",
         "Supplier and approval live off-screen: the order ends up in a spreadsheet.",
       ],
@@ -500,7 +514,7 @@ export default function ErpWorkspace() {
             </button>
           ))}
         </div>
-        <div className="flex rounded-full bg-[#121A17] p-1 ring-1 ring-[#24302B]" aria-label="Antes / Depois">
+        <div className="flex rounded-full bg-[#121A17] p-1 ring-1 ring-[#24302B]" role="group" aria-label={t.variantLabel}>
           {(["antes", "depois"] as Variant[]).map((v) => (
             <button
               key={v}
@@ -522,6 +536,23 @@ export default function ErpWorkspace() {
           <RotateCcw className="h-3.5 w-3.5" />
           {t.reset}
         </button>
+      </div>
+
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
+        <span
+          className="inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ring-1"
+          style={
+            variant === "antes"
+              ? { background: "#2A1414", color: "#F3B4B4", boxShadow: "inset 0 0 0 1px #7A2E2E" }
+              : { background: "#0F1B33", color: "#A9C6FF", boxShadow: "inset 0 0 0 1px #2F6FE4" }
+          }
+        >
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: variant === "antes" ? "#E06C6C" : "#8DB6FF" }} />
+          {variant === "antes" ? t.badgeBefore : t.badgeAfter}
+        </span>
+        <p className="min-w-[14rem] flex-1 text-xs leading-relaxed text-[#8C9C95]">
+          {variant === "antes" ? t.badgeBeforeNote : t.badgeAfterNote}
+        </p>
       </div>
 
       <p className="text-xs text-[#8C9C95] lg:hidden">{t.scrollHint}</p>
@@ -678,6 +709,10 @@ export default function ErpWorkspace() {
           ))}
         </ol>
       </div>
+
+      <p role="note" className="flex items-start gap-2.5 border-l-2 border-[#4A5A53] pl-3 text-xs leading-relaxed text-[#8C9C95]">
+        {t.notice}
+      </p>
     </div>
   );
 }

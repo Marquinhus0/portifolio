@@ -34,7 +34,7 @@ export const CAREER_METRICS: Record<Locale, CareerMetricItem[]> = {
     },
     {
       value: "15+",
-      label: "Implantações Acompanhadas",
+      label: "Implantações Conduzidas",
       sub: "Compras, Vendas, Financeiro e Estoque",
     },
   ],
@@ -56,7 +56,7 @@ export const CAREER_METRICS: Record<Locale, CareerMetricItem[]> = {
     },
     {
       value: "15+",
-      label: "ERP Implementations",
+      label: "ERP Rollouts Led",
       sub: "Purchasing, Sales, Finance & Inventory",
     },
   ],
@@ -69,7 +69,7 @@ export const ALFA_NARRATIVE: Record<Locale, AlfaNarrativeContent> = {
     summary:
       "Estou na ALFA Software desde 2020. Comecei implantando sistemas ERP direto nos clientes (2020 a 2023) e, desde 2023, atuo como Product Designer criando fluxos mais simples, interfaces claras no Figma e acompanhando a entrega com o time de desenvolvimento.",
     paragraphs: [
-      "Minha entrada no mundo de produtos digitais aconteceu na prática, dentro da operação dos clientes. Entre 2020 e 2023, como Analista de Negócios na ALFA Software, participei de mais de 15 implantações de ERP no setor de autopeças, acompanhando rotinas de compras, vendas, estoque e financeiro desde o primeiro treinamento até o sistema entrar no ar.",
+      "Minha entrada no mundo de produtos digitais aconteceu na prática, dentro da operação dos clientes. Entre 2020 e 2023, como Analista de Negócios na ALFA Software, conduzi mais de 15 implantações de ERP no setor de autopeças, acompanhando rotinas de compras, vendas, estoque e financeiro desde o primeiro treinamento até o sistema entrar no ar.",
       "Ver de perto onde as pessoas tinham dúvidas me mostrou algo importante: na maioria das vezes, o problema não era falta de recurso no sistema, mas telas confusas e cheias de informação ao mesmo tempo.",
       "Em 2023, fiz a transição para Product Designer na própria empresa. Hoje uso toda essa bagagem de negócio para ouvir usuários, organizar fluxos, desenhar telas e componentes no Figma e testar cada detalhe junto com os desenvolvedores antes de lançar.",
     ],
@@ -82,7 +82,7 @@ export const ALFA_NARRATIVE: Record<Locale, AlfaNarrativeContent> = {
     summary:
       "I have been at ALFA Software since 2020. I started implementing ERP systems directly with clients (2020 to 2023), and since 2023 I work as a Product Designer creating clearer workflows, Figma interfaces, and validating releases with engineering.",
     paragraphs: [
-      "My path into digital products started inside real daily operations. From 2020 to 2023, as a Business Analyst at ALFA Software, I took part in over 15 ERP implementations for auto parts companies, supporting purchasing, sales, inventory, and finance teams from training to go-live.",
+      "My path into digital products started inside real daily operations. From 2020 to 2023, as a Business Analyst at ALFA Software, I led over 15 ERP implementations for auto parts companies, supporting purchasing, sales, inventory, and finance teams from training to go-live.",
       "Sitting next to users showed me something clear: most struggles weren't caused by missing features, but by crowded screens trying to show everything at once.",
       "In 2023, I transitioned into Product Designer at ALFA. Today, I use that business background to listen to users, organize workflows, design interfaces and components in Figma, and test everything with developers before release.",
     ],
@@ -92,8 +92,8 @@ export const ALFA_NARRATIVE: Record<Locale, AlfaNarrativeContent> = {
 };
 
 export const RESUME_SUMMARY: Record<Locale, string> = {
-  pt: "Product Designer na ALFA Software (desde 2023), com experiência anterior como Analista de Negócios ERP (2020 a 2023) e participação em mais de 15 implantações. Atuo na pesquisa com usuários, organização de fluxos, criação de interfaces e Design System no Figma, definição de critérios de aceite e testes funcionais junto ao time de desenvolvimento.",
-  en: "Product Designer at ALFA Software (since 2023), with prior experience as an ERP Business Analyst (2020 to 2023) across 15+ implementations. Focused on user research, workflow organization, Figma interfaces and Design Systems, acceptance criteria, and functional testing with developers.",
+  pt: "Product Designer na ALFA Software (desde 2023), com experiência anterior como Analista de Negócios ERP (2020 a 2023) tendo conduzido mais de 15 implantações. Atuo na pesquisa com usuários, organização de fluxos, criação de interfaces e Design System no Figma, definição de critérios de aceite e testes funcionais junto ao time de desenvolvimento.",
+  en: "Product Designer at ALFA Software (since 2023), with prior experience as an ERP Business Analyst (2020 to 2023), having led 15+ implementations. Focused on user research, workflow organization, Figma interfaces and Design Systems, acceptance criteria, and functional testing with developers.",
 };
 
 export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
@@ -113,9 +113,9 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
         "Testes funcionais (QA) antes de publicar melhorias e apoio em treinamentos",
       ],
       impacts: [
-        "Telas de balcão, fechamento de pedido e compras mais limpas e fáceis de aprender",
-        "Biblioteca de componentes organizada no Figma, agilizando novas entregas do time",
-        "Menos retrabalho no desenvolvimento graças à definição clara de estados de erro e validação",
+        "Balcão, fechamento de pedido e sugestão de compras redesenhados e em produção",
+        "Biblioteca de componentes no Figma usada nas telas redesenhadas",
+        "Estados de erro e validação definidos nos critérios de aceite antes do desenvolvimento",
       ],
       technologies: [
         "Figma",
@@ -135,17 +135,16 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
       description:
         "Ponte direta entre os clientes e a equipe técnica. Levantava necessidades, configurava processos do ERP e acompanhava implantações do levantamento ao go-live.",
       responsibilities: [
-        "Participação em mais de 15 implantações completas de ERP, do levantamento à entrada no ar",
-        "Criação de um modelo prático para organizar feedbacks de clientes, adotado oficialmente pela empresa",
+        "Condução de mais de 15 implantações completas de ERP, do levantamento à entrada no ar",
+        "Criação de um roteiro próprio para registrar e organizar feedbacks de clientes",
         "Documentação visual com fluxos e telas para facilitar o entendimento das regras de negócio",
         "Reestruturação das páginas e informações do site institucional da empresa",
         "Criação de manuais práticos e vídeos curtos de treinamento para clientes",
         "Atendimento e análise das rotinas de Compras, Vendas, Estoque e Financeiro",
       ],
       impacts: [
-        "Mais de 15 empresas implantadas e operando nos módulos principais do ERP",
-        "Processo de coleta de feedbacks organizado e usado como padrão pela equipe",
-        "Base de materiais visuais que reduziu dúvidas básicas no suporte",
+        "Mais de 15 implantações conduzidas nos módulos principais do ERP",
+        "Manuais e vídeos de treinamento entregues aos clientes",
       ],
       technologies: [
         "Análise de Negócios",
@@ -194,9 +193,9 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
         "Pre-release functional testing (QA) and support during client onboarding",
       ],
       impacts: [
-        "Cleaner, easier-to-learn screens across sales counter, order closing, and purchasing",
-        "Shared Figma component library speeding up new screen delivery",
-        "Less engineering rework by defining empty, loading, and error states upfront",
+        "Counter, checkout and purchase suggestions redesigned and in production",
+        "Figma component library used across the redesigned screens",
+        "Empty, loading and error states defined in acceptance criteria before development",
       ],
       technologies: [
         "Figma",
@@ -216,17 +215,16 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
       description:
         "Direct bridge between clients and the tech team, mapping daily routines, validating ERP rules, and supporting full implementations.",
       responsibilities: [
-        "Participated in 15+ full ERP implementations from initial setup to go-live",
-        "Created a clear method to collect and organize customer feedback, adopted company-wide",
+        "Led 15+ full ERP implementations from initial setup to go-live",
+        "Created my own script to log and organize customer feedback",
         "Built visual documentation with flows and wireframes to explain business rules",
         "Restructured the content and navigation of the company's website",
         "Produced practical guides and training videos for customers",
         "Supported daily workflows across Purchasing, Sales, Inventory, and Finance",
       ],
       impacts: [
-        "15+ client companies onboarded across core ERP modules",
-        "Customer feedback method adopted as the team's official standard",
-        "Visual guides that reduced recurring basic support questions",
+        "15+ rollouts led across core ERP modules",
+        "Training guides and videos delivered to clients",
       ],
       technologies: [
         "Business Analysis",
