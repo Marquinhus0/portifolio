@@ -30,7 +30,7 @@ const TRANSITION_STAGES = {
       org: "ALFA Software",
       role: "Analista de Negócios ERP",
       shift:
-        "Mais de 15 implantações de ERP no setor de autopeças (Compras, Vendas, Estoque e Financeiro), treinamentos e criação do modelo oficial de feedbacks da empresa.",
+        "Mais de 15 implantações de ERP conduzidas no setor de autopeças (Compras, Vendas, Estoque e Financeiro), treinamentos e um roteiro próprio de registro de feedbacks.",
     },
     {
       period: "2023 - Atual",
@@ -53,7 +53,7 @@ const TRANSITION_STAGES = {
       org: "ALFA Software",
       role: "ERP Business Analyst",
       shift:
-        "15+ ERP implementations in the auto parts sector (Purchasing, Sales, Inventory, Finance), client training, and creating the company's official feedback method.",
+        "Led 15+ ERP implementations in the auto parts sector (Purchasing, Sales, Inventory, Finance), client training, and my own feedback logging script.",
     },
     {
       period: "2023 - Present",

@@ -21,9 +21,9 @@ export default function Hero() {
         ctaResume: "Resume",
         facts: [
           { value: "2020", label: "at ALFA Software, auto parts ERP" },
-          { value: "15+", label: "ERP rollouts followed on site" },
+          { value: "15+", label: "ERP rollouts led (2020–2023)" },
           { value: "2023", label: "from Business Analyst to Product Designer" },
-          { value: "6", label: "case studies: 1 real, 5 independent" },
+          { value: "6", label: "cases: 1 professional, 5 independent studies" },
         ],
       }
     : {
@@ -38,9 +38,9 @@ export default function Hero() {
         ctaResume: "Currículo",
         facts: [
           { value: "2020", label: "na ALFA Software, ERP de autopeças" },
-          { value: "15+", label: "implantações de ERP acompanhadas" },
+          { value: "15+", label: "implantações de ERP conduzidas (2020–2023)" },
           { value: "2023", label: "de Analista de Negócios a Product Designer" },
-          { value: "6", label: "cases: 1 real e 5 estudos autorais" },
+          { value: "6", label: "cases: 1 profissional e 5 estudos autorais" },
         ],
       };
 

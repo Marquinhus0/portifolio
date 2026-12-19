@@ -35,8 +35,8 @@ export default function ExperienceTimeline() {
             </h2>
             <p className="text-sm sm:text-base text-[#BCC8C2] leading-relaxed">
               {isEn
-                ? "My path at ALFA Software combines hands-on experience from 15+ ERP implementations with daily Product Design work."
-                : "Minha trajetória na ALFA Software junta a vivência em mais de 15 implantações de ERP com o trabalho diário de Product Design."}
+                ? "My path at ALFA Software combines hands-on experience from leading 15+ ERP implementations with daily Product Design work."
+                : "Minha trajetória na ALFA Software junta a vivência de mais de 15 implantações de ERP conduzidas com o trabalho diário de Product Design."}
             </p>
           </div>
         </div>
@@ -54,8 +54,8 @@ export default function ExperienceTimeline() {
             </span>
             <span className="text-[#8C9C95]">
               {isEn
-                ? "15+ ERP Implementations • Auto Parts"
-                : "15+ Implantações de ERP • Autopeças"}
+                ? "15+ ERP Rollouts Led • Auto Parts"
+                : "15+ Implantações Conduzidas • Autopeças"}
             </span>
           </div>
 
@@ -69,8 +69,8 @@ export default function ExperienceTimeline() {
               </h3>
               <p className="text-xs text-[#BCC8C2] leading-relaxed">
                 {isEn
-                  ? "Participated in 15+ ERP implementations (Purchasing, Sales, Inventory, Finance), trained clients, created visual guides, and built the company's official customer feedback model."
-                  : "Participei de mais de 15 implantações de ERP (Compras, Vendas, Estoque e Financeiro), treinei equipes de clientes e criei o modelo oficial de feedbacks da empresa."}
+                  ? "Led 15+ ERP implementations (Purchasing, Sales, Inventory, Finance), trained clients, created visual guides and my own customer feedback script."
+                  : "Conduzi mais de 15 implantações de ERP (Compras, Vendas, Estoque e Financeiro), treinei equipes de clientes, criei guias visuais e um roteiro próprio de registro de feedbacks."}
               </p>
             </div>
 

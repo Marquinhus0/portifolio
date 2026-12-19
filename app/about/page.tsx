@@ -4,7 +4,7 @@ import AboutPageClient from "@/components/AboutPageClient";
 export const metadata: Metadata = {
   title: "Sobre & Design System",
   description:
-    "Trajetória de Marcus Ritta em ERPs corporativos, 15+ implantações B2B na ALFA Software, abordagem de produto e tokens de Design System.",
+    "Trajetória de Marcus Ritta em ERPs corporativos, 15+ implantações B2B conduzidas na ALFA Software, abordagem de produto e tokens de Design System.",
   openGraph: {
     title: "Sobre & Design System | Marcus Ritta",
     description:
