@@ -508,7 +508,7 @@ export const WORK_PAGE_TRANSLATIONS = {
     eyebrow: "[Projetos]",
     title: "Projetos selecionados",
     subtitle:
-      "Meu case real em ERP na ALFA Software e estudos autorais em B2B, CRM, vídeo interativo e mobile, todos com foco em fluxos claros e protótipos navegáveis.",
+      "Um case real de ERP na ALFA Software e estudos autorais em compras, CRM, mobile B2B, vídeo e social. Todos com fluxos claros e protótipos navegáveis.",
     filterLabel: "Filtrar:",
     showing: (shown: number, total: number) => `Mostrando ${shown} de ${total} projetos`,
     filters: {
@@ -527,7 +527,7 @@ export const WORK_PAGE_TRANSLATIONS = {
     eyebrow: "[Projects]",
     title: "Selected projects",
     subtitle:
-      "My real-world ERP case at ALFA Software alongside independent studies in B2B, CRM, interactive video, and mobile, built around clear flows and live prototypes.",
+      "One real ERP case at ALFA Software plus independent studies in procurement, CRM, B2B mobile, video and social. All with clear flows and navigable prototypes.",
     filterLabel: "Filter:",
     showing: (shown: number, total: number) => `Showing ${shown} of ${total} projects`,
     filters: {

@@ -134,24 +134,24 @@ export default function SkillsGrid() {
   return (
     <section
       id="competencias"
-      className="scroll-mt-20 py-20 md:py-28 border-b border-[#D8E3DD] bg-white"
+      className="scroll-mt-20 py-20 md:py-28 border-b border-[#24302B] bg-[#121A17]"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D8E3DD]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#24302B]">
           <div className="space-y-3 max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#0A7B64] font-semibold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0A7B64]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
               <span>
-                {isEn ? "04 // Core Skills" : "04 // Competências"}
+                {isEn ? "Core Skills" : "Competências"}
               </span>
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111A16]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F2F5F3]">
               {isEn
                 ? "Skills organized across 5 practical areas"
                 : "Habilidades organizadas em 5 frentes práticas"}
             </h2>
-            <p className="text-sm sm:text-base text-[#2B3933] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#BCC8C2] leading-relaxed">
               {isEn
                 ? "Tools are means to solve problems. Here is how I combine product thinking, UX, interface craft, code, and quality checks."
                 : "Ferramentas servem para resolver problemas. Abaixo estão as áreas que conecto no meu dia a dia como Product Designer."}
@@ -166,22 +166,22 @@ export default function SkillsGrid() {
             return (
               <div
                 key={pillar.category}
-                className={`${colSpan} p-6 sm:p-7 rounded-sm border border-[#D8E3DD] bg-[#F6F9F7]/70 hover:bg-white hover:border-[#0A7B64] transition-all flex flex-col justify-between space-y-5 shadow-sm`}
+                className={`${colSpan} p-6 sm:p-7 rounded-sm border border-[#24302B] bg-[#0B100E]/70 hover:bg-[#121A17] hover:border-[#2BB894] transition-all flex flex-col justify-between space-y-5 shadow-sm`}
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#D8E3DD] pb-3">
-                    <h3 className="text-base sm:text-lg font-semibold text-[#111A16] tracking-tight font-mono">
+                  <div className="flex items-center justify-between border-b border-[#24302B] pb-3">
+                    <h3 className="text-base sm:text-lg font-semibold text-[#F2F5F3] tracking-tight font-mono">
                       {pillar.category}
                     </h3>
-                    <span className="px-2 py-0.5 text-xs font-mono text-[#0A7B64] bg-[#E3F3EE] rounded-sm font-semibold">
+                    <span className="px-2 py-0.5 text-xs font-mono text-[#3DDBB0] bg-[#0F2A22] rounded-sm font-semibold">
                       0{idx + 1}
                     </span>
                   </div>
 
-                  <p className="text-xs font-medium text-[#111A16] leading-snug">
+                  <p className="text-xs font-medium text-[#F2F5F3] leading-snug">
                     {pillar.subtitle}
                   </p>
-                  <p className="text-xs text-[#51635B] leading-relaxed">
+                  <p className="text-xs text-[#8C9C95] leading-relaxed">
                     {pillar.roleContext}
                   </p>
                 </div>
@@ -190,9 +190,9 @@ export default function SkillsGrid() {
                   {pillar.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-3 py-1.5 text-xs font-mono font-medium text-[#111A16] bg-white border border-[#CBD8D1] rounded-sm inline-flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-mono font-medium text-[#F2F5F3] bg-[#121A17] border border-[#2C3833] rounded-sm inline-flex items-center gap-1.5"
                     >
-                      <CheckCircle2 className="w-3 h-3 text-[#0A7B64] shrink-0" />
+                      <CheckCircle2 className="w-3 h-3 text-[#3DDBB0] shrink-0" />
                       <span>{skill}</span>
                     </span>
                   ))}
@@ -203,16 +203,16 @@ export default function SkillsGrid() {
         </div>
 
         {/* Positioning Note */}
-        <div className="p-4 sm:p-5 rounded-sm bg-[#E3F3EE]/60 border border-[#0A7B64]/25 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2.5 text-[#111A16] font-medium">
-            <Layers className="w-4 h-4 text-[#0A7B64] shrink-0" />
+        <div className="p-4 sm:p-5 rounded-sm bg-[#0F2A22]/60 border border-[#2BB894]/25 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-2.5 text-[#F2F5F3] font-medium">
+            <Layers className="w-4 h-4 text-[#3DDBB0] shrink-0" />
             <span>
               {isEn
                 ? "Main focus: Product Designer who understands business, Front-End, and QA."
                 : "Foco principal: Product Designer com base sólida em negócios, Front-End e QA."}
             </span>
           </div>
-          <span className="font-mono text-[#0A7B64] font-semibold uppercase tracking-wider">
+          <span className="font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
             Product • UX • Design • Tech • QA
           </span>
         </div>

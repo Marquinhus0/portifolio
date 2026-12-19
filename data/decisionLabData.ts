@@ -27,12 +27,12 @@ export interface DecisionScenarioPreview {
 
 export const DECISION_LAB_COPY = {
   pt: {
-    eyebrow: "[UX Decision Lab • Simulador Prático em 8 Etapas]",
-    pageTitle: "Simule decisões reais de produto em ERP, Estoque e CRM.",
+    eyebrow: "UX Decision Lab · Simulador de decisões",
+    pageTitle: "Tome as decisões de produto de um sistema B2B",
     pageSubtitle:
-      "Cenários didáticos e autorais para praticar na pele: entenda o problema, escolha o que resolver primeiro, compare soluções, veja o antes e depois do fluxo e defina os testes de qualidade (QA).",
+      "Três cenários autorais: frente de caixa, estoque e CRM. Você escolhe o que resolver primeiro, decide entre soluções que sempre custam alguma coisa e define o que testar. No fim, compara seu caminho com o que eu faria e por quê.",
     ndaNotice:
-      "Exercício autoral e didático: todos os cenários foram criados para demonstrar como penso decisões de produto, sem usar dados ou telas de clientes.",
+      "Exercício autoral. Os cenários foram criados para mostrar como penso decisões de produto, sem dados nem telas de clientes. Leva uns 5 minutos por cenário.",
     preview: {
       eyebrow: "[UX Decision Lab • Simulador Prático]",
       title: "Tome decisões de produto e veja o impacto na hora.",
@@ -44,12 +44,12 @@ export const DECISION_LAB_COPY = {
     },
   },
   en: {
-    eyebrow: "[UX Decision Lab • Practical 8-Step Simulator]",
-    pageTitle: "Simulate real product decisions across POS, Inventory & CRM.",
+    eyebrow: "UX Decision Lab · Decision simulator",
+    pageTitle: "Make the product decisions for a B2B system",
     pageSubtitle:
-      "Didactic, authorial scenarios to practice step by step: understand the problem, set priorities, compare solutions, see the before/after flow, and define quality checks (QA).",
+      "Three original scenarios: checkout, inventory and CRM. You pick what to fix first, choose between solutions that always cost something and define what to test. At the end, compare your path with what I'd do and why.",
     ndaNotice:
-      "Authorial, didactic exercise: all scenarios were created to show how I approach product decisions without exposing client screens or data.",
+      "Original exercise. The scenarios were made to show how I think about product decisions, with no client data or screens. About 5 minutes per scenario.",
     preview: {
       eyebrow: "[UX Decision Lab • Practical Simulator]",
       title: "Make product decisions and see the impact right away.",

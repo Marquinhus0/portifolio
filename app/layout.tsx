@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,6 +7,11 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { getSiteUrl } from "@/lib/site";
 
 const SITE_URL = getSiteUrl();
+
+export const viewport: Viewport = {
+  themeColor: "#0B100E",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,16 +78,16 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#F6F9F7] text-[#111A16] font-sans min-h-screen flex flex-col selection:bg-[#0A7B64] selection:text-white">
+      <body className="bg-[#0B100E] text-[#F2F5F3] font-sans min-h-screen flex flex-col selection:bg-[#3DDBB0] selection:text-[#0B100E]">
         <LanguageProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#0A7B64] focus:text-white focus:font-mono focus:text-xs focus:font-bold focus:rounded-sm focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#0E8F73] focus:text-white focus:font-mono focus:text-xs focus:font-bold focus:rounded-sm focus:shadow-lg"
           >
             Pular para o conteúdo principal / Skip to main content
           </a>
           {/* Subtle architectural dot grid on off-white greenish canvas */}
-          <div className="ambient-grid fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(#CBD8D1_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+          <div className="ambient-grid fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(#1E2925_1px,transparent_1px)] [background-size:24px_24px] opacity-60" />
 
           <Navbar />
           <CommandCenterLauncher />

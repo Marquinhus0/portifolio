@@ -6,7 +6,7 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-01",
     slug: "erp-enterprise-redesign",
-    coverImage: "/cases/erp-enterprise-cover.jpg",
+    coverImage: "/cases/erp-alfa-cover.jpg",
     number: "01",
     title: "ALFA ERP: Evolução da experiência de um sistema de gestão para autopeças",
     subtitle:
@@ -225,14 +225,152 @@ export const casesData: CaseStudy[] = [
     galleryPlaceholders: [],
   },
 
+
+  // 02 — PEÇA CERTA: Mobile B2B para oficinas (Estudo Autoral, dados fictícios)
+  {
+    id: "case-06",
+    slug: "peca-certa-mobile-b2b",
+    coverImage: "/cases/peca-certa-cover.jpg",
+    number: "02",
+    title: "Peça Certa: pedido de autopeças pela placa do carro",
+    subtitle:
+      "App mobile para oficinas pedirem peças à distribuidora pela placa, com compatibilidade, preço e prazo de entrega na mesma tela.",
+    category: "Estudo Autoral Mobile B2B • Autopeças & Oficinas",
+    year: "2026 (Estudo Autoral)",
+    company: "Estudo Autoral (Dados Fictícios)",
+    role: "Product Designer (end-to-end)",
+    duration: "Jornada, fluxos, UI, estados de erro e protótipo em código",
+    tags: ["Estudo Autoral", "Mobile B2B", "Autopeças", "Estados de Erro", "Protótipo"],
+    featured: true,
+    isConcept: true,
+    conceptBadge: "ESTUDO AUTORAL",
+    conceptNote:
+      "Parte de uma situação vista nas implantações de ERP. Marcas, placas, preços e estoques são fictícios; números de medição são metas.",
+
+    overview:
+      "Oficinas pequenas não têm estoque e pedem peças à distribuidora por WhatsApp e telefone. O Peça Certa troca essa conversa por um app onde a busca começa pela placa do carro.",
+    context:
+      "O vendedor de balcão atende balcão, telefone e WhatsApp ao mesmo tempo e precisa traduzir áudios e fotos em itens do ERP.",
+    problem:
+      "Pedidos vagos geram vai e volta sobre versão e motor, e a peça errada deixa o carro parado no elevador.",
+
+    users: [
+      {
+        target: "Mecânico / dono de oficina",
+        needs: "Achar a peça que serve no carro e saber preço e prazo antes de ligar para o cliente.",
+        behaviors: "Usa o celular com uma mão, no galpão, com sinal fraco.",
+        painPoints: "Peça errada, repetir informações a cada mensagem, não saber quando a peça chega.",
+      },
+      {
+        target: "Vendedor de balcão e televendas",
+        needs: "Receber pedidos completos com o veículo identificado.",
+        painPoints: "Áudios longos, fotos sem contexto e devoluções por aplicação errada.",
+      },
+    ],
+    research: {
+      approach:
+        "Estudo autoral a partir da vivência em implantações de ERP em distribuidoras, com plano de teste moderado com mecânicos e vendedores.",
+      keyQuestions: [
+        "Começar pela placa reduz o vai e volta sobre versão e motor?",
+        "Mostrar o prazo em minutos muda a escolha entre marcas?",
+        "Que ressalva de aplicação o mecânico precisa ver antes de pedir?",
+      ],
+      activities: [
+        "Mapeamento da jornada atual via WhatsApp",
+        "Personas do mecânico e do vendedor de balcão",
+        "Protótipo navegável com cenários de exceção",
+      ],
+    },
+    insights: [
+      {
+        title: "O problema real é confirmar que a peça serve",
+        description: "Achar a peça é fácil para quem conhece o catálogo; o erro nasce na aplicação (versão, motor, chassi).",
+      },
+      {
+        title: "Prazo pesa tanto quanto preço",
+        description: "Com o carro no elevador, chegar antes pode valer mais do que a opção mais barata.",
+      },
+    ],
+    opportunity: "Tirar a tradução do balcão do caminho crítico: o pedido já chega com veículo identificado e peça compatível.",
+    goals: [
+      "Pedido completo em menos de 2 minutos",
+      "Menos devoluções por aplicação errada",
+      "Menos pedidos que viram ligação para o balcão",
+    ],
+    constraints: [
+      "Uso com uma mão, mãos sujas e sinal fraco",
+      "Dependência de base de placas e de cálculo de prazo por filial",
+    ],
+    process: [
+      "01. Jornada atual e custo do pedido via WhatsApp",
+      "02. Personas e contexto de uso",
+      "03. Enquadramento, escopo e hipóteses",
+      "04. Decisões de design com alternativas",
+      "05. Protótipo e estados de exceção",
+      "06. Plano de medição",
+    ],
+    flows: {
+      title: "Placa → Sistema → Opções compatíveis → Pedido → Entrega",
+      description: "Fluxo principal em 4 toques, com o vendedor entrando apenas em exceções.",
+      diagramSteps: ["Placa", "Sistema", "Opções compatíveis", "Pedido com prazo", "Acompanhamento"],
+    },
+    wireframes: {
+      title: "Card de peça com compatibilidade, preço e prazo",
+      description: "O card concentra a informação que evita a devolução.",
+      focusPoints: ["Selo \"serve no seu carro\"", "Ressalva de aplicação em destaque", "Prazo de chegada ao lado do preço"],
+    },
+    ui: {
+      title: "UI mobile de alto contraste",
+      description: "Alvos grandes, ação principal no alcance do polegar e contraste para uso em galpão.",
+      systemHighlights: ["Botões de 56px", "Laranja reservado para ação e alerta", "Placa no padrão Mercosul"],
+    },
+    systemStates: [
+      { state: "Placa não encontrada", scenario: "Carro importado ou placa nova", solution: "Fallback por marca, modelo, ano e motor" },
+      { state: "Sem estoque na filial", scenario: "Peça só em outra filial", solution: "Outra filial com novo prazo e equivalente disponível" },
+      { state: "Sem conexão", scenario: "Sinal cai no galpão", solution: "Pedido salvo e enviado quando a conexão volta" },
+    ],
+    prototype: {
+      description: "Protótipo navegável em React com 4 cenários: caminho feliz, placa não encontrada, sem estoque e sem conexão.",
+      type: "Protótipo Mobile Interativo",
+      linkPlaceholder: "Disponível nesta página",
+    },
+    validation: {
+      method: "Plano de teste moderado",
+      description: "Teste com 5 mecânicos e 2 vendedores de balcão, comparando com pedidos via WhatsApp.",
+      findings: ["Ainda não testado: as metas abaixo orientam o piloto"],
+    },
+    solution: {
+      summary: "Busca pela placa, catálogo filtrado pelo veículo e pedido com prazo de chegada.",
+      keyFeatures: [
+        { title: "Busca pela placa", description: "Identifica marca, modelo, ano e motor antes do catálogo." },
+        { title: "Compatibilidade com ressalva", description: "Mostra o que conferir antes de pedir." },
+        { title: "Prazo ao lado do preço", description: "Ordenação padrão por tempo de chegada." },
+        { title: "Pedido preso à placa", description: "Histórico por carro para recompra e devolução." },
+      ],
+    },
+    results: {
+      summary: "Metas para um piloto (não são resultados):",
+      metrics: [
+        { label: "Tempo até o pedido", value: "< 2 min", type: "metric_goal" },
+        { label: "Devolução por aplicação errada", value: "−50%", type: "metric_goal" },
+        { label: "Pedidos que viram ligação", value: "< 15%", type: "metric_goal" },
+      ],
+    },
+    learnings: [
+      "No B2B mobile, a tela mais importante é a que evita o erro caro.",
+      "Desenhar exceções junto com o fluxo feliz já entrega critérios de aceite.",
+    ],
+    galleryPlaceholders: [],
+  },
+
   // CONCEPTUAL STUDIES (Estudos Autorais com Dados Fictícios)
   // 02 — SUPPLYHUB: B2B Procurement
   {
     id: "case-02",
     slug: "supplyhub-procurement-b2b",
-    coverImage: "/cases/supplyhub-cover.jpg",
-    number: "02",
-    title: "SUPPLYHUB: Plataforma B2B de Compras & Cotações",
+    coverImage: "/cases/supplyhub-studio-cover.jpg",
+    number: "03",
+    title: "SupplyHub: comprar pelo custo total, aprovar com contexto",
     subtitle:
       "Estudo autoral para organizar compras corporativas: abertura de pedido, cotação com vários fornecedores, cálculo do custo real (com impostos e frete) e aprovação por valor.",
     category: "Estudo Autoral B2B • Compras & Fornecedores",
@@ -253,7 +391,7 @@ export const casesData: CaseStudy[] = [
     conceptBadge: "ESTUDO AUTORAL B2B",
 
     overview:
-      "O SUPPLYHUB é um estudo autoral criado para organizar o ciclo de compras entre empresas: do pedido interno à comparação justa entre fornecedores e aprovação da diretoria.",
+      "O SupplyHub é um estudo autoral criado para organizar o ciclo de compras entre empresas: do pedido interno à comparação justa entre fornecedores e aprovação da diretoria.",
     context:
       "Em muitas indústrias e distribuidoras, as cotações chegam por e-mail e PDFs diferentes. Fica difícil somar preço unitário, impostos e frete sem errar na planilha ou atrasar a aprovação.",
     problem:
@@ -270,7 +408,16 @@ export const casesData: CaseStudy[] = [
           "Perde horas copiando valores de PDFs diferentes para montar planilhas na mão.",
       },
       {
-        target: "Perfil 02: Diretora Financeira (Cláudia, 48)",
+        target: "Perfil 02: Gerente de Compras (Bruno, 41)",
+        needs:
+          "Ver o comparativo e o motivo da escolha antes de aprovar, sem abrir planilha.",
+        behaviors:
+          "Aprova pedidos entre reuniões, muitas vezes pelo celular.",
+        painPoints:
+          "Aprovar sem contexto ou devolver pedindo mais informação e atrasar a compra.",
+      },
+      {
+        target: "Perfil 03: Diretora Financeira (Cláudia, 48)",
         needs:
           "Aprovar compras grandes com rapidez, vendo quanto foi economizado e por que aquele fornecedor foi escolhido.",
         behaviors:
@@ -351,7 +498,7 @@ export const casesData: CaseStudy[] = [
 
     prototype: {
       description:
-        "Painel interativo do SUPPLYHUB com tabela de cotações, comparação de fornecedores e fluxo de aprovação.",
+        "Painel interativo do SupplyHub com tabela de cotações, comparação de fornecedores e fluxo de aprovação.",
       type: "Protótipo Interativo de Compras B2B",
       linkPlaceholder: "Disponível nesta página",
     },
@@ -367,7 +514,7 @@ export const casesData: CaseStudy[] = [
 
     solution: {
       summary:
-        "O SUPPLYHUB substitui planilhas soltas por uma tela única onde comprar bem e aprovar com segurança fica simples.",
+        "O SupplyHub substitui planilhas soltas por uma tela única onde comprar bem e aprovar com segurança fica simples.",
       keyFeatures: [
         {
           title: "Comparação Automática de Custo Total",
@@ -416,9 +563,9 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-03",
     slug: "flow-crm-b2b",
-    coverImage: "/cases/flow-crm-cover.jpg",
-    number: "03",
-    title: "FLOW CRM: Funil de Vendas & Rotina Comercial B2B",
+    coverImage: "/cases/flow-crm-studio-cover.jpg",
+    number: "04",
+    title: "Flow CRM: o dia do vendedor B2B, sem negócio esquecido",
     subtitle:
       "Estudo autoral de CRM para vendas entre empresas: visão clara do funil, alertas de clientes sem retorno e ações rápidas para o vendedor ganhar tempo.",
     category: "Estudo Autoral CRM • Vendas B2B",
@@ -456,7 +603,7 @@ export const casesData: CaseStudy[] = [
           "Esquecer retornos importantes na correria e perder tempo preenchendo telas lentas.",
       },
       {
-        target: "Perfil 02: Gestor Comercial (Marcus, 35)",
+        target: "Perfil 02: Gestora Comercial (Renata, 38)",
         needs:
           "Enxergar o valor total em negociação, destravar propostas paradas e saber por que negócios foram perdidos.",
         behaviors:
@@ -708,19 +855,19 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-04",
     slug: "frame-interactive-video",
-    coverImage: "/cases/frame-cover.jpg",
-    number: "04",
-    title: "FRAME: Player de Vídeo Interativo para Estudo",
+    coverImage: "/cases/frame-studio-cover.jpg",
+    number: "05",
+    title: "Frame: um YouTube melhorado",
     subtitle:
-      "Plataforma conceitual de vídeo onde capítulos, materiais de apoio, transcrição e anotações funcionam ao lado da aula sem precisar pausar.",
-    category: "Estudo Autoral • Vídeo Interativo & Educação",
+      "Player com o layout familiar do YouTube e funções que ele não tem: capítulos inteligentes, busca no que foi dito, notas com minuto, resumo e modo foco.",
+    category: "Estudo Autoral • Vídeo",
     year: "2024 (Estudo Autoral)",
     company: "Projeto Autoral",
     role: "Product Designer (Experiência do Player, Fluxos & Protótipo)",
     duration: "4 semanas (Conceito, Fluxos e Protótipo Interativo)",
     tags: [
       "Vídeo Interativo",
-      "Educação & Estudo",
+      "YouTube melhorado",
       "Player UX",
       "Notas Sincronizadas",
       "Atalhos de Teclado",
@@ -731,11 +878,11 @@ export const casesData: CaseStudy[] = [
     conceptBadge: "ESTUDO AUTORAL",
 
     overview:
-      "O FRAME é um estudo de player de vídeo pensado para quem assiste aulas, palestras e conteúdos técnicos. Ele permite ver links citados, ler a fala do vídeo e anotar ideias no minuto exato sem precisar pausar a reprodução.",
+      "O Frame é um estudo de player de vídeo que mantém o layout familiar do YouTube e acrescenta o que ele não tem: capítulos inteligentes, busca no que foi dito, notas com minuto, resumo e modo foco.",
     context:
-      "Nos players comuns, materiais extras ficam escondidos lá embaixo na descrição. Quando a pessoa sai da tela cheia para procurar um link ou anotar algo, acaba abrindo outras abas e perdendo a concentração.",
+      "O YouTube é ótimo para assistir, mas ruim para usar o vídeo: achar um trecho, lembrar o que foi dito e anotar exigem arrastar a barra, abrir menus escondidos e sair do player.",
     problem:
-      "Como consultar materiais citados em uma aula e fazer boas anotações sem interromper o vídeo nem sair da tela?",
+      "Como manter o YouTube tão fácil quanto ele já é, mas útil para quem precisa achar, entender e guardar o que viu?",
 
     users: [
       {
@@ -993,9 +1140,9 @@ export const casesData: CaseStudy[] = [
   {
     id: "case-05",
     slug: "pulse-social-network",
-    coverImage: "/cases/pulse-cover.jpg",
-    number: "05",
-    title: "PULSE: Rede Social Mobile por Assuntos e Comunidades",
+    coverImage: "/cases/pulse-dark-cover.jpg",
+    number: "06",
+    title: "Pulse: rede social por assuntos",
     subtitle:
       "Estudo autoral de aplicativo social que organiza o conteúdo pelos temas que você gosta, sem disputa por curtidas nem feed bagunçado.",
     category: "Estudo Autoral • App Mobile & Comunidades",
