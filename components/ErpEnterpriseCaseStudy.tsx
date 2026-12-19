@@ -32,6 +32,8 @@ const EVIDENCE_STYLE: Record<Evidence, { fg: string; bg: string; ring: string }>
   analysis: { fg: "#F0C674", bg: "#2A2110", ring: "#5C4A1F" },
   goal: { fg: "#BCC8C2", bg: "transparent", ring: "#4A5A53" },
   rebuild: { fg: "#BCC8C2", bg: "#1A211E", ring: "#33413B" },
+  hypothesis: { fg: "#D9B8FF", bg: "#1E1530", ring: "#4A3770" },
+  pending: { fg: "#8C9C95", bg: "transparent", ring: "#33413B" },
 };
 
 function Tag({ tag, label }: { tag: Evidence; label: string }) {
@@ -39,13 +41,13 @@ function Tag({ tag, label }: { tag: Evidence; label: string }) {
   return (
     <span
       className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${
-        tag === "goal" ? "border border-dashed" : ""
+        tag === "goal" || tag === "pending" ? "border border-dashed" : ""
       }`}
       style={{
         color: s.fg,
         background: s.bg,
-        borderColor: tag === "goal" ? s.ring : undefined,
-        boxShadow: tag === "goal" ? undefined : `inset 0 0 0 1px ${s.ring}`,
+        borderColor: tag === "goal" || tag === "pending" ? s.ring : undefined,
+        boxShadow: tag === "goal" || tag === "pending" ? undefined : `inset 0 0 0 1px ${s.ring}`,
       }}
     >
       {label}
@@ -280,9 +282,19 @@ export default function ErpEnterpriseCaseStudy({
                 </p>
                 <p className="mt-2 text-lg font-semibold tracking-tight">{r.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#BCC8C2]">{r.body}</p>
+                <ul className="mt-4 space-y-2 border-t border-[#1E2925] pt-4">
+                  {r.items.map((it) => (
+                    <li key={it} className="flex gap-2.5 text-sm text-[#BCC8C2]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#4A5A53]" aria-hidden />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm font-medium text-[#F2F5F3]">{r.inCase}</p>
               </li>
             ))}
           </ol>
+          <p className="text-sm text-[#8C9C95]">{c.context.timelineNote}</p>
         </div>
 
         <div className="space-y-4">
@@ -358,7 +370,15 @@ export default function ErpEnterpriseCaseStudy({
 
       {/* 03 TESTES E INSIGHTS */}
       <Section id="testes" tone="raised" eyebrow={c.research.eyebrow} title={c.research.title} intro={c.research.intro}>
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B] sm:p-8" style={{ boxShadow: `inset 4px 0 0 ${ACCENT}` }}>
+          <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: ACCENT_SOFT }}>
+            {c.research.objectiveTitle}
+          </p>
+          <p className="mt-2 text-lg leading-relaxed sm:text-xl">{c.research.objective}</p>
+        </div>
+
+        <H3>{c.research.contextTitle}</H3>
+        <div className="-mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:col-span-9">
             {c.research.methods.map((m) => (
               <div key={m.title} className="rounded-2xl bg-[#0B100E] p-6 ring-1 ring-[#24302B]">
@@ -382,6 +402,32 @@ export default function ErpEnterpriseCaseStudy({
         </div>
 
         <div className="space-y-4">
+          <H3>{c.research.tasksTitle}</H3>
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {c.research.tasks.map((tk, i) => (
+              <li key={tk.task} className="rounded-2xl bg-[#0B100E] p-5 ring-1 ring-[#24302B]">
+                <p className="font-mono text-xs tabular-nums" style={{ color: ACCENT_SOFT }}>
+                  T{i + 1} · <span className="font-sans text-[#8C9C95]">{tk.routine}</span>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#F2F5F3]">{tk.task}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="space-y-4">
+          <H3 aside={<Tag tag="observed" label={ev.observed} />}>{c.research.behaviorsTitle}</H3>
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {c.research.behaviors.map((b) => (
+              <li key={b} className="flex gap-3 rounded-2xl bg-[#0B100E] p-5 text-sm leading-relaxed text-[#BCC8C2] ring-1 ring-[#24302B]">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: ACCENT }} aria-hidden />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-4">
           <H3 aside={<Tag tag="observed" label={ev.observed} />}>{c.research.findingsTitle}</H3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {c.research.findings.map((f) => (
@@ -402,6 +448,27 @@ export default function ErpEnterpriseCaseStudy({
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="space-y-4">
+          <H3>{c.research.iterationsTitle}</H3>
+          <p className="max-w-3xl text-sm leading-relaxed text-[#BCC8C2]">{c.research.iterationsIntro}</p>
+          <ol className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {c.research.iterations.map((it) => (
+              <li key={it.area} className="rounded-2xl bg-[#0B100E] p-5 ring-1 ring-[#24302B]">
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <span className="rounded-md bg-[#1E2925] px-1.5 py-0.5 font-mono text-[11px] text-[#8C9C95]">v1</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#4A5A53]" aria-hidden />
+                  <span className="rounded-md px-1.5 py-0.5 font-mono text-[11px] text-white" style={{ background: ACCENT_STRONG }}>
+                    final
+                  </span>
+                  <span className="ml-1">{it.area}</span>
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#BCC8C2]">{it.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-[#8C9C95]">{c.research.iterationsNote}</p>
         </div>
 
         <div className="space-y-4">
@@ -719,6 +786,23 @@ export default function ErpEnterpriseCaseStudy({
 
         <div className="space-y-4">
           <H3>{c.exploration.materialTitle}</H3>
+          <p className="text-sm text-[#BCC8C2]">{c.exploration.materialIntro}</p>
+          <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+            <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+              <span className="col-span-4">{c.exploration.materialCols.item}</span>
+              <span className="col-span-2">{c.exploration.materialCols.status}</span>
+              <span className="col-span-6">{c.exploration.materialCols.where}</span>
+            </div>
+            {c.exploration.materialIndex.map((m) => (
+              <div key={m.item} className="grid grid-cols-1 items-center gap-2 border-t border-[#1E2925] px-6 py-4 md:grid-cols-12 md:gap-6">
+                <p className="font-semibold md:col-span-4">{m.item}</p>
+                <div className="md:col-span-2">
+                  <Tag tag={m.status} label={ev[m.status]} />
+                </div>
+                <p className="text-sm text-[#BCC8C2] md:col-span-6">{m.where}</p>
+              </div>
+            ))}
+          </div>
           {material.length > 0 && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {material.map((m) => (
@@ -811,6 +895,11 @@ export default function ErpEnterpriseCaseStudy({
           </div>
         </div>
 
+        <div className="rounded-2xl border border-dashed border-[#33413B] p-6">
+          <p className="font-semibold">{c.results.measuredTitle}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#BCC8C2]">{c.results.measured}</p>
+        </div>
+
         <div className="space-y-4">
           <H3>{c.results.indicatorsTitle}</H3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -862,6 +951,18 @@ export default function ErpEnterpriseCaseStudy({
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <H3 aside={<Tag tag="hypothesis" label={ev.hypothesis} />}>{c.results.hypothesesTitle}</H3>
+          <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+            {c.results.hypotheses.map((h) => (
+              <div key={h.hypothesis} className="grid grid-cols-1 gap-1 border-t border-white/10 px-6 py-4 first:border-t-0 md:grid-cols-12 md:gap-6">
+                <p className="font-medium md:col-span-7">{h.hypothesis}</p>
+                <p className="text-sm text-[#8C9C95] md:col-span-5">{h.status}</p>
+              </div>
+            ))}
           </div>
         </div>
 

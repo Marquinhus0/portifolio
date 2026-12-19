@@ -26,8 +26,37 @@ export interface PecaCertaContent {
     title: string;
     intro: string;
     personas: { name: string; role: string; quote: string; needs: string[]; pains: string[] }[];
+    personaNote: string;
     constraintsTitle: string;
     constraints: { title: string; body: string }[];
+  };
+  plate: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    criteria: string[];
+    verdictLabels: { chosen: string; fallback: string; discarded: string };
+    options: { name: string; verdict: "chosen" | "fallback" | "discarded"; scores: string[]; note: string }[];
+    risksTitle: string;
+    risks: string[];
+  };
+  architecture: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    inLabel: string;
+    outLabel: string;
+    tabs: { name: string; purpose: string; screens: { name: string; proto: boolean }[] }[];
+    principlesTitle: string;
+    principles: string[];
+  };
+  flow: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    cols: { screen: string; happy: string; branch: string };
+    protoLabel: string;
+    steps: { screen: string; happy: string; branch?: string; proto: boolean; branchProto?: boolean }[];
   };
   framing: {
     eyebrow: string;
@@ -69,7 +98,27 @@ export interface PecaCertaContent {
     eyebrow: string;
     title: string;
     intro: string;
-    items: { state: string; when: string; response: string }[];
+    compatTitle: string;
+    compatIntro: string;
+    compatCols: { level: string; signal: string; action: string };
+    compat: { level: string; tone: "ok" | "warn" | "unknown" | "no"; signal: string; action: string }[];
+    errorsTitle: string;
+    errorsCols: { error: string; cause: string; recovery: string };
+    errors: { error: string; cause: string; recovery: string }[];
+  };
+  validation: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    questionsTitle: string;
+    questions: string[];
+    methodTitle: string;
+    method: { label: string; value: string }[];
+    tasksTitle: string;
+    tasks: string[];
+    successTitle: string;
+    success: string[];
+    pilotTitle: string;
   };
   metrics: {
     eyebrow: string;
@@ -99,16 +148,19 @@ const pt: PecaCertaContent = {
     { label: "Entregas", value: "Jornada, fluxos, UI, estados, protótipo" },
   ],
   transparency:
-    "Estudo autoral. Parte de uma situação que vi de perto nas implantações de ERP em distribuidoras de autopeças (pedidos chegando por telefone e WhatsApp enquanto o vendedor atende o balcão). Marcas, placas, preços e estoques são fictícios. Os números em \"Como medir\" são metas para teste, não resultados.",
+    "Estudo autoral, ainda não testado com usuários. Parte de uma situação que vi de perto nas implantações de ERP em distribuidoras de autopeças (pedidos chegando por telefone e WhatsApp enquanto o vendedor atende o balcão). Marcas, placas, preços e estoques são fictícios. Os números do plano de validação são metas, não resultados.",
   nav: [
     { id: "resumo", label: "Resumo" },
-    { id: "contexto", label: "Contexto" },
+    { id: "contexto", label: "Jornada atual" },
     { id: "usuarios", label: "Quem usa" },
     { id: "problema", label: "Problema" },
+    { id: "placa", label: "Por que a placa" },
+    { id: "arquitetura", label: "Arquitetura" },
+    { id: "fluxo", label: "Fluxo do pedido" },
     { id: "decisoes", label: "Decisões" },
     { id: "prototipo", label: "Protótipo" },
-    { id: "estados", label: "Estados" },
-    { id: "medir", label: "Como medir" },
+    { id: "estados", label: "Estados e erros" },
+    { id: "validacao", label: "Validação" },
     { id: "aprendizados", label: "Aprendizados" },
   ],
   tldr: [
@@ -122,15 +174,15 @@ const pt: PecaCertaContent = {
     },
     {
       label: "Meu papel",
-      text: "Do enquadramento do problema ao protótipo em código: jornada atual, personas, arquitetura mobile, UI, estados de erro e plano de medição.",
+      text: "Do enquadramento do problema ao protótipo em código: jornada atual, personas, arquitetura mobile, fluxo completo, UI, estados de erro e plano de validação.",
     },
     {
-      label: "Como saberia que deu certo",
+      label: "Metas (não são resultados)",
       text: "Pedido completo em menos de 2 minutos, menos devoluções por aplicação errada e menos pedidos que precisam virar ligação para o balcão.",
     },
   ],
   context: {
-    eyebrow: "Contexto",
+    eyebrow: "Jornada atual",
     title: "Hoje o pedido acontece numa conversa de WhatsApp",
     intro:
       "Uma oficina pequena não tem estoque. Quando o carro entra no elevador, o mecânico descobre a peça que precisa e pede para a distribuidora mais próxima. O caminho costuma ser este:",
@@ -170,6 +222,7 @@ const pt: PecaCertaContent = {
         pains: ["Áudios longos e fotos sem contexto", "Pedido que volta por aplicação errada", "Confirmar a mesma coisa várias vezes"],
       },
     ],
+    personaNote: "Personas fictícias, montadas a partir do que vi em distribuidoras. As frases são ilustrativas, não citações de entrevistas.",
     constraintsTitle: "Onde o app é usado",
     constraints: [
       { title: "Mãos sujas e uma mão livre", body: "Alvos grandes, ações principais no alcance do polegar e pouca digitação." },
@@ -195,11 +248,135 @@ const pt: PecaCertaContent = {
       "Gestão de ordem de serviço da oficina",
       "Marketplace com várias distribuidoras",
     ],
-    hypothesesTitle: "Hipóteses e como eu testaria",
+    hypothesesTitle: "Hipóteses (ainda não testadas)",
     hypotheses: [
       { hypothesis: "Começar pela placa reduz o vai e volta sobre versão e motor.", test: "Teste moderado com 5 mecânicos: pedir 3 peças reais, contando quantas vezes a pessoa precisa confirmar o veículo." },
       { hypothesis: "Mostrar prazo em minutos muda a escolha entre marcas.", test: "Comparar a escolha com e sem o prazo visível no card (teste A/B no protótipo)." },
       { hypothesis: "O mecânico confia mais num \"serve no seu carro\" com a ressalva explícita do que num selo genérico.", test: "Entrevista após a tarefa: o que você conferiria antes de confirmar?" },
+    ],
+  },
+  plate: {
+    eyebrow: "Por que a placa",
+    title: "A placa é o único dado que o mecânico sempre tem à mão.",
+    intro:
+      "Comparei quatro pontos de entrada para a busca. A avaliação é deste estudo, feita a partir da jornada atual, e é uma das coisas que o plano de validação precisa confirmar.",
+    criteria: ["Identifica a versão exata", "Esforço com uma mão", "Funciona sem saber o nome da peça", "Dependência técnica"],
+    verdictLabels: { chosen: "Escolhida", fallback: "Alternativa", discarded: "Descartada" },
+    options: [
+      {
+        name: "Placa (digitada ou pela câmera)",
+        verdict: "chosen",
+        scores: ["Alta: marca, modelo, ano e motor", "Baixo: 7 caracteres ou uma foto", "Sim", "Base de placas"],
+        note: "Entrada principal.",
+      },
+      {
+        name: "Marca, modelo, ano e motor",
+        verdict: "fallback",
+        scores: ["Alta, se a pessoa souber o motor", "Médio: 4 escolhas", "Sim", "Baixa"],
+        note: "Usada quando a placa não é encontrada.",
+      },
+      {
+        name: "Texto livre",
+        verdict: "discarded",
+        scores: ["Baixa: “pastilha do Onix” tem 3 respostas", "Alto: digitação", "Não", "Busca com sinônimos"],
+        note: "Repete o problema do áudio no WhatsApp.",
+      },
+      {
+        name: "Código da peça",
+        verdict: "discarded",
+        scores: ["Alta", "Médio", "Não: exige saber o código", "Baixa"],
+        note: "Serve a quem já sabe o código, não à primeira busca.",
+      },
+    ],
+    risksTitle: "Riscos que a escolha traz, e a resposta de cada um",
+    risks: [
+      "Placa nova ou importada fora da base: escolha do veículo em 4 passos, mantendo a placa digitada.",
+      "Peça que muda no meio do ano-modelo: ressalva de aplicação no card e confirmação antes de pedir.",
+      "Câmera em luz ruim ou placa suja: digitar continua sempre disponível.",
+    ],
+  },
+  architecture: {
+    eyebrow: "Arquitetura mobile",
+    title: "Três abas, uma tarefa principal.",
+    intro:
+      "A barra inferior segue o que o mecânico faz, na ordem de frequência: pedir peça, acompanhar o pedido e cuidar da conta da oficina com a distribuidora.",
+    inLabel: "No protótipo",
+    outLabel: "Desenhado, fora do protótipo",
+    tabs: [
+      {
+        name: "Buscar",
+        purpose: "Pedir a peça certa para um carro.",
+        screens: [
+          { name: "Início com campo de placa", proto: true },
+          { name: "Veículo identificado e sistemas", proto: true },
+          { name: "Opções que servem no carro", proto: true },
+          { name: "Carrinho e confirmação", proto: true },
+        ],
+      },
+      {
+        name: "Pedidos",
+        purpose: "Saber onde está a peça e resolver o que deu errado.",
+        screens: [
+          { name: "Acompanhamento da entrega", proto: true },
+          { name: "Histórico por placa", proto: false },
+          { name: "Devolução e recompra", proto: false },
+        ],
+      },
+      {
+        name: "Oficina",
+        purpose: "Conta da oficina com a distribuidora.",
+        screens: [
+          { name: "Limite de crédito e faturas", proto: false },
+          { name: "Usuários da oficina", proto: false },
+          { name: "Filial e vendedor responsável", proto: false },
+        ],
+      },
+    ],
+    principlesTitle: "Regras da arquitetura",
+    principles: [
+      "A ação principal de cada tela fica no alcance do polegar.",
+      "O veículo identificado acompanha o pedido até a confirmação, para não pedir peça para o carro errado.",
+      "Voltar nunca apaga o carrinho.",
+    ],
+  },
+  flow: {
+    eyebrow: "Fluxo do pedido",
+    title: "Do carro no elevador à peça na bancada.",
+    intro: "O fluxo completo, com o caminho principal e o desvio de cada etapa. A etiqueta mostra o que dá para experimentar no protótipo.",
+    cols: { screen: "Etapa", happy: "Caminho principal", branch: "Quando algo dá errado" },
+    protoLabel: "No protótipo",
+    steps: [
+      {
+        screen: "Início",
+        happy: "Digita ou fotografa a placa.",
+        branch: "Placa não encontrada: escolhe marca, modelo, ano e motor.",
+        proto: true,
+        branchProto: true,
+      },
+      { screen: "Veículo", happy: "Confere o carro identificado e escolhe o sistema (freios, suspensão…).", branch: "Não é este carro: corrige pela escolha manual.", proto: true },
+      {
+        screen: "Opções",
+        happy: "Compara até 3 peças que servem, ordenadas por prazo de chegada.",
+        branch: "Sem estoque na filial: outra filial com prazo novo ou equivalente disponível.",
+        proto: true,
+        branchProto: true,
+      },
+      {
+        screen: "Ressalva",
+        happy: "Confirma o ponto de aplicação quando a peça muda no meio do ano-modelo.",
+        branch: "Não confere: escolhe outra opção ou chama o balcão com o pedido anexado.",
+        proto: true,
+      },
+      { screen: "Carrinho", happy: "Revisa preço, prazo e limite de crédito disponível.", branch: "Acima do limite: paga a diferença via Pix.", proto: true },
+      {
+        screen: "Confirmação",
+        happy: "Envia o pedido e vê o prazo de chegada.",
+        branch: "Sem conexão: o pedido fica na fila e sai quando o sinal volta.",
+        proto: true,
+        branchProto: true,
+      },
+      { screen: "Acompanhamento", happy: "Vê separação, saída e chegada da peça.", branch: "Atraso: prazo novo e contato do vendedor.", proto: true },
+      { screen: "Pós-entrega", happy: "O pedido fica no histórico da placa.", branch: "Não serviu: devolução pela placa, com motivo.", proto: false },
     ],
   },
   journey: {
@@ -280,13 +457,61 @@ const pt: PecaCertaContent = {
     eyebrow: "Estados e exceções",
     title: "O que acontece quando algo sai do caminho feliz",
     intro: "Em B2B a exceção é rotina. Defini cada estado com a resposta do app, que vira critério de aceite para o time.",
-    items: [
-      { state: "Placa não encontrada", when: "Carro importado, placa nova ou erro de digitação.", response: "Mantém a placa digitada, sugere conferir e oferece escolher o veículo por marca, modelo, ano e motor." },
-      { state: "Sem estoque na filial", when: "A peça existe, mas não na filial mais próxima.", response: "Mostra outra filial com o prazo novo e um equivalente disponível agora. Nunca um beco sem saída." },
-      { state: "Ressalva de aplicação", when: "A peça muda no meio do ano-modelo.", response: "Selo laranja com o que conferir antes de pedir. Pedido só segue depois de o mecânico confirmar." },
-      { state: "Limite de crédito", when: "O pedido passa do limite faturado da oficina.", response: "Mostra quanto falta, oferece pagar a diferença via Pix e avisa o vendedor responsável." },
-      { state: "Sem conexão", when: "Sinal cai no galpão.", response: "O carrinho fica salvo no aparelho e o pedido entra numa fila que é enviada quando a conexão volta, com aviso claro." },
+    compatTitle: "Estados de compatibilidade",
+    compatIntro: "Compatibilidade não é sim ou não. Defini quatro níveis, cada um com um sinal e uma ação.",
+    compatCols: { level: "Nível", signal: "Sinal no card", action: "O que o app faz" },
+    compat: [
+      { level: "Serve no seu carro", tone: "ok", signal: "Selo verde com o veículo.", action: "Adiciona direto ao carrinho." },
+      { level: "Serve com ressalva", tone: "warn", signal: "Selo laranja com o que conferir.", action: "O pedido só segue depois de o mecânico confirmar a ressalva." },
+      { level: "Aplicação não confirmada", tone: "unknown", signal: "Selo cinza.", action: "Permite pedir, mas sugere falar com o balcão, com o pedido anexado." },
+      { level: "Não serve", tone: "no", signal: "Não aparece na lista filtrada.", action: "Se chegar pelo histórico, aviso vermelho e a opção que serve." },
     ],
+    errorsTitle: "Erros e recuperação",
+    errorsCols: { error: "Erro", cause: "Quando acontece", recovery: "Como o app recupera" },
+    errors: [
+      { error: "Placa não encontrada", cause: "Carro importado, placa nova ou erro de digitação.", recovery: "Mantém a placa digitada, sugere conferir e oferece escolher o veículo por marca, modelo, ano e motor." },
+      { error: "Foto da placa ilegível", cause: "Luz forte, placa suja ou ângulo ruim.", recovery: "Abre o teclado com o que foi lido preenchido, para corrigir só o que faltou." },
+      { error: "Sem estoque na filial", cause: "A peça existe, mas não na filial mais próxima.", recovery: "Mostra outra filial com o prazo novo e um equivalente disponível agora. Nunca um beco sem saída." },
+      { error: "Limite de crédito", cause: "O pedido passa do limite faturado da oficina.", recovery: "Mostra quanto falta, oferece pagar a diferença via Pix e avisa o vendedor responsável." },
+      { error: "Sem conexão", cause: "O sinal cai no galpão.", recovery: "O carrinho fica salvo no aparelho e o pedido entra numa fila enviada quando a conexão volta, com aviso claro." },
+      { error: "Item cancelado na separação", cause: "A peça acabou entre o pedido e a separação.", recovery: "Avisa na hora, propõe o equivalente com prazo e ajusta o valor do pedido." },
+      { error: "Atraso na entrega", cause: "Rota ou separação demoraram mais que o previsto.", recovery: "Atualiza o prazo no acompanhamento e mostra o contato do vendedor." },
+      { error: "Peça não serviu", cause: "Aplicação diferente do esperado no carro.", recovery: "Devolução a partir do histórico da placa, com motivo, e sugestão da peça que serve." },
+    ],
+  },
+  validation: {
+    eyebrow: "Plano de validação",
+    title: "Como eu testaria antes de construir.",
+    intro: "Este estudo ainda não foi testado com usuários. Abaixo está o plano: o que perguntar, com quem, quais tarefas e o que conta como sucesso.",
+    questionsTitle: "Perguntas que o teste precisa responder",
+    questions: [
+      "O mecânico confia na identificação pela placa sem confirmar o carro por mensagem?",
+      "O prazo ao lado do preço muda a escolha da marca?",
+      "A ressalva de aplicação é lida antes de confirmar o pedido?",
+      "A escolha manual do veículo é rápida o bastante quando a placa falha?",
+    ],
+    methodTitle: "Método planejado",
+    method: [
+      { label: "Formato", value: "Teste moderado com o protótipo, na própria oficina" },
+      { label: "Participantes", value: "5 mecânicos e 2 vendedores de balcão" },
+      { label: "Duração", value: "Cerca de 30 min por sessão" },
+      { label: "Registro", value: "Tempo por tarefa, erros, pedidos de ajuda e entrevista curta no fim" },
+    ],
+    tasksTitle: "Tarefas",
+    tasks: [
+      "Pedir a pastilha de freio de um carro pela placa.",
+      "Pedir uma peça para um carro cuja placa não é encontrada.",
+      "Escolher entre três marcas com prazos diferentes.",
+      "Confirmar uma peça com ressalva de aplicação.",
+      "Fechar um pedido com o sinal caindo.",
+    ],
+    successTitle: "O que conta como sucesso em cada tarefa",
+    success: [
+      "Conclui sem pedir ajuda.",
+      "Não pede peça para o veículo errado.",
+      "Explica a ressalva com as próprias palavras.",
+    ],
+    pilotTitle: "Metas para um piloto com poucas oficinas",
   },
   metrics: {
     eyebrow: "Como medir",
@@ -329,16 +554,19 @@ const en: PecaCertaContent = {
     { label: "Deliverables", value: "Journey, flows, UI, states, prototype" },
   ],
   transparency:
-    "Independent study. It starts from a situation I saw first-hand during ERP rollouts at auto parts distributors (orders arriving by phone and WhatsApp while the rep serves the counter). Brands, plates, prices and stock are fictional. Numbers under \"How to measure\" are test targets, not results.",
+    "Independent study, not yet tested with users. It starts from a situation I saw first-hand during ERP rollouts at auto parts distributors (orders arriving by phone and WhatsApp while the rep serves the counter). Brands, plates, prices and stock are fictional. Numbers in the validation plan are targets, not results.",
   nav: [
     { id: "resumo", label: "Summary" },
-    { id: "contexto", label: "Context" },
+    { id: "contexto", label: "Current journey" },
     { id: "usuarios", label: "Users" },
     { id: "problema", label: "Problem" },
+    { id: "placa", label: "Why the plate" },
+    { id: "arquitetura", label: "Architecture" },
+    { id: "fluxo", label: "Order flow" },
     { id: "decisoes", label: "Decisions" },
     { id: "prototipo", label: "Prototype" },
-    { id: "estados", label: "States" },
-    { id: "medir", label: "Measuring" },
+    { id: "estados", label: "States & errors" },
+    { id: "validacao", label: "Validation" },
     { id: "aprendizados", label: "Learnings" },
   ],
   tldr: [
@@ -352,15 +580,15 @@ const en: PecaCertaContent = {
     },
     {
       label: "My role",
-      text: "From problem framing to coded prototype: current journey, personas, mobile architecture, UI, error states and a measurement plan.",
+      text: "From problem framing to coded prototype: current journey, personas, mobile architecture, full flow, UI, error states and a validation plan.",
     },
     {
-      label: "How I'd know it worked",
+      label: "Targets (not results)",
       text: "A full order in under 2 minutes, fewer returns caused by wrong fitment and fewer orders that turn into a phone call to the counter.",
     },
   ],
   context: {
-    eyebrow: "Context",
+    eyebrow: "Current journey",
     title: "Today, an order is a WhatsApp conversation",
     intro:
       "A small repair shop keeps no stock. When a car goes up on the lift, the mechanic finds the part needed and orders it from the nearest distributor. The path usually looks like this:",
@@ -399,6 +627,7 @@ const en: PecaCertaContent = {
         pains: ["Long voice notes and photos with no context", "Orders coming back for wrong fitment", "Confirming the same thing several times"],
       },
     ],
+    personaNote: "Fictional personas, built from what I saw at distributors. The quotes are illustrative, not from interviews.",
     constraintsTitle: "Where the app is used",
     constraints: [
       { title: "Dirty hands, one free hand", body: "Large targets, primary actions within thumb reach and little typing." },
@@ -420,11 +649,135 @@ const en: PecaCertaContent = {
       "Place an invoiced order and track delivery",
     ],
     outScope: ["Quotes for the car owner", "Shop work-order management", "Marketplace with several distributors"],
-    hypothesesTitle: "Hypotheses and how I'd test them",
+    hypothesesTitle: "Hypotheses (not tested yet)",
     hypotheses: [
       { hypothesis: "Starting from the plate cuts the back and forth about trim and engine.", test: "Moderated test with 5 mechanics ordering 3 real parts, counting how often they need to confirm the vehicle." },
       { hypothesis: "Showing delivery time in minutes changes the brand choice.", test: "Compare choices with and without ETA on the card (A/B in the prototype)." },
       { hypothesis: "Mechanics trust \"fits your car\" with an explicit caveat more than a generic badge.", test: "Post-task interview: what would you check before confirming?" },
+    ],
+  },
+  plate: {
+    eyebrow: "Why the plate",
+    title: "The plate is the one piece of data the mechanic always has.",
+    intro:
+      "I compared four entry points for search. The assessment belongs to this study, based on the current journey, and is one of the things the validation plan must confirm.",
+    criteria: ["Identifies the exact trim", "One-handed effort", "Works without knowing the part name", "Technical dependency"],
+    verdictLabels: { chosen: "Chosen", fallback: "Fallback", discarded: "Discarded" },
+    options: [
+      {
+        name: "Plate (typed or camera)",
+        verdict: "chosen",
+        scores: ["High: make, model, year and engine", "Low: 7 characters or a photo", "Yes", "Plate database"],
+        note: "Main entry.",
+      },
+      {
+        name: "Make, model, year and engine",
+        verdict: "fallback",
+        scores: ["High, if the engine is known", "Medium: 4 choices", "Yes", "Low"],
+        note: "Used when the plate isn't found.",
+      },
+      {
+        name: "Free text",
+        verdict: "discarded",
+        scores: ["Low: “Onix brake pads” has 3 answers", "High: typing", "No", "Search with synonyms"],
+        note: "Repeats the WhatsApp voice-note problem.",
+      },
+      {
+        name: "Part code",
+        verdict: "discarded",
+        scores: ["High", "Medium", "No: requires the code", "Low"],
+        note: "Serves people who already know the code, not a first search.",
+      },
+    ],
+    risksTitle: "Risks this choice brings, and the answer to each",
+    risks: [
+      "New or imported plate outside the database: pick the vehicle in 4 steps, keeping the typed plate.",
+      "Part that changes mid model-year: fitment caveat on the card and confirmation before ordering.",
+      "Camera in poor light or a dirty plate: typing is always available.",
+    ],
+  },
+  architecture: {
+    eyebrow: "Mobile architecture",
+    title: "Three tabs, one main task.",
+    intro:
+      "The bottom bar follows what mechanics do, by frequency: order a part, track the order and handle the shop's account with the distributor.",
+    inLabel: "In the prototype",
+    outLabel: "Designed, not in the prototype",
+    tabs: [
+      {
+        name: "Search",
+        purpose: "Order the right part for a car.",
+        screens: [
+          { name: "Home with plate field", proto: true },
+          { name: "Identified vehicle and systems", proto: true },
+          { name: "Options that fit the car", proto: true },
+          { name: "Cart and confirmation", proto: true },
+        ],
+      },
+      {
+        name: "Orders",
+        purpose: "Know where the part is and fix what went wrong.",
+        screens: [
+          { name: "Delivery tracking", proto: true },
+          { name: "History by plate", proto: false },
+          { name: "Returns and reorders", proto: false },
+        ],
+      },
+      {
+        name: "Shop",
+        purpose: "The shop's account with the distributor.",
+        screens: [
+          { name: "Credit limit and invoices", proto: false },
+          { name: "Shop users", proto: false },
+          { name: "Branch and account rep", proto: false },
+        ],
+      },
+    ],
+    principlesTitle: "Architecture rules",
+    principles: [
+      "Each screen's main action sits within thumb reach.",
+      "The identified vehicle stays with the order until confirmation, so nobody orders for the wrong car.",
+      "Going back never clears the cart.",
+    ],
+  },
+  flow: {
+    eyebrow: "Order flow",
+    title: "From the car on the lift to the part on the bench.",
+    intro: "The full flow, with the main path and the detour at each step. The label shows what you can try in the prototype.",
+    cols: { screen: "Step", happy: "Main path", branch: "When something goes wrong" },
+    protoLabel: "In prototype",
+    steps: [
+      {
+        screen: "Home",
+        happy: "Type or photograph the plate.",
+        branch: "Plate not found: pick make, model, year and engine.",
+        proto: true,
+        branchProto: true,
+      },
+      { screen: "Vehicle", happy: "Check the identified car and pick the system (brakes, suspension…).", branch: "Wrong car: fix it with manual selection.", proto: true },
+      {
+        screen: "Options",
+        happy: "Compare up to 3 parts that fit, sorted by arrival time.",
+        branch: "Out of stock at branch: another branch with a new ETA or an available equivalent.",
+        proto: true,
+        branchProto: true,
+      },
+      {
+        screen: "Caveat",
+        happy: "Confirm the fitment point when the part changes mid model-year.",
+        branch: "Doesn't match: pick another option or call the counter with the order attached.",
+        proto: true,
+      },
+      { screen: "Cart", happy: "Review price, ETA and available credit.", branch: "Over the limit: pay the difference via Pix.", proto: true },
+      {
+        screen: "Confirmation",
+        happy: "Send the order and see the arrival time.",
+        branch: "Offline: the order is queued and sent when the signal returns.",
+        proto: true,
+        branchProto: true,
+      },
+      { screen: "Tracking", happy: "See picking, dispatch and arrival.", branch: "Delay: new ETA and the rep's contact.", proto: true },
+      { screen: "After delivery", happy: "The order stays in the plate's history.", branch: "Didn't fit: return from the plate history, with a reason.", proto: false },
     ],
   },
   journey: {
@@ -492,13 +845,61 @@ const en: PecaCertaContent = {
     eyebrow: "States & exceptions",
     title: "What happens off the happy path",
     intro: "In B2B, exceptions are routine. I defined each state with the app's response, which becomes acceptance criteria for the team.",
-    items: [
-      { state: "Plate not found", when: "Imported car, new plate or typo.", response: "Keeps the typed plate, suggests checking it and offers picking the vehicle by make, model, year and engine." },
-      { state: "Out of stock at branch", when: "The part exists, but not at the nearest branch.", response: "Shows another branch with the new ETA and an equivalent available now. Never a dead end." },
-      { state: "Fitment caveat", when: "The part changes mid model-year.", response: "Orange badge with what to check before ordering. The order only proceeds after the mechanic confirms." },
-      { state: "Credit limit", when: "The order exceeds the shop's invoiced limit.", response: "Shows the gap, offers paying the difference via Pix and notifies the account rep." },
-      { state: "Offline", when: "Signal drops in the garage.", response: "The cart is saved on the device and the order is queued and sent when the connection returns, with a clear notice." },
+    compatTitle: "Fitment states",
+    compatIntro: "Fitment isn't yes or no. I defined four levels, each with a signal and an action.",
+    compatCols: { level: "Level", signal: "Signal on the card", action: "What the app does" },
+    compat: [
+      { level: "Fits your car", tone: "ok", signal: "Green badge with the vehicle.", action: "Adds straight to the cart." },
+      { level: "Fits with a caveat", tone: "warn", signal: "Orange badge with what to check.", action: "The order only proceeds after the mechanic confirms the caveat." },
+      { level: "Fitment not confirmed", tone: "unknown", signal: "Grey badge.", action: "Allows ordering, but suggests talking to the counter with the order attached." },
+      { level: "Doesn't fit", tone: "no", signal: "Not shown in the filtered list.", action: "If it comes from history, a red warning and the option that fits." },
     ],
+    errorsTitle: "Errors and recovery",
+    errorsCols: { error: "Error", cause: "When it happens", recovery: "How the app recovers" },
+    errors: [
+      { error: "Plate not found", cause: "Imported car, new plate or typo.", recovery: "Keeps the typed plate, suggests checking it and offers picking the vehicle by make, model, year and engine." },
+      { error: "Unreadable plate photo", cause: "Bright light, dirty plate or bad angle.", recovery: "Opens the keyboard prefilled with what was read, so only the missing part needs fixing." },
+      { error: "Out of stock at branch", cause: "The part exists, but not at the nearest branch.", recovery: "Shows another branch with the new ETA and an equivalent available now. Never a dead end." },
+      { error: "Credit limit", cause: "The order exceeds the shop's invoiced limit.", recovery: "Shows the gap, offers paying the difference via Pix and notifies the account rep." },
+      { error: "Offline", cause: "Signal drops in the garage.", recovery: "The cart is saved on the device and the order is queued and sent when the connection returns, with a clear notice." },
+      { error: "Item cancelled at picking", cause: "The part ran out between ordering and picking.", recovery: "Notifies right away, offers the equivalent with its ETA and adjusts the order total." },
+      { error: "Delivery delay", cause: "Route or picking took longer than expected.", recovery: "Updates the ETA in tracking and shows the rep's contact." },
+      { error: "Part didn't fit", cause: "Fitment different from expected on the car.", recovery: "Return from the plate's history, with a reason, and a suggestion of the part that fits." },
+    ],
+  },
+  validation: {
+    eyebrow: "Validation plan",
+    title: "How I'd test before building.",
+    intro: "This study hasn't been tested with users yet. Below is the plan: what to ask, with whom, which tasks and what counts as success.",
+    questionsTitle: "Questions the test must answer",
+    questions: [
+      "Do mechanics trust plate identification without confirming the car by message?",
+      "Does showing ETA next to price change the brand choice?",
+      "Is the fitment caveat read before confirming the order?",
+      "Is manual vehicle selection fast enough when the plate fails?",
+    ],
+    methodTitle: "Planned method",
+    method: [
+      { label: "Format", value: "Moderated test with the prototype, at the shop" },
+      { label: "Participants", value: "5 mechanics and 2 counter reps" },
+      { label: "Length", value: "About 30 min per session" },
+      { label: "Recording", value: "Time per task, errors, requests for help and a short interview at the end" },
+    ],
+    tasksTitle: "Tasks",
+    tasks: [
+      "Order brake pads for a car by plate.",
+      "Order a part for a car whose plate isn't found.",
+      "Choose between three brands with different ETAs.",
+      "Confirm a part with a fitment caveat.",
+      "Close an order while the signal drops.",
+    ],
+    successTitle: "What counts as success on each task",
+    success: [
+      "Finishes without asking for help.",
+      "Doesn't order for the wrong vehicle.",
+      "Explains the caveat in their own words.",
+    ],
+    pilotTitle: "Targets for a small pilot",
   },
   metrics: {
     eyebrow: "How to measure",

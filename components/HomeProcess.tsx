@@ -24,14 +24,14 @@ export default function HomeProcess() {
         },
         {
           icon: PenTool,
-          title: "Design and prototype",
-          body: "Flows, wireframes and final screens with Design System components, plus coded prototypes when interaction matters.",
-          output: "Testable flows and screens",
+          title: "Prototype and test",
+          body: "Flows and screens with Design System components, then usability testing: observation during training and rollouts, and sessions with a Figma prototype before development.",
+          output: "Adjustments based on where people got stuck",
         },
         {
           icon: ShieldCheck,
-          title: "Validate and ship",
-          body: "I write acceptance criteria and error states, test the build with QA and follow the release with clients.",
+          title: "Specify and ship",
+          body: "I write acceptance criteria and error states, review the build with QA and follow the release with clients.",
           output: "Release reviewed before going live",
         },
       ]
@@ -50,14 +50,14 @@ export default function HomeProcess() {
         },
         {
           icon: PenTool,
-          title: "Desenhar e prototipar",
-          body: "Fluxos, wireframes e telas finais com componentes do Design System, e protótipo em código quando a interação importa.",
-          output: "Fluxos e telas testáveis",
+          title: "Prototipar e testar",
+          body: "Fluxos e telas com componentes do Design System e teste de usabilidade: observação em treinamentos e implantações e sessões com protótipo no Figma antes do desenvolvimento.",
+          output: "Ajustes a partir de onde as pessoas travaram",
         },
         {
           icon: ShieldCheck,
-          title: "Validar e entregar",
-          body: "Escrevo critérios de aceite e estados de erro, testo a entrega com QA e acompanho o lançamento nos clientes.",
+          title: "Especificar e entregar",
+          body: "Escrevo critérios de aceite e estados de erro, reviso a entrega com QA e acompanho o lançamento nos clientes.",
           output: "Entrega revisada antes de ir ao ar",
         },
       ];

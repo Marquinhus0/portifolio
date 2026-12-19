@@ -157,7 +157,7 @@ const pt: FlowContent = {
       { step: "Concorrente liga antes", cost: "Venda perdida" },
       { step: "Linha apagada da planilha, sem motivo", cost: "Nada se aprende" },
     ],
-    journeyNote: "Jornada composta a partir da rotina observada em equipes comerciais B2B pequenas.",
+    journeyNote: "Jornada composta a partir de rotinas comuns em equipes comerciais B2B pequenas.",
     insights: [
       {
         title: "Falta o próximo passo, não a informação",
@@ -481,7 +481,7 @@ const en: FlowContent = {
       { step: "A competitor calls first", cost: "Deal lost" },
       { step: "Row deleted from the sheet, no reason", cost: "Nothing learned" },
     ],
-    journeyNote: "A composite journey based on the routine of small B2B sales teams.",
+    journeyNote: "A composite journey based on common routines in small B2B sales teams.",
     insights: [
       {
         title: "Missing the next step, not the data",

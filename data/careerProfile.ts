@@ -106,7 +106,7 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
       description:
         "Responsável pela experiência de uso do ERP da empresa. Participo desde a conversa com clientes e entendimento do problema até o desenho no Figma e os testes finais com os desenvolvedores.",
       responsibilities: [
-        "Conversas com usuários, observação da rotina nos clientes e testes de usabilidade",
+        "Entrevistas, observação da rotina nos clientes e testes de usabilidade com protótipo no Figma",
         "Organização de fluxos, criação de wireframes, protótipos e telas finais no Figma",
         "Padronização de componentes visuais (Design System) para manter o sistema consistente",
         "Alinhamento de regras de negócio e critérios de aceite com PMs e desenvolvedores",
@@ -186,7 +186,7 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
       description:
         "Responsible for the user experience of the company's ERP. Working from customer conversations and problem framing to Figma prototypes and final validation with developers.",
       responsibilities: [
-        "User conversations, field observation at client sites, and usability testing",
+        "Interviews, field observation at client sites, and usability testing with Figma prototypes",
         "Workflow mapping, wireframes, interactive prototypes, and UI design in Figma",
         "Component standardization (Design System) to keep modules consistent",
         "Aligning business rules and acceptance criteria with PMs and developers",
