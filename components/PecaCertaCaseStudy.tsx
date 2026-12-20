@@ -267,6 +267,7 @@ export default function PecaCertaCaseStudy({
             </div>
           ))}
         </div>
+        <p className="-mt-6 text-xs text-[#8C9C95]">{c.users.personaNote}</p>
         <div className="space-y-4">
           <h3 className="text-xl font-semibold tracking-tight">{c.users.constraintsTitle}</h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -368,8 +369,166 @@ export default function PecaCertaCaseStudy({
         </div>
       </Section>
 
+      {/* POR QUE A PLACA */}
+      <Section id="placa" tone="white" eyebrow={c.plate.eyebrow} title={c.plate.title} intro={c.plate.intro}>
+        <ul className="space-y-3 md:hidden">
+          {c.plate.options.map((o) => (
+            <li key={o.name} className={`rounded-2xl p-5 ring-1 ring-[#24302B] ${o.verdict === "chosen" ? "bg-[#1C1917]" : "bg-[#0B100E]"}`}>
+              <p className="font-semibold">{o.name}</p>
+              <p className="mt-1 text-xs text-[#8C9C95]">
+                {c.plate.verdictLabels[o.verdict]} · {o.note}
+              </p>
+              <dl className="mt-3 space-y-2 border-t border-[#18211D] pt-3 text-sm">
+                {o.scores.map((sc, k) => (
+                  <div key={k} className="grid grid-cols-2 gap-3">
+                    <dt className="text-[#8C9C95]">{c.plate.criteria[k]}</dt>
+                    <dd className="text-[#BCC8C2]">{sc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-3xl ring-1 ring-[#24302B] md:block">
+          <table className="w-full min-w-[760px] text-left text-sm">
+            <caption className="sr-only">{c.plate.title}</caption>
+            <thead className="bg-[#0B100E] text-xs uppercase tracking-wider text-[#8C9C95]">
+              <tr>
+                <th scope="col" className="px-5 py-3 font-semibold">{isEn ? "Entry point" : "Entrada"}</th>
+                {c.plate.criteria.map((cr) => (
+                  <th key={cr} scope="col" className="px-5 py-3 font-semibold">
+                    {cr}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {c.plate.options.map((o) => (
+                <tr key={o.name} className={`border-t border-[#1E2925] ${o.verdict === "chosen" ? "bg-[#1C1917]" : ""}`}>
+                  <th scope="row" className="px-5 py-4 align-top font-semibold text-[#F2F5F3]">
+                    <span className="block">{o.name}</span>
+                    <span
+                      className="mt-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                      style={
+                        o.verdict === "chosen"
+                          ? { background: ACCENT, color: "#fff" }
+                          : o.verdict === "fallback"
+                            ? { background: "#3A1F10", color: "#FDBA74" }
+                            : { background: "#18211D", color: "#8C9C95" }
+                      }
+                    >
+                      {c.plate.verdictLabels[o.verdict]}
+                    </span>
+                    <span className="mt-1.5 block text-xs font-normal text-[#8C9C95]">{o.note}</span>
+                  </th>
+                  {o.scores.map((sc, k) => (
+                    <td key={k} className="px-5 py-4 align-top text-[#BCC8C2]">
+                      {sc}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.plate.risksTitle}</h3>
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {c.plate.risks.map((r) => (
+              <li key={r} className="rounded-2xl bg-[#0B100E] p-5 text-sm leading-relaxed text-[#BCC8C2] ring-1 ring-[#1E2925]">
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* ARQUITETURA */}
+      <Section id="arquitetura" eyebrow={c.architecture.eyebrow} title={c.architecture.title} intro={c.architecture.intro}>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {c.architecture.tabs.map((tab, i) => (
+            <div key={tab.name} className="rounded-3xl bg-[#121A17] p-6 ring-1 ring-[#24302B]">
+              <p className="font-mono text-xs tabular-nums text-[#8C9C95]">{isEn ? `Tab ${i + 1}` : `Aba ${i + 1}`}</p>
+              <p className="mt-1 text-xl font-semibold tracking-tight">{tab.name}</p>
+              <p className="mt-1 text-sm text-[#BCC8C2]">{tab.purpose}</p>
+              <ul className="mt-5 space-y-2 border-l border-[#24302B] pl-4">
+                {tab.screens.map((sc) => (
+                  <li key={sc.name} className="flex items-start justify-between gap-3 text-sm">
+                    <span className={sc.proto ? "text-[#F2F5F3]" : "text-[#8C9C95]"}>{sc.name}</span>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        sc.proto ? "bg-[#3A1F10] text-[#FDBA74]" : "border border-dashed border-[#3A4A43] text-[#8C9C95]"
+                      }`}
+                    >
+                      {sc.proto ? c.architecture.inLabel : c.architecture.outLabel}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.architecture.principlesTitle}</h3>
+          <ol className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {c.architecture.principles.map((pr, i) => (
+              <li key={pr} className="flex gap-3 rounded-2xl p-5 text-sm leading-relaxed text-[#BCC8C2] ring-1 ring-[#24302B]">
+                <span className="font-mono text-xs tabular-nums" style={{ color: ACCENT }}>
+                  0{i + 1}
+                </span>
+                {pr}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* FLUXO */}
+      <Section id="fluxo" tone="white" eyebrow={c.flow.eyebrow} title={c.flow.title} intro={c.flow.intro}>
+        <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+          <div className="hidden grid-cols-12 gap-6 bg-[#0B100E] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+            <span className="col-span-3">{c.flow.cols.screen}</span>
+            <span className="col-span-4">{c.flow.cols.happy}</span>
+            <span className="col-span-5">{c.flow.cols.branch}</span>
+          </div>
+          <ol>
+            {c.flow.steps.map((st, i) => (
+              <li key={st.screen} className="grid grid-cols-1 gap-2 border-t border-[#18211D] px-6 py-5 md:grid-cols-12 md:gap-6">
+                <div className="flex items-center gap-3 md:col-span-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold text-white" style={{ background: ACCENT }}>
+                    {i + 1}
+                  </span>
+                  <span className="font-semibold">{st.screen}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-[#F2F5F3] md:col-span-4">
+                  {st.happy}
+                  {st.proto && (
+                    <span className="ml-2 inline-block rounded-full bg-[#3A1F10] px-2 py-0.5 align-middle text-[10px] font-semibold text-[#FDBA74]">
+                      {c.flow.protoLabel}
+                    </span>
+                  )}
+                </p>
+                <p className="text-sm leading-relaxed text-[#BCC8C2] md:col-span-5">
+                  {st.branch && (
+                    <>
+                      <span className="sr-only">{c.flow.cols.branch}: </span>
+                      {st.branch}
+                      {st.branchProto && (
+                        <span className="ml-2 inline-block rounded-full bg-[#3A1F10] px-2 py-0.5 align-middle text-[10px] font-semibold text-[#FDBA74]">
+                          {c.flow.protoLabel}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
       {/* DECISÕES */}
-      <Section id="decisoes" tone="white" eyebrow={c.decisions.eyebrow} title={c.decisions.title} intro={c.decisions.intro}>
+      <Section id="decisoes" eyebrow={c.decisions.eyebrow} title={c.decisions.title} intro={c.decisions.intro}>
         <div className="space-y-4">
           {c.decisions.items.map((d, i) => (
             <details
@@ -407,45 +566,131 @@ export default function PecaCertaCaseStudy({
       </Section>
 
       {/* PROTÓTIPO */}
-      <Section id="prototipo" eyebrow={c.prototype.eyebrow} title={c.prototype.title} intro={c.prototype.intro}>
+      <Section id="prototipo" tone="white" eyebrow={c.prototype.eyebrow} title={c.prototype.title} intro={c.prototype.intro}>
         <PecaCertaPrototype labels={c.prototype} />
       </Section>
 
-      {/* ESTADOS */}
-      <Section id="estados" tone="white" eyebrow={c.states.eyebrow} title={c.states.title} intro={c.states.intro}>
-        <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
-          <div className="hidden grid-cols-12 gap-6 bg-[#0B100E] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
-            <span className="col-span-3">{isEn ? "State" : "Estado"}</span>
-            <span className="col-span-4">{isEn ? "When it happens" : "Quando acontece"}</span>
-            <span className="col-span-5">{isEn ? "App response" : "Resposta do app"}</span>
+      {/* ESTADOS E ERROS */}
+      <Section id="estados" eyebrow={c.states.eyebrow} title={c.states.title} intro={c.states.intro}>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.states.compatTitle}</h3>
+          <p className="text-sm text-[#BCC8C2]">{c.states.compatIntro}</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {c.states.compat.map((cp) => {
+              const tone = {
+                ok: { bg: "#0E2A22", fg: "#6EE7C5" },
+                warn: { bg: "#3A1F10", fg: "#FDBA74" },
+                unknown: { bg: "#1E2925", fg: "#BCC8C2" },
+                no: { bg: "#3A1414", fg: "#F3B4B4" },
+              }[cp.tone];
+              return (
+                <div key={cp.level} className="flex flex-col gap-3 rounded-2xl bg-[#121A17] p-5 ring-1 ring-[#24302B]">
+                  <span className="w-fit rounded-full px-2.5 py-1 text-xs font-semibold" style={{ background: tone.bg, color: tone.fg }}>
+                    {cp.level}
+                  </span>
+                  <dl className="space-y-2 text-sm">
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#8C9C95]">{c.states.compatCols.signal}</dt>
+                      <dd className="text-[#BCC8C2]">{cp.signal}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-[#8C9C95]">{c.states.compatCols.action}</dt>
+                      <dd className="text-[#F2F5F3]">{cp.action}</dd>
+                    </div>
+                  </dl>
+                </div>
+              );
+            })}
           </div>
-          {c.states.items.map((s) => (
-            <div key={s.state} className="grid grid-cols-1 gap-2 border-t border-[#18211D] px-6 py-5 md:grid-cols-12 md:gap-6">
-              <p className="font-semibold md:col-span-3">{s.state}</p>
-              <p className="text-sm text-[#8C9C95] md:col-span-4">{s.when}</p>
-              <p className="text-sm leading-relaxed text-[#F2F5F3] md:col-span-5">{s.response}</p>
+        </div>
+
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight">{c.states.errorsTitle}</h3>
+          <div className="overflow-hidden rounded-3xl ring-1 ring-[#24302B]">
+            <div className="hidden grid-cols-12 gap-6 bg-[#121A17] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#8C9C95] md:grid">
+              <span className="col-span-3">{c.states.errorsCols.error}</span>
+              <span className="col-span-4">{c.states.errorsCols.cause}</span>
+              <span className="col-span-5">{c.states.errorsCols.recovery}</span>
             </div>
-          ))}
+            {c.states.errors.map((er) => (
+              <div key={er.error} className="grid grid-cols-1 gap-2 border-t border-[#18211D] px-6 py-5 md:grid-cols-12 md:gap-6">
+                <p className="font-semibold md:col-span-3">{er.error}</p>
+                <p className="text-sm text-[#8C9C95] md:col-span-4">{er.cause}</p>
+                <p className="text-sm leading-relaxed text-[#F2F5F3] md:col-span-5">{er.recovery}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* MÉTRICAS */}
-      <Section id="medir" tone="dark" eyebrow={c.metrics.eyebrow} title={c.metrics.title} intro={c.metrics.intro}>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {c.metrics.items.map((m) => (
-            <div key={m.metric} className="flex flex-col gap-4 rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
-              <span className="w-fit rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/70">
-                {isEn ? "Target" : "Meta"}
-              </span>
-              <p className="text-4xl font-semibold tabular-nums tracking-tight text-[#FDBA74]">{m.target}</p>
-              <div className="space-y-1">
-                <p className="font-semibold text-white">{m.metric}</p>
-                <p className="text-sm leading-relaxed text-white/60">{m.how}</p>
-              </div>
-            </div>
-          ))}
+      {/* PLANO DE VALIDAÇÃO */}
+      <Section id="validacao" tone="dark" eyebrow={c.validation.eyebrow} title={c.validation.title} intro={c.validation.intro}>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
+            <p className="font-semibold text-white">{c.validation.questionsTitle}</p>
+            <ol className="mt-4 space-y-3">
+              {c.validation.questions.map((q, i) => (
+                <li key={q} className="flex gap-3 text-sm leading-relaxed text-white/75">
+                  <span className="font-mono text-xs tabular-nums text-[#FDBA74]">Q{i + 1}</span>
+                  {q}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
+            <p className="font-semibold text-white">{c.validation.methodTitle}</p>
+            <dl className="mt-4 space-y-3">
+              {c.validation.method.map((m) => (
+                <div key={m.label} className="grid grid-cols-3 gap-3 text-sm">
+                  <dt className="text-white/50">{m.label}</dt>
+                  <dd className="col-span-2 text-white/85">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <p className="text-sm text-white/50">{c.metrics.note}</p>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 lg:col-span-7">
+            <p className="font-semibold text-white">{c.validation.tasksTitle}</p>
+            <ol className="mt-4 space-y-2.5">
+              {c.validation.tasks.map((tk, i) => (
+                <li key={tk} className="flex gap-3 text-sm text-white/75">
+                  <span className="font-mono text-xs tabular-nums text-[#FDBA74]">T{i + 1}</span>
+                  {tk}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 lg:col-span-5">
+            <p className="font-semibold text-white">{c.validation.successTitle}</p>
+            <ul className="mt-4 space-y-2.5">
+              {c.validation.success.map((sc) => (
+                <li key={sc} className="flex gap-2.5 text-sm text-white/75">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FDBA74]" aria-hidden />
+                  {sc}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="space-y-4">
+          <h3 className="text-xl font-semibold tracking-tight text-white">{c.validation.pilotTitle}</h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {c.metrics.items.map((m) => (
+              <div key={m.metric} className="flex flex-col gap-4 rounded-2xl border border-dashed border-white/20 p-6">
+                <span className="w-fit rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/70">
+                  {isEn ? "Target" : "Meta"}
+                </span>
+                <p className="text-4xl font-semibold tabular-nums tracking-tight text-[#FDBA74]">{m.target}</p>
+                <div className="space-y-1">
+                  <p className="font-semibold text-white">{m.metric}</p>
+                  <p className="text-sm leading-relaxed text-white/60">{m.how}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-white/50">{c.metrics.note}</p>
+        </div>
       </Section>
 
       {/* APRENDIZADOS */}

@@ -15,7 +15,7 @@ import type { Locale } from "@/context/LanguageContext";
  * - Telas e protótipo são reconstruções conceituais com dados fictícios.
  */
 
-export type Evidence = "proven" | "observed" | "analysis" | "goal" | "rebuild";
+export type Evidence = "proven" | "observed" | "analysis" | "hypothesis" | "goal" | "rebuild" | "pending";
 
 export interface ErpMaterial {
   title: string;
@@ -49,7 +49,8 @@ export interface ErpContent {
     intro: string;
     facts: { label: string; text: string }[];
     roleTitle: string;
-    roles: { period: string; title: string; body: string }[];
+    roles: { period: string; title: string; body: string; items: string[]; inCase: string }[];
+    timelineNote: string;
     mapTitle: string;
     mapIntro: string;
     map: { module: string; items: string[]; focus?: boolean }[];
@@ -62,6 +63,17 @@ export interface ErpContent {
     eyebrow: string;
     title: string;
     intro: string;
+    objectiveTitle: string;
+    objective: string;
+    contextTitle: string;
+    tasksTitle: string;
+    tasks: { routine: string; task: string }[];
+    behaviorsTitle: string;
+    behaviors: string[];
+    iterationsTitle: string;
+    iterationsIntro: string;
+    iterations: { area: string; body: string }[];
+    iterationsNote: string;
     methodsTitle: string;
     methods: { title: string; body: string }[];
     scopeTitle: string;
@@ -122,6 +134,9 @@ export interface ErpContent {
     tryTitle: string;
     tries: string[];
     materialTitle: string;
+    materialIntro: string;
+    materialCols: { item: string; status: string; where: string };
+    materialIndex: { item: string; status: Evidence; where: string }[];
     materialNote: string;
     material: ErpMaterial[];
   };
@@ -144,6 +159,8 @@ export interface ErpContent {
     deliveries: string[];
     provenTitle: string;
     proven: { title: string; body: string }[];
+    measuredTitle: string;
+    measured: string;
     indicatorsTitle: string;
     trackedLabel: string;
     tracked: { metric: string; how: string }[];
@@ -153,6 +170,8 @@ export interface ErpContent {
     qualitativeTitle: string;
     qualitative: { title: string; body: string }[];
     qualitativeNote: string;
+    hypothesesTitle: string;
+    hypotheses: { hypothesis: string; status: string }[];
     goalsTitle: string;
     goals: string[];
     learningsTitle: string;
@@ -187,15 +206,17 @@ const pt: ErpContent = {
   coverCaption: "Reconstrução conceitual · dados fictícios",
   evidence: {
     proven: "Comprovado",
-    observed: "Achado de teste",
+    observed: "Observado",
     analysis: "Análise de tela",
+    hypothesis: "Hipótese",
     goal: "Objetivo",
     rebuild: "Reconstrução",
+    pending: "Pendente",
   },
   nav: [
     { id: "visao-geral", label: "01 Visão geral" },
     { id: "contexto", label: "02 Contexto" },
-    { id: "testes", label: "03 Testes e insights" },
+    { id: "testes", label: "03 Testes de usabilidade" },
     { id: "problemas", label: "04 Problemas" },
     { id: "decisoes", label: "05 Decisões" },
     { id: "exploracao", label: "06 Exploração" },
@@ -220,16 +241,18 @@ const pt: ErpContent = {
       },
       {
         label: "Status",
-        text: "As três rotinas redesenhadas estão em produção. Chamados de dúvida e tempo de orçamento foram acompanhados pelo time; os valores ficam sob NDA.",
+        text: "As três rotinas redesenhadas estão em produção. Depois do lançamento, observei menos dúvidas no treinamento e menos bloqueio no caixa, sem medição formal. Os dois indicadores medidos ficam sob NDA.",
       },
     ],
     legendTitle: "Como ler este case",
     legend: [
       { tag: "proven", text: "Fato confirmado: está em produção ou foi entregue." },
-      { tag: "observed", text: "Visto em teste ou observação com usuários." },
+      { tag: "observed", text: "Visto por mim em teste, treinamento ou implantação, sem medição." },
       { tag: "analysis", text: "Vem da leitura da tela antiga, sem confirmação em teste." },
+      { tag: "hypothesis", text: "Aposta de design ainda sem medição." },
       { tag: "goal", text: "O que o redesenho busca. Não é resultado medido." },
       { tag: "rebuild", text: "Tela ou dado recriado para este portfólio." },
+      { tag: "pending", text: "Material que existe, mas ainda não foi liberado sob NDA." },
     ],
   },
   context: {
@@ -260,14 +283,29 @@ const pt: ErpContent = {
       {
         period: "2020 – 2023",
         title: "Analista de Negócios",
-        body: "Conduzi mais de 15 implantações do ERP em clientes: configuração, treinamento e acompanhamento dos primeiros dias. Foi onde vi as rotinas travarem na prática.",
+        body: "Conduzi mais de 15 implantações do ERP em clientes. Foi onde vi as rotinas travarem na prática.",
+        items: [
+          "Levantamento de processos e configuração do ERP nos clientes",
+          "Treinamento das equipes de Compras, Vendas, Estoque e Financeiro",
+          "Manuais e vídeos curtos de treinamento",
+          "Roteiro próprio para registrar feedbacks dos clientes",
+        ],
+        inCase: "Base de campo: de onde vieram o contexto e os primeiros sinais do problema.",
       },
       {
         period: "2023 – atual",
         title: "Product Designer",
         body: "Passei a desenhar as telas. Continuei fazendo entrevistas e observação em campo, agora para decidir e testar o redesenho.",
+        items: [
+          "Entrevistas e observação em treinamentos e implantações",
+          "Sessões de teste com protótipo no Figma",
+          "Fluxos, telas e biblioteca de componentes",
+          "Critérios de aceite e QA com engenharia",
+        ],
+        inCase: "Todo o redesenho deste case: testes, decisões, telas e entrega.",
       },
     ],
+    timelineNote: "O case começa em 2023. As implantações de 2020 a 2023 aparecem como contexto, não como trabalho de design.",
     mapTitle: "Onde as três rotinas vivem",
     mapIntro:
       "O ERP tem dezenas de telas. As três escolhidas ligam a venda ao estoque: o balcão alimenta o fechamento, e o que sai pelo fechamento alimenta a sugestão de compras.",
@@ -307,9 +345,32 @@ const pt: ErpContent = {
   },
   research: {
     eyebrow: "03 · Testes de usabilidade e insights",
-    title: "O que vimos com usuários, e o que ainda era hipótese.",
+    title: "O que testamos, o que vimos e o que mudou.",
     intro:
-      "Usei dois métodos nas três rotinas. Separo abaixo o que foi confirmado com usuários do que veio da minha análise das telas, porque cada um pesou diferente nas decisões.",
+      "Testei o redesenho das três rotinas antes de ir para desenvolvimento. Separo abaixo o que foi confirmado com usuários do que veio da minha análise das telas, porque cada um pesou diferente nas decisões.",
+    objectiveTitle: "Objetivo",
+    objective:
+      "Verificar se a nova ordem das informações deixava vendedores, operadores e compradores concluírem as tarefas do dia a dia sem ajuda e sem erro, antes de a mudança chegar a clientes que vendem todos os dias.",
+    contextTitle: "Contexto e métodos",
+    tasksTitle: "Tarefas avaliadas",
+    tasks: [
+      { routine: "Balcão", task: "Buscar uma peça e conferir se há estoque livre para vender." },
+      { routine: "Balcão → Fechamento", task: "Montar o orçamento e fechar o pedido." },
+      { routine: "Fechamento", task: "Aplicar um desconto acima do limite e resolver uma pendência fiscal antes de emitir." },
+      { routine: "Compras", task: "Priorizar os itens urgentes e montar o pedido de compra." },
+    ],
+    behaviorsTitle: "Comportamentos observados",
+    behaviors: [
+      "Vendedores liam o número de estoque como disponível e ofereciam peças que já estavam reservadas.",
+      "Operadores só descobriam o bloqueio de desconto ou fiscal ao clicar em emitir, com o cliente esperando, e não sabiam o que corrigir.",
+    ],
+    iterationsTitle: "Iterações",
+    iterationsIntro: "Houve ajuste no protótipo entre rodadas de teste, nos dois pontos em que as pessoas mais travaram:",
+    iterations: [
+      { area: "Linha de estoque do balcão", body: "Ajustada até o estoque livre ser lido primeiro, com o reservado ao lado." },
+      { area: "Avisos do fechamento", body: "Ajustados até cada aviso aparecer no passo da regra, com a ação para resolver." },
+    ],
+    iterationsNote: "Não publico as versões intermediárias. O estado final é o que aparece no comparador.",
     methodsTitle: "Métodos",
     methods: [
       {
@@ -323,8 +384,8 @@ const pt: ErpContent = {
     ],
     scopeTitle: "Escopo",
     scope: ["Balcão de vendas", "Fechamento de pedido", "Sugestão de compras"],
-    findingsTitle: "Achados confirmados",
-    findingLabels: { saw: "O que vimos", changed: "O que mudou no desenho" },
+    findingsTitle: "Dificuldades identificadas e decisões resultantes",
+    findingLabels: { saw: "Dificuldade", changed: "Decisão resultante" },
     findings: [
       {
         title: "Estoque livre × reservado",
@@ -581,9 +642,18 @@ const pt: ErpContent = {
       "Em Compras, filtre os críticos e aumente quantidades até passar da alçada.",
       "Troque para Tela anterior em qualquer rotina para comparar.",
     ],
-    materialTitle: "Material original",
+    materialTitle: "Materiais de design",
+    materialIntro: "O que existe de cada etapa e onde aparece nesta página.",
+    materialCols: { item: "Material", status: "Situação", where: "Onde ver" },
+    materialIndex: [
+      { item: "Wireframes", status: "pending", where: "Arquivo original no Figma, aguardando liberação." },
+      { item: "Explorações de interface", status: "pending", where: "Arquivo original no Figma, aguardando liberação." },
+      { item: "Protótipo Figma usado nos testes", status: "pending", where: "Original aguardando liberação. A versão navegável acima é reconstrução em código." },
+      { item: "Componentes", status: "rebuild", where: "Lista acima e componentes visíveis no comparador." },
+      { item: "Evolução visual", status: "rebuild", where: "Comparador: alterne entre Tela anterior e Redesenho." },
+    ],
     materialNote:
-      "Wireframes, telas do Figma e registros das sessões serão adicionados aqui quando a liberação sob NDA for concluída. Até lá, só mostro reconstruções.",
+      "Quando a liberação sob NDA for concluída, os originais entram aqui com a etiqueta Original.",
     material: [],
   },
   validation: {
@@ -621,7 +691,7 @@ const pt: ErpContent = {
     eyebrow: "08 · Resultados e aprendizados",
     title: "O que foi entregue, o que foi medido e o que ainda é meta.",
     intro:
-      "Separo entregas, fatos comprovados, indicadores e objetivos para não vender meta como resultado.",
+      "Separo o que foi entregue, o que foi medido, o que eu observei, o que ainda é hipótese e o que é objetivo, para não vender meta como resultado.",
     deliveriesTitle: "Entregas",
     deliveries: [
       "Balcão, fechamento e sugestão de compras redesenhados.",
@@ -637,8 +707,11 @@ const pt: ErpContent = {
         body: "Balcão, fechamento e sugestão de compras redesenhados estão no ar e em uso pelos clientes do ALFA ERP.",
       },
     ],
-    indicatorsTitle: "Indicadores",
-    trackedLabel: "Acompanhados (valores sob NDA)",
+    measuredTitle: "Resultados medidos",
+    measured:
+      "Nenhum resultado medido é publicado aqui. Os dois indicadores medidos têm valores sob NDA, e não afirmo direção nem percentual.",
+    indicatorsTitle: "Indicadores acompanhados",
+    trackedLabel: "Medidos (valores sob NDA)",
     tracked: [
       { metric: "Chamados de dúvida pós-implantação", how: "Volume por tela no suporte, antes e depois da versão." },
       { metric: "Tempo de orçamento com vários itens", how: "Observação no balcão durante treinamentos." },
@@ -649,18 +722,38 @@ const pt: ErpContent = {
       { metric: "Itens críticos sem reposição", how: "Peças de alto giro que chegaram a zerar." },
     ],
     indicatorsNote: "Não publico os valores medidos por causa do NDA, e não converto indicador em percentual de ganho.",
-    qualitativeTitle: "Observações qualitativas",
+    qualitativeTitle: "Resultados observados",
     qualitative: [
       {
-        title: "Estoque livre × reservado",
-        body: "Observado nos testes e tratado no desenho: o número que o vendedor lê primeiro passou a ser o que pode vender.",
+        title: "Menos dúvidas no treinamento",
+        body: "Nos treinamentos de balcão e fechamento depois do lançamento, vi menos perguntas repetidas.",
       },
       {
-        title: "Erro só no fim",
-        body: "Observado nos testes e tratado no desenho: as regras de bloqueio aparecem no passo em que acontecem.",
+        title: "Menos bloqueio no caixa",
+        body: "Operadores passaram a resolver desconto e pendência fiscal antes de emitir.",
+      },
+      {
+        title: "Compra montada no sistema",
+        body: "Compradores passaram a montar o pedido no próprio ERP, em vez de levar para a planilha.",
       },
     ],
-    qualitativeNote: "Observações após o lançamento ainda não foram registradas formalmente, por isso não aparecem aqui.",
+    qualitativeNote:
+      "Percepção minha em treinamentos e implantações depois do lançamento. Não houve registro formal nem contagem, por isso não são resultados medidos.",
+    hypothesesTitle: "Hipóteses",
+    hypotheses: [
+      {
+        hypothesis: "Busca única com estoque livre em destaque reduz hesitação e promessas de peça reservada.",
+        status: "Coerente com o que observei, sem medição.",
+      },
+      {
+        hypothesis: "Validar no passo da regra evita notas refeitas por erro de preenchimento.",
+        status: "Indicador proposto, ainda não medido.",
+      },
+      {
+        hypothesis: "Urgência e aprovação na tela tiram a montagem do pedido da planilha.",
+        status: "Coerente com o que observei, sem medição.",
+      },
+    ],
     goalsTitle: "Objetivos do redesenho",
     goals: [
       "Menos dúvidas repetidas no treinamento de vendedores e operadores.",
@@ -678,7 +771,7 @@ const pt: ErpContent = {
     nextTitle: "Próximos passos",
     next: [
       "Começar a medir notas recusadas e itens críticos sem reposição.",
-      "Registrar observações pós-lançamento com roteiro fixo.",
+      "Registrar as observações pós-lançamento com roteiro fixo, para que deixem de ser só percepção.",
       "Levar o padrão de busca única para orçamentos e televendas.",
     ],
   },
@@ -704,15 +797,17 @@ const en: ErpContent = {
   coverCaption: "Conceptual rebuild · fictional data",
   evidence: {
     proven: "Proven",
-    observed: "Test finding",
+    observed: "Observed",
     analysis: "Screen analysis",
+    hypothesis: "Hypothesis",
     goal: "Goal",
     rebuild: "Rebuild",
+    pending: "Pending",
   },
   nav: [
     { id: "visao-geral", label: "01 Overview" },
     { id: "contexto", label: "02 Context" },
-    { id: "testes", label: "03 Testing & insights" },
+    { id: "testes", label: "03 Usability testing" },
     { id: "problemas", label: "04 Problems" },
     { id: "decisoes", label: "05 Decisions" },
     { id: "exploracao", label: "06 Exploration" },
@@ -737,16 +832,18 @@ const en: ErpContent = {
       },
       {
         label: "Status",
-        text: "All three redesigned routines are in production. The team tracked question tickets and quote time; the values stay under NDA.",
+        text: "All three redesigned routines are in production. After launch I saw fewer questions in training and fewer blocks at the till, with no formal measurement. The two measured indicators stay under NDA.",
       },
     ],
     legendTitle: "How to read this case",
     legend: [
       { tag: "proven", text: "Confirmed fact: in production or delivered." },
-      { tag: "observed", text: "Seen in testing or observation with users." },
+      { tag: "observed", text: "Seen by me in testing, training or rollouts, not measured." },
       { tag: "analysis", text: "Comes from reading the old screen, not confirmed in testing." },
+      { tag: "hypothesis", text: "Design bet not measured yet." },
       { tag: "goal", text: "What the redesign aims for. Not a measured result." },
       { tag: "rebuild", text: "Screen or data recreated for this portfolio." },
+      { tag: "pending", text: "Material that exists but hasn't been cleared under NDA yet." },
     ],
   },
   context: {
@@ -777,14 +874,29 @@ const en: ErpContent = {
       {
         period: "2020 – 2023",
         title: "Business Analyst",
-        body: "I led more than 15 ERP rollouts at clients: setup, training and follow-up in the first days. That's where I saw the routines stall in practice.",
+        body: "I led more than 15 ERP rollouts at clients. That's where I saw the routines stall in practice.",
+        items: [
+          "Process mapping and ERP setup at clients",
+          "Training Purchasing, Sales, Stock and Finance teams",
+          "Training guides and short videos",
+          "My own script to log client feedback",
+        ],
+        inCase: "Field background: where the context and first signs of the problem came from.",
       },
       {
         period: "2023 – present",
         title: "Product Designer",
         body: "I started designing the screens. I kept doing interviews and field observation, now to decide on and test the redesign.",
+        items: [
+          "Interviews and observation during training and rollouts",
+          "Test sessions with a Figma prototype",
+          "Flows, screens and component library",
+          "Acceptance criteria and QA with engineering",
+        ],
+        inCase: "All of the redesign in this case: testing, decisions, screens and delivery.",
       },
     ],
+    timelineNote: "The case starts in 2023. The 2020–2023 rollouts appear as context, not as design work.",
     mapTitle: "Where the three routines live",
     mapIntro:
       "The ERP has dozens of screens. The three chosen connect sales to stock: the counter feeds checkout, and what leaves through checkout feeds purchase suggestions.",
@@ -824,9 +936,32 @@ const en: ErpContent = {
   },
   research: {
     eyebrow: "03 · Usability testing & insights",
-    title: "What we saw with users, and what was still a hypothesis.",
+    title: "What we tested, what we saw and what changed.",
     intro:
-      "I used two methods across the three routines. Below I separate what was confirmed with users from what came from my analysis of the screens, because each weighed differently in the decisions.",
+      "I tested the redesign of the three routines before development. Below I separate what was confirmed with users from what came from my analysis of the screens, because each weighed differently in the decisions.",
+    objectiveTitle: "Goal",
+    objective:
+      "Check whether the new order of information let sellers, cashiers and buyers finish everyday tasks without help and without errors, before the change reached clients who sell every day.",
+    contextTitle: "Context and methods",
+    tasksTitle: "Tasks evaluated",
+    tasks: [
+      { routine: "Counter", task: "Find a part and check whether there's free stock to sell." },
+      { routine: "Counter → Checkout", task: "Build the quote and close the order." },
+      { routine: "Checkout", task: "Apply a discount over the limit and fix a tax issue before invoicing." },
+      { routine: "Purchasing", task: "Prioritize urgent items and build the purchase order." },
+    ],
+    behaviorsTitle: "Observed behaviors",
+    behaviors: [
+      "Sellers read the stock number as available and offered parts that were already reserved.",
+      "Cashiers only found the discount or tax block when clicking invoice, with the customer waiting, and didn't know what to fix.",
+    ],
+    iterationsTitle: "Iterations",
+    iterationsIntro: "The prototype was adjusted between test rounds, at the two points where people got stuck the most:",
+    iterations: [
+      { area: "Counter stock row", body: "Adjusted until free stock was read first, with reserved beside it." },
+      { area: "Checkout warnings", body: "Adjusted until each warning showed up in the step of its rule, with the action to fix it." },
+    ],
+    iterationsNote: "I don't publish the intermediate versions. The final state is what the comparator shows.",
     methodsTitle: "Methods",
     methods: [
       {
@@ -840,8 +975,8 @@ const en: ErpContent = {
     ],
     scopeTitle: "Scope",
     scope: ["Counter sales", "Order checkout", "Purchase suggestions"],
-    findingsTitle: "Confirmed findings",
-    findingLabels: { saw: "What we saw", changed: "What changed in the design" },
+    findingsTitle: "Difficulties found and resulting decisions",
+    findingLabels: { saw: "Difficulty", changed: "Resulting decision" },
     findings: [
       {
         title: "Free × reserved stock",
@@ -1098,9 +1233,18 @@ const en: ErpContent = {
       "In Purchasing, filter critical items and raise quantities past the limit.",
       "Switch to Previous screen on any routine to compare.",
     ],
-    materialTitle: "Original material",
+    materialTitle: "Design materials",
+    materialIntro: "What exists from each stage and where it shows up on this page.",
+    materialCols: { item: "Material", status: "Status", where: "Where to see it" },
+    materialIndex: [
+      { item: "Wireframes", status: "pending", where: "Original Figma file, waiting for clearance." },
+      { item: "Interface explorations", status: "pending", where: "Original Figma file, waiting for clearance." },
+      { item: "Figma prototype used in testing", status: "pending", where: "Original waiting for clearance. The interactive version above is a code rebuild." },
+      { item: "Components", status: "rebuild", where: "List above and components visible in the comparator." },
+      { item: "Visual evolution", status: "rebuild", where: "Comparator: switch between Previous screen and Redesign." },
+    ],
     materialNote:
-      "Wireframes, Figma screens and session records will be added here once NDA clearance is done. Until then, I only show rebuilds.",
+      "Once NDA clearance is done, the originals go here with the Original label.",
     material: [],
   },
   validation: {
@@ -1138,7 +1282,7 @@ const en: ErpContent = {
     eyebrow: "08 · Results & learnings",
     title: "What shipped, what was measured and what is still a goal.",
     intro:
-      "I separate deliverables, proven facts, indicators and goals so a target never reads as a result.",
+      "I separate what shipped, what was measured, what I observed, what is still a hypothesis and what is a goal, so a target never reads as a result.",
     deliveriesTitle: "Deliverables",
     deliveries: [
       "Counter, checkout and purchase suggestions redesigned.",
@@ -1154,8 +1298,11 @@ const en: ErpContent = {
         body: "The redesigned counter, checkout and purchase suggestions are live and used by ALFA ERP clients.",
       },
     ],
-    indicatorsTitle: "Indicators",
-    trackedLabel: "Tracked (values under NDA)",
+    measuredTitle: "Measured results",
+    measured:
+      "No measured result is published here. The two measured indicators have values under NDA, and I don't claim direction or percentage.",
+    indicatorsTitle: "Tracked indicators",
+    trackedLabel: "Measured (values under NDA)",
     tracked: [
       { metric: "Post-rollout question tickets", how: "Volume per screen in support, before and after the release." },
       { metric: "Time to build a multi-item quote", how: "Observed at the counter during training." },
@@ -1166,18 +1313,38 @@ const en: ErpContent = {
       { metric: "Critical items left without restock", how: "High-turnover parts that hit zero." },
     ],
     indicatorsNote: "I don't publish measured values because of the NDA, and I don't turn indicators into percentage gains.",
-    qualitativeTitle: "Qualitative observations",
+    qualitativeTitle: "Observed results",
     qualitative: [
       {
-        title: "Free × reserved stock",
-        body: "Seen in testing and addressed in the design: the number sellers read first is now the one they can sell.",
+        title: "Fewer questions in training",
+        body: "In counter and checkout training after launch, I saw fewer repeated questions.",
       },
       {
-        title: "Errors only at the end",
-        body: "Seen in testing and addressed in the design: blocking rules show up in the step where they happen.",
+        title: "Fewer blocks at the till",
+        body: "Cashiers started fixing discount and tax issues before invoicing.",
+      },
+      {
+        title: "Purchase orders built in the system",
+        body: "Buyers started building orders in the ERP itself instead of a spreadsheet.",
       },
     ],
-    qualitativeNote: "Post-launch observations haven't been formally recorded yet, so they don't appear here.",
+    qualitativeNote:
+      "My own perception in training and rollouts after launch. There was no formal record or count, so these aren't measured results.",
+    hypothesesTitle: "Hypotheses",
+    hypotheses: [
+      {
+        hypothesis: "One search with free stock up front reduces hesitation and promises of reserved parts.",
+        status: "Consistent with what I observed, not measured.",
+      },
+      {
+        hypothesis: "Validating in the step of each rule avoids invoices redone because of input errors.",
+        status: "Proposed indicator, not measured yet.",
+      },
+      {
+        hypothesis: "Urgency and on-screen approval take order building out of the spreadsheet.",
+        status: "Consistent with what I observed, not measured.",
+      },
+    ],
     goalsTitle: "Redesign goals",
     goals: [
       "Fewer repeated questions when training sellers and cashiers.",
@@ -1195,7 +1362,7 @@ const en: ErpContent = {
     nextTitle: "Next steps",
     next: [
       "Start measuring rejected invoices and critical items without restock.",
-      "Record post-launch observations with a fixed script.",
+      "Record post-launch observations with a fixed script, so they stop being only perception.",
       "Bring the single-search pattern to quotes and phone sales.",
     ],
   },
