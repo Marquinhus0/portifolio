@@ -562,7 +562,7 @@ export default function FlowCrmCaseStudy({
         </div>
       </Section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} currentSlug="flow-crm-b2b" />
     </article>
   );
 }

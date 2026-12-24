@@ -994,7 +994,7 @@ export default function ErpEnterpriseCaseStudy({
         </div>
       </Section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} currentSlug="erp-enterprise-redesign" />
     </article>
   );
 }

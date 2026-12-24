@@ -611,7 +611,7 @@ export default function SupplyHubCaseStudy({
         </div>
       </Section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} currentSlug="supplyhub-procurement-b2b" />
     </article>
   );
 }
