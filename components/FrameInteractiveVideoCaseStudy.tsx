@@ -613,7 +613,7 @@ export default function FrameInteractiveVideoCaseStudy({
         </div>
       </Section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} currentSlug="frame-interactive-video" />
     </article>
   );
 }

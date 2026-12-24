@@ -720,7 +720,7 @@ export default function PecaCertaCaseStudy({
         </div>
       </Section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} currentSlug="peca-certa-mobile-b2b" />
     </article>
   );
 }

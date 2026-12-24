@@ -549,7 +549,7 @@ export default function PulseCaseStudy({
         </div>
       </Section>
 
-      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} />
+      <CaseFooterNav prevCase={prevCase} nextCase={nextCase} currentSlug="pulse-social-network" />
     </article>
   );
 }
