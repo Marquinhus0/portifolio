@@ -270,7 +270,7 @@ const pt: FrameContent = {
   prototype: {
     eyebrow: "Protótipo",
     title: "Teste o Frame",
-    intro: "Protótipo funcional em React com um vídeo simulado de 12 minutos. Use o mouse ou o teclado.",
+    intro: "Protótipo funcional em React com um vídeo simulado de 12 minutos. Use o toque, o mouse ou o teclado.",
     tryTitle: "Roteiro rápido",
     tries: [
       "Passe o mouse na barra de tempo e veja a prévia de cada capítulo",
@@ -505,7 +505,7 @@ const en: FrameContent = {
   prototype: {
     eyebrow: "Prototype",
     title: "Try Frame",
-    intro: "Working React prototype with a simulated 12-minute video. Use the mouse or the keyboard.",
+    intro: "Working React prototype with a simulated 12-minute video. Use touch, mouse or keyboard.",
     tryTitle: "Quick script",
     tries: [
       "Hover the timeline and see each chapter's preview",

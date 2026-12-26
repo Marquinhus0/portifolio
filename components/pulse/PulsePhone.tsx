@@ -1095,7 +1095,7 @@ export default function PulsePhone() {
               role="switch"
               aria-checked={offline}
               onClick={() => setOffline((o) => !o)}
-              className="inline-flex items-center gap-2.5 text-sm text-[#BCC8C2]"
+              className="inline-flex items-center gap-2.5 py-2 text-sm text-[#BCC8C2]"
             >
               <span className={`relative h-5 w-9 rounded-full transition-colors ${offline ? "bg-[#8B7CF6]" : "bg-[#2C3833]"}`}>
                 <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${offline ? "left-[1.125rem]" : "left-0.5"}`} />
@@ -1103,7 +1103,7 @@ export default function PulsePhone() {
               <WifiOff className="h-4 w-4" />
               {P.offline}
             </button>
-            <button type="button" onClick={reset} className="ml-auto inline-flex items-center gap-1.5 text-sm text-[#8C9C95] hover:text-[#F2F5F3]">
+            <button type="button" onClick={reset} className="ml-auto inline-flex items-center gap-1.5 py-2 text-sm text-[#8C9C95] hover:text-[#F2F5F3]">
               <RotateCcw className="h-4 w-4" />
               {P.reset}
             </button>

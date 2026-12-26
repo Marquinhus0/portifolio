@@ -87,12 +87,12 @@ export default function CaseFooterNav({
         <div className={`flex flex-wrap items-center justify-between gap-4 text-sm ${dark ? "text-neutral-400" : "text-[#8C9C95]"}`}>
           <Link
             href={`/work/${prevCase.slug}`}
-            className={`inline-flex items-center gap-2 ${dark ? "hover:text-white" : "hover:text-[#F2F5F3]"}`}
+            className={`inline-flex items-center gap-2 py-2 ${dark ? "hover:text-white" : "hover:text-[#F2F5F3]"}`}
           >
             <ArrowLeft className="h-4 w-4" />
             {isEn ? "Previous:" : "Anterior:"} {prev?.name ?? prevCase.title}
           </Link>
-          <Link href="/work" className={dark ? "hover:text-white" : "hover:text-[#F2F5F3]"}>
+          <Link href="/work" className={`py-2 ${dark ? "hover:text-white" : "hover:text-[#F2F5F3]"}`}>
             {isEn ? "All projects" : "Todos os projetos"}
           </Link>
         </div>

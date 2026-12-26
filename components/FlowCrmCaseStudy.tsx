@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarClock, Check, Clock, Info, MessageCircle, Phone, X } from "lucide-react";
 import type { CaseStudy } from "@/types";
 import { FLOW_CONTENT } from "@/data/flow";
+import { useCenterActive } from "@/lib/useCenterActive";
 import { useLanguage } from "@/context/LanguageContext";
 import FlowWorkspace from "./flow/FlowWorkspace";
 import CaseFooterNav from "./CaseFooterNav";
@@ -71,6 +72,7 @@ export default function FlowCrmCaseStudy({
   const { locale } = useLanguage();
   const c = FLOW_CONTENT[locale];
   const [active, setActive] = useState(c.nav[0].id);
+  const navRef = useCenterActive<HTMLDivElement>(active);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -99,7 +101,7 @@ export default function FlowCrmCaseStudy({
         />
         <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-10 sm:px-8 md:pt-14">
           <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-            <Link href="/work" className="inline-flex items-center gap-2 text-[#8C9C95] hover:text-[#F2F5F3]">
+            <Link href="/work" className="-my-2 inline-flex items-center gap-2 py-2 text-[#8C9C95] hover:text-[#F2F5F3]">
               <ArrowLeft className="h-4 w-4" />
               {c.back}
             </Link>
@@ -112,7 +114,7 @@ export default function FlowCrmCaseStudy({
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="space-y-6 lg:col-span-8">
               <p className="text-sm font-medium text-[#8C9C95]">{c.kicker}</p>
-              <h1 className="text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+              <h1 className="text-[clamp(3rem,15.4vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
                 {c.title}
                 <span style={{ color: ACCENT }}>.</span>
               </h1>
@@ -159,7 +161,7 @@ export default function FlowCrmCaseStudy({
         aria-label={locale === "en" ? "Case sections" : "Seções do case"}
         className="sticky top-16 z-30 border-b border-[#1E2925] bg-[#0B100E]/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
+        <div ref={navRef} className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
           {c.nav.map((n) => (
             <a
               key={n.id}
@@ -270,7 +272,7 @@ export default function FlowCrmCaseStudy({
             <div key={p.name} className="flex flex-col gap-5 rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B]">
               <div className="flex items-center gap-4">
                 <span
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-semibold"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-semibold"
                   style={{ background: ["#E8A317", "#0E8F73", "#3F6FD8"][i], color: i === 0 ? ON_ACCENT : "#fff" }}
                   aria-hidden
                 >

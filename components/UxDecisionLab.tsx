@@ -15,6 +15,7 @@ import {
   RotateCcw,
   TriangleAlert,
 } from "lucide-react";
+import { useCenterActive } from "@/lib/useCenterActive";
 import { useLanguage, type Locale } from "@/context/LanguageContext";
 import { DECISION_LAB_COPY } from "@/data/decisionLabData";
 import { DECISION_SIMULATOR_SCENARIOS } from "@/data/decisionLab/scenarios";
@@ -297,6 +298,7 @@ export default function UxDecisionLab() {
 
   const [code, setCode] = useState<ScenarioCode>("DL-01");
   const [stage, setStage] = useState<Stage>(0);
+  const stagesRef = useCenterActive<HTMLOListElement>(stage);
   const [maxStage, setMaxStage] = useState<Stage>(0);
   const [queue, setQueue] = useState<string[]>([]);
   const [solutions, setSolutions] = useState<Record<string, string>>({});
@@ -379,7 +381,7 @@ export default function UxDecisionLab() {
           <span className="hidden shrink-0 rounded-full bg-[#121A17] px-3 py-1 font-mono text-xs text-[#BCC8C2] ring-1 ring-[#24302B] md:inline">
             {sc.code}
           </span>
-          <ol className="flex flex-1 gap-1 overflow-x-auto scrollbar-none">
+          <ol ref={stagesRef} className="flex min-w-0 flex-1 gap-1 overflow-x-auto scrollbar-none">
             {t.stages.map((label, i) => {
               const active = stage === i;
               const ok = reachable(i);
@@ -617,11 +619,11 @@ function PriorityStage({
               className={`rounded-2xl ${inQueue ? "bg-[#0F1F1A]" : "bg-[#121A17]"}`}
               style={{ boxShadow: `inset 0 0 0 1px ${inQueue ? `${ACCENT}80` : "#24302B"}` }}
             >
-              <div className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+              <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
                 <button
                   onClick={() => setOpen(isOpen ? null : p.id)}
                   aria-expanded={isOpen}
-                  className="flex min-w-0 flex-1 items-center gap-3 text-left sm:gap-4"
+                  className="flex w-full min-w-0 flex-1 items-center gap-3 text-left sm:gap-4"
                 >
                   <ScoreRing value={score.compositeScore} />
                   <span className="min-w-0 flex-1">
@@ -635,7 +637,7 @@ function PriorityStage({
                   disabled={!inQueue && full}
                   aria-pressed={inQueue}
                   title={!inQueue && full ? t.full : undefined}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                  className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 sm:py-1.5 ${
                     inQueue ? "" : "text-[#E1E8E4] ring-1 ring-[#33433C] hover:ring-[#3DDBB0]"
                   }`}
                   style={inQueue ? { background: ACCENT, color: ON_ACCENT } : undefined}
@@ -646,7 +648,7 @@ function PriorityStage({
               </div>
               {isOpen && (
                 <div className="space-y-5 border-t border-[#24302B] px-5 pb-6 pt-5">
-                  <div className="grid grid-cols-5 gap-2">
+                  <div className="grid grid-cols-3 gap-x-4 gap-y-3 sm:grid-cols-5 sm:gap-2">
                     {(Object.keys(t.dims) as (keyof ScenarioProblem["scores"])[]).map((k) => (
                       <div key={k}>
                         <p className="text-xs text-[#8C9C95]">{t.dims[k]}</p>
@@ -1139,10 +1141,10 @@ function ResultStage({
             return (
               <li key={d.problem.id} className="rounded-3xl bg-[#121A17] p-6 ring-1 ring-[#24302B] sm:p-7">
                 <div className="flex flex-wrap items-start gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold" style={{ background: ACCENT, color: ON_ACCENT }}>
+                  <span className="order-first flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold sm:order-none" style={{ background: ACCENT, color: ON_ACCENT }}>
                     {d.priorityOrder}
                   </span>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
                     <p className="text-xs text-[#8C9C95]">
                       <span className="font-mono">{d.problem.code}</span> · {d.problem.title}
                     </p>
@@ -1152,7 +1154,7 @@ function ResultStage({
                     </p>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${same ? "" : "text-[#F5C76A] ring-1 ring-[#F5C76A]/40"}`}
+                    className={`order-first ml-auto rounded-full px-3 py-1 text-xs font-medium sm:order-none ${same ? "" : "text-[#F5C76A] ring-1 ring-[#F5C76A]/40"}`}
                     style={same ? { background: `${ACCENT}26`, color: ACCENT } : undefined}
                   >
                     {same ? t.refBadge : ref ? t.refDiffers(ref.label) : ""}

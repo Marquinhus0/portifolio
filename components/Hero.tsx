@@ -65,7 +65,7 @@ export default function Hero() {
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
             <p className="text-sm font-medium text-[#8C9C95]">{copy.kicker}</p>
-            <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] text-[#F2F5F3] sm:text-6xl lg:text-[5.25rem]">
+            <h1 className="mt-4 text-[clamp(2.1rem,10.8vw,2.6rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#F2F5F3] sm:text-6xl lg:text-[5.25rem]">
               {copy.headlineStart}{" "}
               <span className="relative whitespace-nowrap text-[#3DDBB0]">
                 {copy.headlineEmphasis}

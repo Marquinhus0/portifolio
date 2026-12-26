@@ -137,8 +137,8 @@ export default function ContactPageClient() {
         setSubmitState({
           status: "fallback",
           note: isEn
-            ? "Direct server relay is not configured yet. Use “Email App” or “Copy Brief” right below."
-            : "O envio direto pelo servidor ainda não está ativo. Use “App de E-mail” ou “Copiar Briefing” logo abaixo.",
+            ? "Direct server relay is not configured yet. Use “Use my email app” or “Copy text” right below."
+            : "O envio direto pelo servidor ainda não está ativo. Use “Usar meu e-mail” ou “Copiar texto” logo abaixo.",
         });
         return;
       }
@@ -152,8 +152,8 @@ export default function ContactPageClient() {
       setSubmitState({
         status: "fallback",
         note: isEn
-          ? "Network unavailable. Use “Email App” or “Copy Brief” below."
-          : "Sem resposta da API. Use “App de E-mail” ou “Copiar Briefing” abaixo.",
+          ? "Network unavailable. Use “Use my email app” or “Copy text” below."
+          : "Sem resposta da API. Use “Usar meu e-mail” ou “Copiar texto” abaixo.",
       });
     }
   };

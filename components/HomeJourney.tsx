@@ -46,7 +46,7 @@ export default function HomeJourney() {
           action={
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
+              className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
             >
               {isEn ? "Full story" : "História completa"}
               <ArrowRight className="h-4 w-4" />
@@ -111,7 +111,7 @@ export default function HomeJourney() {
               </div>
               <Link
                 href="/resume"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
+                className="mt-8 inline-flex items-center gap-2 py-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
               >
                 {isEn ? "See full resume" : "Ver currículo completo"}
                 <ArrowRight className="h-4 w-4" />

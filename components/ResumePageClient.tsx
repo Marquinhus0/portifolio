@@ -44,7 +44,7 @@ export default function ResumePageClient() {
         <div className="no-print flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-[#BCC8C2] transition-colors hover:text-[#3DDBB0]"
+            className="inline-flex items-center gap-2 py-2 text-sm text-[#BCC8C2] transition-colors hover:text-[#3DDBB0]"
           >
             <ArrowLeft className="h-4 w-4" />
             {isEn ? "Back to portfolio" : "Voltar ao portfólio"}
