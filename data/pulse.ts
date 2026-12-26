@@ -156,7 +156,7 @@ const pt: PulseContent = {
       { step: "Comenta e a resposta some entre curtidas", cost: "Sem troca" },
       { step: "Fecha o app e não volta", cost: "Abandono" },
     ],
-    journeyNote: "Jornada montada a partir do benchmark e de conversas informais com pessoas que usam redes para hobbies, não de dados medidos.",
+    journeyNote: "Jornada montada a partir do benchmark, como hipótese, não de dados medidos.",
     insights: [
       { title: "Seguimos assuntos, não só pessoas", body: "Quem gosta de tipografia quer ver tipografia, venha de quem vier. Pessoas famosas não resolvem o primeiro dia." },
       { title: "Lugar certo organiza a conversa", body: "Quando cada post nasce numa comunidade com propósito, quem lê sabe o contexto e quem escreve sabe para quem fala." },
@@ -392,7 +392,7 @@ const en: PulseContent = {
       { step: "Comments and the reply sinks among likes", cost: "No exchange" },
       { step: "Closes the app and doesn't return", cost: "Churn" },
     ],
-    journeyNote: "Journey built from the benchmark and informal chats with people who use networks for hobbies, not measured data.",
+    journeyNote: "Journey built from the benchmark as a hypothesis, not from measured data.",
     insights: [
       { title: "We follow topics, not just people", body: "Someone into typography wants typography, no matter who posts it. Famous accounts don't fix day one." },
       { title: "The right place organizes the talk", body: "When every post lives in a community with a purpose, readers get the context and writers know their audience." },
