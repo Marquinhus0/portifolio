@@ -40,6 +40,15 @@ h2 {
   text-wrap: balance;
 }
 
+/* Toque: abaixo de 16px o iPhone dá zoom na página ao focar o campo */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([class*="text-[22px]"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 ::selection {
   background-color: #3ddbb0;
   color: #0b100e;

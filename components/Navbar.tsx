@@ -43,7 +43,7 @@ export default function Navbar() {
         {/* Left: Personal Brand */}
         <Link
           href="/"
-          className="group flex items-baseline gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-none"
+          className="group flex items-baseline gap-2.5 py-2 shrink-0 whitespace-nowrap focus-visible:outline-none"
           aria-label={isEn ? "Marcus Ritta | Home" : "Marcus Ritta | Início"}
         >
           <span className="text-sm sm:text-base font-semibold tracking-tight text-[#F2F5F3] group-hover:text-[#3DDBB0] transition-colors flex items-center whitespace-nowrap">
@@ -145,7 +145,7 @@ export default function Navbar() {
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-2 shrink-0">
           <div
-            className="inline-flex items-center rounded-lg border border-[#24302B] bg-[#121A17] p-0.5 text-[10px] font-mono"
+            className="inline-flex items-center rounded-lg border border-[#24302B] bg-[#121A17] p-0.5 text-xs font-medium"
             role="group"
             aria-label="Idioma / Language"
           >
@@ -153,7 +153,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLocale("pt")}
               aria-pressed={locale === "pt"}
-              className={`px-1.5 py-0.5 rounded-lg transition-colors ${
+              className={`px-2 py-2 rounded-md leading-none transition-colors ${
                 locale === "pt"
                   ? "bg-[#0E8F73] text-white font-semibold"
                   : "text-[#8C9C95] hover:text-[#F2F5F3]"
@@ -165,7 +165,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
-              className={`px-1.5 py-0.5 rounded-lg transition-colors ${
+              className={`px-2 py-2 rounded-md leading-none transition-colors ${
                 locale === "en"
                   ? "bg-[#0E8F73] text-white font-semibold"
                   : "text-[#8C9C95] hover:text-[#F2F5F3]"

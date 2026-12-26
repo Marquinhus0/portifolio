@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Info, X } from "lucide-react";
 import type { CaseStudy } from "@/types";
 import { PECA_CERTA_CONTENT } from "@/data/pecaCerta";
+import { useCenterActive } from "@/lib/useCenterActive";
 import { useLanguage } from "@/context/LanguageContext";
 import PecaCertaPrototype from "@/components/pecacerta/PecaCertaPrototype";
 import CaseFooterNav from "@/components/CaseFooterNav";
@@ -68,6 +69,7 @@ export default function PecaCertaCaseStudy({
   const isEn = locale === "en";
   const c = PECA_CERTA_CONTENT[locale];
   const [active, setActive] = useState(c.nav[0].id);
+  const navRef = useCenterActive<HTMLDivElement>(active);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -95,7 +97,7 @@ export default function PecaCertaCaseStudy({
         />
         <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-10 sm:px-8 md:pt-14">
           <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-            <Link href="/work" className="inline-flex items-center gap-2 text-[#8C9C95] hover:text-[#F2F5F3]">
+            <Link href="/work" className="-my-2 inline-flex items-center gap-2 py-2 text-[#8C9C95] hover:text-[#F2F5F3]">
               <ArrowLeft className="h-4 w-4" />
               {isEn ? "All projects" : "Todos os projetos"}
             </Link>
@@ -110,7 +112,7 @@ export default function PecaCertaCaseStudy({
               <p className="text-sm font-medium text-[#8C9C95]">
                 {isEn ? "B2B mobile · Auto parts" : "Mobile B2B · Autopeças"}
               </p>
-              <h1 className="text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+              <h1 className="text-[clamp(3rem,15.4vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
                 {c.title}
                 <span style={{ color: ACCENT }}>.</span>
               </h1>
@@ -151,7 +153,7 @@ export default function PecaCertaCaseStudy({
         aria-label={isEn ? "Case sections" : "Seções do case"}
         className="sticky top-16 z-30 border-b border-[#24302B] bg-[#0B100E]/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
+        <div ref={navRef} className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
           {c.nav.map((n) => (
             <a
               key={n.id}
@@ -228,7 +230,7 @@ export default function PecaCertaCaseStudy({
             <div key={p.name} className="flex flex-col gap-6 rounded-3xl bg-[#0B100E] p-7 ring-1 ring-[#1E2925]">
               <div className="flex items-center gap-4">
                 <span
-                  className="flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-semibold text-white"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-xl font-semibold text-white"
                   style={{ background: idx === 0 ? ACCENT : "#0A7B64" }}
                   aria-hidden
                 >

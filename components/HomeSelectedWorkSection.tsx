@@ -39,7 +39,7 @@ export default function HomeSelectedWorkSection() {
           action={
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
+              className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
             >
               {isEn ? "All projects" : "Todos os projetos"}
               <ArrowRight className="h-4 w-4" />

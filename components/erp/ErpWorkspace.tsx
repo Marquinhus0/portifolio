@@ -499,7 +499,7 @@ export default function ErpWorkspace() {
     <div className="space-y-5">
       {/* controls */}
       <div className="flex flex-wrap items-center gap-3">
-        <div role="tablist" aria-label={L === "en" ? "ERP screens" : "Telas do ERP"} className="flex rounded-full bg-[#121A17] p-1 ring-1 ring-[#24302B]">
+        <div role="tablist" aria-label={L === "en" ? "ERP screens" : "Telas do ERP"} className="flex max-w-full overflow-x-auto rounded-full bg-[#121A17] p-1 ring-1 ring-[#24302B]">
           {(["balcao", "fechamento", "compras"] as Module[]).map((m) => (
             <button
               key={m}
@@ -514,7 +514,7 @@ export default function ErpWorkspace() {
             </button>
           ))}
         </div>
-        <div className="flex rounded-full bg-[#121A17] p-1 ring-1 ring-[#24302B]" role="group" aria-label={t.variantLabel}>
+        <div className="flex max-w-full overflow-x-auto rounded-full bg-[#121A17] p-1 ring-1 ring-[#24302B]" role="group" aria-label={t.variantLabel}>
           {(["antes", "depois"] as Variant[]).map((v) => (
             <button
               key={v}

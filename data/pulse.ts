@@ -279,7 +279,7 @@ const pt: PulseContent = {
   prototype: {
     eyebrow: "Protótipo",
     title: "Teste o Pulse",
-    intro: "Protótipo funcional em React. Toque no celular ou use os cenários ao lado para pular direto para um momento da jornada.",
+    intro: "Protótipo funcional em React. Toque no celular ou use os cenários para pular direto para um momento da jornada.",
     tryTitle: "Roteiro rápido",
     tries: [
       "Escolha 3 assuntos e monte o feed",
@@ -515,7 +515,7 @@ const en: PulseContent = {
   prototype: {
     eyebrow: "Prototype",
     title: "Try Pulse",
-    intro: "Working React prototype. Tap the phone or use the scenarios beside it to jump to a moment of the journey.",
+    intro: "Working React prototype. Tap the phone or use the scenarios to jump to a moment of the journey.",
     tryTitle: "Quick script",
     tries: [
       "Pick 3 topics and build the feed",

@@ -483,7 +483,7 @@ export default function FrameStudio() {
                   <RotateCw className="h-4 w-4" />
                 </CtrlBtn>
                 <span className="ml-1 truncate text-xs tabular-nums text-white/80 sm:text-sm">
-                  {fmt(time)} <span className="text-white/40">/ {fmt(D)}</span>
+                  {fmt(time)} <span className="hidden text-white/40 sm:inline">/ {fmt(D)}</span>
                   <span className="hidden text-white/60 md:inline"> · {chapter.title[locale]}</span>
                 </span>
                 <span className="ml-auto" />
@@ -843,7 +843,7 @@ export default function FrameStudio() {
         </div>
       </div>
 
-      <p className="border-t border-white/[0.06] px-6 py-3 text-xs text-white/40">{t.shortcuts}</p>
+      <p className="hidden border-t border-white/[0.06] px-6 py-3 md:block text-xs text-white/40">{t.shortcuts}</p>
 
       {toast && (
         <div
@@ -877,7 +877,7 @@ function CtrlBtn({
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-white/10 ${className}`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-white/10 ${className}`}
       style={active ? { color: CORAL } : undefined}
     >
       {children}

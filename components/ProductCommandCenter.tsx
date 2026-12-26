@@ -344,7 +344,7 @@ export default function ProductCommandCenter({
               ? "Site search"
               : "Busca do site"}
           </span>
-          <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-3 sm:flex">
             <span>↑↓ {isEn ? "Navigate" : "Navegar"}</span>
             <span>↵ {isEn ? "Open" : "Abrir"}</span>
             <span>ESC {isEn ? "Close" : "Fechar"}</span>

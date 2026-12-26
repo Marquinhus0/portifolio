@@ -274,7 +274,7 @@ export default function PecaCertaPrototype({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
+            className="inline-flex shrink-0 items-center gap-1.5 py-2 font-semibold text-[#3DDBB0] hover:text-[#6EE7C5]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {labels.resetLabel}
@@ -284,7 +284,7 @@ export default function PecaCertaPrototype({
 
       {/* Celular */}
       <div className="flex justify-center lg:col-span-7">
-        <div className="relative w-[340px] rounded-[3rem] bg-[#1C1917] p-3 shadow-[0_50px_100px_-40px_rgba(0,0,0,0.6)]">
+        <div className="relative w-full max-w-[340px] rounded-[3rem] bg-[#1C1917] p-3 shadow-[0_50px_100px_-40px_rgba(0,0,0,0.6)]">
           <div className="absolute left-1/2 top-3 z-20 h-7 w-28 -translate-x-1/2 rounded-b-2xl bg-[#1C1917]" />
           <div
             lang="pt-BR"

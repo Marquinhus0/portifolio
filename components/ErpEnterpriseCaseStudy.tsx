@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { CaseStudy } from "@/types";
 import { ERP_CONTENT, type Evidence } from "@/data/erp";
+import { useCenterActive } from "@/lib/useCenterActive";
 import { useLanguage } from "@/context/LanguageContext";
 import ErpWorkspace from "./erp/ErpWorkspace";
 import CaseFooterNav from "./CaseFooterNav";
@@ -124,6 +125,7 @@ export default function ErpEnterpriseCaseStudy({
   const c = ERP_CONTENT[locale];
   const ev = c.evidence;
   const [active, setActive] = useState(c.nav[0].id);
+  const navRef = useCenterActive<HTMLDivElement>(active);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -155,7 +157,7 @@ export default function ErpEnterpriseCaseStudy({
         />
         <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-10 sm:px-8 md:pt-14">
           <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-            <Link href="/work" className="inline-flex items-center gap-2 text-[#8C9C95] hover:text-[#F2F5F3]">
+            <Link href="/work" className="-my-2 inline-flex items-center gap-2 py-2 text-[#8C9C95] hover:text-[#F2F5F3]">
               <ArrowLeft className="h-4 w-4" />
               {c.back}
             </Link>
@@ -168,7 +170,7 @@ export default function ErpEnterpriseCaseStudy({
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="space-y-6 lg:col-span-7">
               <p className="text-sm font-medium text-[#8C9C95]">{c.kicker}</p>
-              <h1 className="text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
+              <h1 className="text-[clamp(3rem,15.4vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-7xl lg:text-8xl">
                 {c.title}
                 <span style={{ color: ACCENT }}>.</span>
               </h1>
@@ -221,7 +223,7 @@ export default function ErpEnterpriseCaseStudy({
         aria-label={en ? "Case sections" : "Seções do case"}
         className="sticky top-16 z-30 border-b border-[#1E2925] bg-[#0B100E]/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
+        <div ref={navRef} className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-2.5 scrollbar-none sm:px-8">
           {c.nav.map((n) => (
             <a
               key={n.id}
@@ -335,7 +337,7 @@ export default function ErpEnterpriseCaseStudy({
                 <div key={p.name} className="flex flex-col gap-5 rounded-3xl bg-[#121A17] p-7 ring-1 ring-[#24302B]">
                   <div className="flex items-center gap-4">
                     <span
-                      className="flex h-11 w-11 items-center justify-center rounded-2xl text-white"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white"
                       style={{ background: ["#2F6FE4", "#0F7A4F", "#B45309"][i] }}
                       aria-hidden
                     >
@@ -558,10 +560,12 @@ export default function ErpEnterpriseCaseStudy({
               open={i === 0}
               className="group rounded-3xl bg-[#0B100E] ring-1 ring-[#1E2925] open:bg-[#121A17] open:ring-[#24302B]"
             >
-              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-5 gap-y-2 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:gap-5 sm:p-6 [&::-webkit-details-marker]:hidden">
                 <span className="font-mono text-sm tabular-nums text-[#8C9C95]">0{i + 1}</span>
-                <span className="min-w-0 flex-1 text-lg font-semibold tracking-tight sm:text-xl">{d.title}</span>
-                <Tag tag={d.basis} label={ev[d.basis]} />
+                <span className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="text-lg font-semibold tracking-tight sm:text-xl">{d.title}</span>
+                  <Tag tag={d.basis} label={ev[d.basis]} />
+                </span>
                 <span
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1E2925] transition-transform group-open:rotate-180"
                   aria-hidden
