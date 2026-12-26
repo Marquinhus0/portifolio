@@ -84,7 +84,7 @@ export default function Navbar() {
           <Link
             href="/decision-lab"
             aria-current={pathname.startsWith("/decision-lab") ? "page" : undefined}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border text-[11px] font-mono transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-mono transition-colors ${
               pathname.startsWith("/decision-lab")
                 ? "border-[#2BB894] bg-[#0F2A22] text-[#3DDBB0] font-semibold"
                 : "border-[#24302B] bg-[#121A17] hover:border-[#2BB894] text-[#BCC8C2] hover:text-[#3DDBB0]"
@@ -99,10 +99,10 @@ export default function Navbar() {
             onClick={() => window.dispatchEvent(new CustomEvent("open-command-center"))}
             aria-label={
               isEn
-                ? "Open Product Command Center (Ctrl+K)"
-                : "Abrir Central de Comando de Produto (Ctrl+K)"
+                ? "Search the site (Ctrl+K)"
+                : "Buscar no site (Ctrl+K)"
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-[#24302B] bg-[#121A17] hover:border-[#2BB894] text-[11px] font-mono text-[#BCC8C2] hover:text-[#3DDBB0] transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#24302B] bg-[#121A17] hover:border-[#2BB894] text-[11px] font-mono text-[#BCC8C2] hover:text-[#3DDBB0] transition-colors"
           >
             <Search className="w-3 h-3 text-[#3DDBB0]" />
             <kbd className="text-[10px] text-[#8C9C95]">⌘K</kbd>
@@ -110,7 +110,7 @@ export default function Navbar() {
 
           {/* PT/EN Selector */}
           <div
-            className="inline-flex items-center rounded-sm border border-[#24302B] bg-[#121A17] p-0.5 text-[11px] font-mono"
+            className="inline-flex items-center rounded-lg border border-[#24302B] bg-[#121A17] p-0.5 text-[11px] font-mono"
             role="group"
             aria-label="Idioma / Language"
           >
@@ -119,7 +119,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLocale("pt")}
               aria-pressed={locale === "pt"}
-              className={`px-2 py-0.5 rounded-sm transition-colors ${
+              className={`px-2 py-0.5 rounded-lg transition-colors ${
                 locale === "pt"
                   ? "bg-[#0E8F73] text-white font-semibold"
                   : "text-[#8C9C95] hover:text-[#F2F5F3]"
@@ -131,7 +131,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
-              className={`px-2 py-0.5 rounded-sm transition-colors ${
+              className={`px-2 py-0.5 rounded-lg transition-colors ${
                 locale === "en"
                   ? "bg-[#0E8F73] text-white font-semibold"
                   : "text-[#8C9C95] hover:text-[#F2F5F3]"
@@ -145,7 +145,7 @@ export default function Navbar() {
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-2 shrink-0">
           <div
-            className="inline-flex items-center rounded-sm border border-[#24302B] bg-[#121A17] p-0.5 text-[10px] font-mono"
+            className="inline-flex items-center rounded-lg border border-[#24302B] bg-[#121A17] p-0.5 text-[10px] font-mono"
             role="group"
             aria-label="Idioma / Language"
           >
@@ -153,7 +153,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLocale("pt")}
               aria-pressed={locale === "pt"}
-              className={`px-1.5 py-0.5 rounded-sm transition-colors ${
+              className={`px-1.5 py-0.5 rounded-lg transition-colors ${
                 locale === "pt"
                   ? "bg-[#0E8F73] text-white font-semibold"
                   : "text-[#8C9C95] hover:text-[#F2F5F3]"
@@ -165,7 +165,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
-              className={`px-1.5 py-0.5 rounded-sm transition-colors ${
+              className={`px-1.5 py-0.5 rounded-lg transition-colors ${
                 locale === "en"
                   ? "bg-[#0E8F73] text-white font-semibold"
                   : "text-[#8C9C95] hover:text-[#F2F5F3]"
@@ -178,8 +178,8 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-command-center"))}
-            className="p-2 text-[#BCC8C2] hover:text-[#3DDBB0] border border-[#24302B] rounded-sm bg-[#121A17]"
-            aria-label={isEn ? "Open Product Command Center" : "Abrir Central de Comando"}
+            className="p-2 text-[#BCC8C2] hover:text-[#3DDBB0] border border-[#24302B] rounded-lg bg-[#121A17]"
+            aria-label={isEn ? "Search the site" : "Buscar no site"}
           >
             <Search className="w-4 h-4" />
           </button>
@@ -187,10 +187,10 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 text-[#F2F5F3] hover:text-[#3DDBB0] border border-[#24302B] rounded-sm bg-[#121A17]"
+            className="p-2 text-[#F2F5F3] hover:text-[#3DDBB0] border border-[#24302B] rounded-lg bg-[#121A17]"
             aria-expanded={isOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={isOpen ? (isEn ? "Close menu" : "Fechar menu") : isEn ? "Open menu" : "Abrir menu"}
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -226,7 +226,7 @@ export default function Navbar() {
               <Link
                 href="/decision-lab"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#3DDBB0] font-semibold"
+                className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-[#3DDBB0]"
               >
                 <FlaskConical className="w-3.5 h-3.5" />
                 <span>UX Decision Lab</span>
@@ -235,9 +235,9 @@ export default function Navbar() {
               <Link
                 href="/work"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#8C9C95] hover:text-[#F2F5F3]"
+                className="inline-flex items-center gap-1 py-2 text-sm text-[#8C9C95] hover:text-[#F2F5F3]"
               >
-                <span>{isEn ? "All Projects Index" : "Índice de Projetos"}</span>
+                <span>{isEn ? "All projects" : "Todos os projetos"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>

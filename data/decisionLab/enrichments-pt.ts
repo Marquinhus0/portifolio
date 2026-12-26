@@ -18,7 +18,7 @@ export interface ScenarioEnrichment {
 export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
   "DL-01": {
     domainDisclaimer:
-      "Hipóteses Didáticas (PDV & Fiscal): neste cenário, decisões sobre emissão fiscal, regras tributárias (NCM/CFOP) e operação em contingência são ilustrações didáticas para exercício de UX e arquitetura. Sua aplicação em ambiente real exige validação tributária, contábil e jurídica especializada.",
+      "Hipóteses Didáticas (PDV e Fiscal): neste cenário, decisões sobre emissão fiscal, regras tributárias (NCM/CFOP) e operação em contingência são ilustrações didáticas para exercício de UX e arquitetura. Sua aplicação em ambiente real exige validação tributária, contábil e jurídica especializada.",
     asIsToBe: {
       asIsTitle: "Fluxo Atual (Síncrono Bloqueante)",
       asIsSubtitle: "Cada etapa aguarda resposta remota sequencial sem proteção contra queda ou erro legível.",
@@ -26,7 +26,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
         {
           id: "pdv-asis-1",
           step: "01",
-          label: "Bipagem & Carrinho",
+          label: "Bipagem e Carrinho",
           stateTag: "RASCUNHO",
           detail: "Operador bipa itens sem pré-checagem fiscal; SKUs incompletos passam silenciosamente.",
         },
@@ -55,7 +55,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
           detail: "Supervisor precisa conferir cupom perdido, cancelar duplicidade e ajustar estoque após fechamento.",
         },
       ],
-      toBeTitle: "Fluxo Proposto (Resiliente & Assíncrono)",
+      toBeTitle: "Fluxo Proposto (Resiliente e Assíncrono)",
       toBeSubtitle: "Pré-validação no escaneamento, trava idempotente e contingência explícita com fila auditável.",
       toBeNodes: [
         {
@@ -239,7 +239,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "pdv-qa-7",
       category: "loading_and_error",
-      title: "Carregamento & Erro: Latência visual controlada no fechamento e recuperação sem perda",
+      title: "Carregamento e Erro: Latência visual controlada no fechamento e recuperação sem perda",
       scenarioDescription:
         "Autorizador demora entre 2s e 4s antes de confirmar ou retornar erro recuperável na cobrança.",
       expectedUiState:
@@ -253,7 +253,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
 
   "DL-02": {
     asIsToBe: {
-      asIsTitle: "Fluxo Atual (Saldo Opaco & Ajustes Soltos)",
+      asIsTitle: "Fluxo Atual (Saldo Opaco e Ajustes Soltos)",
       asIsSubtitle: "Saldo misturado sem motivo obrigatório ou separação entre físico e reservado.",
       asIsNodes: [
         {
@@ -281,7 +281,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
           detail: "Tabela exibe siglas internas e usuários genéricos de balcão, dificultando auditoria.",
         },
       ],
-      toBeTitle: "Fluxo Proposto (Saldo Composto & Trilha Auditável)",
+      toBeTitle: "Fluxo Proposto (Saldo Composto e Trilha Auditável)",
       toBeSubtitle: "Visão clara de disponível vs reservado, motivo tipado em ajustes e extrato legível por ator/canal.",
       toBeNodes: [
         {
@@ -303,7 +303,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
         {
           id: "inv-tobe-3",
           step: "03",
-          label: "Extrato Semântico & Origem",
+          label: "Extrato Semântico e Origem",
           stateTag: "RASTREÁVEL",
           isImproved: true,
           detail: "Timeline mostra rótulo humano (+10 NF #402 / -2 Transferência), saldo resultante, usuário nominal e canal.",
@@ -507,7 +507,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "inv-qa-7",
       category: "loading_and_error",
-      title: "Carregamento & Erro: Skeleton no extrato denso e fallback de erro ao gravar ajuste",
+      title: "Carregamento e Erro: Skeleton no extrato denso e fallback de erro ao gravar ajuste",
       scenarioDescription:
         "Consulta de SKU com 500+ movimentações carrega assincronamente ou falha ao salvar transferência.",
       expectedUiState:
@@ -549,7 +549,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
           detail: "Formulário longo afasta vendedor, que negocia fora e não registra próxima ação.",
         },
       ],
-      toBeTitle: "Fluxo Proposto (Cadência Visível & Registro Leve)",
+      toBeTitle: "Fluxo Proposto (Cadência Visível e Registro Leve)",
       toBeSubtitle: "Atribuição com SLA, alerta visual progressivo, registro em 1 clique no Drawer e próxima ação visível.",
       toBeNodes: [
         {
@@ -775,7 +775,7 @@ export const ENRICHMENTS_PT: Record<ScenarioCode, ScenarioEnrichment> = {
     extraQaScenario: {
       id: "crm-qa-7",
       category: "loading_and_error",
-      title: "Carregamento & Erro: Skeleton de colunas no Kanban e fallback de drag-and-drop em falha de rede",
+      title: "Carregamento e Erro: Skeleton de colunas no Kanban e fallback de drag-and-drop em falha de rede",
       scenarioDescription:
         "Painel carrega 100+ oportunidades em filtros combinados ou falha requisição ao mover card entre estágios.",
       expectedUiState:

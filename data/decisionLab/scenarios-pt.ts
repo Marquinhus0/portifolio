@@ -7,7 +7,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
   {
     id: "pdv-sales-operation",
     code: "DL-01",
-    domain: "Varejo & Frente de Caixa (PDV)",
+    domain: "Varejo e Frente de Caixa (PDV)",
     originTag: "Cenário Didático • ERP / PDV",
     name: "Operação de vendas em um ponto de venda",
     dilemma:
@@ -522,7 +522,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       ],
     },
     relatedCaseSlug: "erp-enterprise-redesign",
-    relatedCaseLabel: "Ver Case Real ERP [01] (NDA-Safe)",
+    relatedCaseLabel: "Ver o case ALFA ERP",
   },
 
   // =========================================================================
@@ -531,7 +531,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
   {
     id: "erp-inventory-traceability",
     code: "DL-02",
-    domain: "ERP Corporativo & Logística",
+    domain: "ERP Corporativo e Logística",
     originTag: "Cenário Didático • ERP / Estoque",
     name: "Divergência de movimentações de estoque",
     dilemma:
@@ -904,7 +904,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       },
       {
         id: "autonomyVsGovernance",
-        leftPole: "Governança & Alçadas",
+        leftPole: "Governança e Alçadas",
         rightPole: "Autonomia da Equipe",
         criteriaNote: "Liberação direta por conferentes versus aprovação gerencial em desvios.",
       },
@@ -1001,7 +1001,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       ],
     },
     relatedCaseSlug: "erp-enterprise-redesign",
-    relatedCaseLabel: "Ver Case Real ERP [01] (NDA-Safe)",
+    relatedCaseLabel: "Ver o case ALFA ERP",
   },
 
   // =========================================================================
@@ -1010,7 +1010,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
   {
     id: "crm-stalled-opportunities",
     code: "DL-03",
-    domain: "SaaS B2B & CRM Comercial",
+    domain: "SaaS B2B e CRM Comercial",
     originTag: "Cenário Didático • CRM B2B",
     name: "Oportunidades comerciais sem acompanhamento",
     dilemma:
@@ -1395,7 +1395,7 @@ export const SCENARIOS_PT: RawDecisionScenarioConfig[] = [
       },
       {
         id: "autonomyVsGovernance",
-        leftPole: "Governança & SLA Automático",
+        leftPole: "Governança e SLA Automático",
         rightPole: "Autonomia do Vendedor",
         criteriaNote: "Regras automáticas de redistribuição vs gestão livre da própria fila.",
       },

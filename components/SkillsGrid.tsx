@@ -1,220 +1,46 @@
 "use client";
 
-import { CheckCircle2, Layers } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import { SKILLS } from "@/data/skills";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function SkillsGrid() {
   const { locale } = useLanguage();
   const isEn = locale === "en";
 
-  const pillars = isEn
-    ? [
-        {
-          category: "PRODUCT",
-          subtitle: "Understanding the problem and choosing what to solve first",
-          roleContext:
-            "Aligning business goals and real user needs before opening Figma.",
-          skills: [
-            "Product Discovery",
-            "Product Strategy",
-            "Prioritization",
-            "Problem Framing",
-          ],
-        },
-        {
-          category: "UX & RESEARCH",
-          subtitle: "Listening to users and organizing clear paths",
-          roleContext:
-            "Finding where daily tasks get stuck in ERP and B2B workflows.",
-          skills: [
-            "User Research",
-            "User Interviews",
-            "Usability Testing",
-            "User Flows",
-            "Journey Mapping",
-          ],
-        },
-        {
-          category: "DESIGN",
-          subtitle: "Clean interfaces, reusable components, and accessibility",
-          roleContext:
-            "Turning dense screens into organized, consistent layouts.",
-          skills: [
-            "Figma",
-            "Wireframes",
-            "Prototyping",
-            "Design Systems",
-            "UI Design",
-            "Accessibility",
-          ],
-        },
-        {
-          category: "TECHNOLOGY",
-          subtitle: "Code prototypes and smooth communication with developers",
-          roleContext:
-            "Technical base used to prototype real interactions and understand APIs.",
-          skills: ["Vue.js", "React", "TypeScript", "HTML", "CSS", "APIs"],
-        },
-        {
-          category: "QUALITY",
-          subtitle: "Testing features and checking edge cases before launch",
-          roleContext:
-            "Making sure the final software works as planned in real life.",
-          skills: [
-            "QA",
-            "Functional Testing",
-            "Acceptance Criteria",
-            "Edge Cases",
-            "Regression Testing",
-          ],
-        },
-      ]
-    : [
-        {
-          category: "PRODUCT",
-          subtitle: "Entender o problema certo e definir prioridades",
-          roleContext:
-            "Alinho objetivos do negócio e necessidades reais antes de desenhar qualquer tela.",
-          skills: [
-            "Product Discovery",
-            "Product Strategy",
-            "Prioritization",
-            "Problem Framing",
-          ],
-        },
-        {
-          category: "UX & RESEARCH",
-          subtitle: "Ouvir usuários e organizar caminhos simples",
-          roleContext:
-            "Descubro onde as pessoas travam no dia a dia e desenho fluxos mais diretos.",
-          skills: [
-            "User Research",
-            "User Interviews",
-            "Usability Testing",
-            "User Flows",
-            "Journey Mapping",
-          ],
-        },
-        {
-          category: "DESIGN",
-          subtitle: "Interfaces limpas, componentes reutilizáveis e acessibilidade",
-          roleContext:
-            "Transformo telas cheias de informação em layouts claros e fáceis de usar.",
-          skills: [
-            "Figma",
-            "Wireframes",
-            "Prototyping",
-            "Design Systems",
-            "UI Design",
-            "Accessibility",
-          ],
-        },
-        {
-          category: "TECHNOLOGY",
-          subtitle: "Protótipos em código e conversa direta com desenvolvedores",
-          roleContext:
-            "Base técnica que uso para testar interações reais e entender integrações/APIs.",
-          skills: ["Vue.js", "React", "TypeScript", "HTML", "CSS", "APIs"],
-        },
-        {
-          category: "QUALITY",
-          subtitle: "Testes práticos e cuidado com detalhes antes de lançar",
-          roleContext:
-            "Garanto que o que vai para o ar respeita as regras do negócio e funciona bem.",
-          skills: [
-            "QA",
-            "Functional Testing",
-            "Acceptance Criteria",
-            "Edge Cases",
-            "Regression Testing",
-          ],
-        },
-      ];
-
   return (
-    <section
-      id="competencias"
-      className="scroll-mt-20 py-20 md:py-28 border-b border-[#24302B] bg-[#121A17]"
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#24302B]">
-          <div className="space-y-3 max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
-              <span>
-                {isEn ? "Core Skills" : "Competências"}
-              </span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F2F5F3]">
-              {isEn
-                ? "Skills organized across 5 practical areas"
-                : "Habilidades organizadas em 5 frentes práticas"}
-            </h2>
-            <p className="text-sm sm:text-base text-[#BCC8C2] leading-relaxed">
-              {isEn
-                ? "Tools are means to solve problems. Here is how I combine product thinking, UX, interface craft, code, and quality checks."
-                : "Ferramentas servem para resolver problemas. Abaixo estão as áreas que conecto no meu dia a dia como Product Designer."}
-            </p>
-          </div>
-        </div>
+    <section id="competencias" className="scroll-mt-20 border-b border-[#24302B] bg-[#121A17] py-20 md:py-28">
+      <div className="mx-auto max-w-7xl space-y-12 px-6 sm:px-8">
+        <SectionHeading
+          index="04"
+          eyebrow={isEn ? "Skills" : "Competências"}
+          title={isEn ? "Five areas I connect every day" : "Cinco frentes que conecto no dia a dia"}
+        />
 
-        {/* 5 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-          {pillars.map((pillar, idx) => {
-            const colSpan = idx < 3 ? "lg:col-span-2" : "lg:col-span-3";
-            return (
-              <div
-                key={pillar.category}
-                className={`${colSpan} p-6 sm:p-7 rounded-sm border border-[#24302B] bg-[#0B100E]/70 hover:bg-[#121A17] hover:border-[#2BB894] transition-all flex flex-col justify-between space-y-5 shadow-sm`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#24302B] pb-3">
-                    <h3 className="text-base sm:text-lg font-semibold text-[#F2F5F3] tracking-tight font-mono">
-                      {pillar.category}
-                    </h3>
-                    <span className="px-2 py-0.5 text-xs font-mono text-[#3DDBB0] bg-[#0F2A22] rounded-sm font-semibold">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <p className="text-xs font-medium text-[#F2F5F3] leading-snug">
-                    {pillar.subtitle}
-                  </p>
-                  <p className="text-xs text-[#8C9C95] leading-relaxed">
-                    {pillar.roleContext}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {pillar.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1.5 text-xs font-mono font-medium text-[#F2F5F3] bg-[#121A17] border border-[#2C3833] rounded-sm inline-flex items-center gap-1.5"
-                    >
-                      <CheckCircle2 className="w-3 h-3 text-[#3DDBB0] shrink-0" />
-                      <span>{skill}</span>
-                    </span>
-                  ))}
-                </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+          {SKILLS[locale].map((area, i) => (
+            <div
+              key={area.category}
+              className={`space-y-5 rounded-2xl bg-[#0B100E] p-6 ring-1 ring-[#24302B] sm:p-7 ${
+                i < 3 ? "lg:col-span-2" : "lg:col-span-3"
+              } ${i === 4 ? "md:col-span-2" : ""}`}
+            >
+              <div className="space-y-2">
+                <h3 className="text-xl font-semibold tracking-tight text-[#F2F5F3]">{area.category}</h3>
+                <p className="text-sm leading-relaxed text-[#BCC8C2]">{area.summary}</p>
               </div>
-            );
-          })}
-        </div>
-
-        {/* Positioning Note */}
-        <div className="p-4 sm:p-5 rounded-sm bg-[#0F2A22]/60 border border-[#2BB894]/25 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-2.5 text-[#F2F5F3] font-medium">
-            <Layers className="w-4 h-4 text-[#3DDBB0] shrink-0" />
-            <span>
-              {isEn
-                ? "Main focus: Product Designer who understands business, Front-End, and QA."
-                : "Foco principal: Product Designer com base sólida em negócios, Front-End e QA."}
-            </span>
-          </div>
-          <span className="font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
-            Product • UX • Design • Tech • QA
-          </span>
+              <ul className="flex flex-wrap gap-1.5">
+                {area.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full bg-[#121A17] px-3 py-1 text-sm text-[#F2F5F3] ring-1 ring-inset ring-[#24302B]"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

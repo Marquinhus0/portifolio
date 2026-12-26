@@ -47,7 +47,7 @@ export default function CaseCard({
           : "bg-[#121A17] text-[#BCC8C2] ring-1 ring-inset ring-[#24302B]"
       }`}
     >
-      {isReal && <span className="h-1.5 w-1.5 rounded-full bg-[#121A17]" />}
+      {isReal && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
       {card?.badge ?? (isReal ? (isEn ? "Professional case" : "Case profissional") : isEn ? "Independent study" : "Estudo autoral")}
     </span>
   );
@@ -93,7 +93,7 @@ export default function CaseCard({
       className={`group relative grid grid-cols-1 overflow-hidden rounded-3xl border border-[#24302B] bg-[#121A17] transition-all duration-300 hover:border-[#3A4A43] hover:shadow-[0_30px_60px_-40px_rgba(17,26,22,0.45)] focus-within:ring-2 focus-within:ring-[#2BB894] lg:grid-cols-12 ${className}`}
     >
       <div
-        className={`relative overflow-hidden bg-[#18211D] p-4 sm:p-6 lg:col-span-7 ${
+        className={`relative overflow-hidden bg-[#18211D] p-4 sm:p-6 lg:col-span-7 lg:flex lg:items-center lg:p-8 ${
           reverse ? "lg:order-2" : ""
         }`}
         style={{
@@ -102,7 +102,7 @@ export default function CaseCard({
             : undefined,
         }}
       >
-        <div className="overflow-hidden rounded-xl shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)] ring-1 ring-black/5">
+        <div className="w-full overflow-hidden rounded-xl shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)] ring-1 ring-black/5">
           <CaseCardVisual
             slug={caseStudy.slug}
             title={name}

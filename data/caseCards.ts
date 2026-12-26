@@ -102,7 +102,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
       category: "Estudo autoral · Compras B2B",
       badge: "Estudo autoral",
       problem:
-        "Cotações chegavam por e-mail e PDF. O comprador somava frete e impostos na mão e a aprovação acontecia por mensagem, sem histórico.",
+        "Cotações chegam por e-mail e PDF. O comprador soma frete e impostos na mão e a aprovação acontece por mensagem, sem histórico.",
       role: "Product Designer: fluxo de compra, tabela comparativa, alçadas de aprovação, permissões e protótipo em React.",
       deliverables: ["Fluxo de compra", "Tabelas densas", "Permissões", "Protótipo"],
       outcomeLabel: "Meta",
@@ -115,7 +115,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
       category: "Independent study · B2B procurement",
       badge: "Independent study",
       problem:
-        "Quotes arrived by email and PDF. Buyers added freight and taxes by hand and approvals happened in chat, with no record.",
+        "Quotes arrive by email and PDF. Buyers add freight and taxes by hand and approvals happen in chat, with no record.",
       role: "Product Designer: purchasing flow, comparison table, approval limits, permissions and React prototype.",
       deliverables: ["Purchasing flow", "Dense tables", "Permissions", "Prototype"],
       outcomeLabel: "Target",
@@ -134,7 +134,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
       category: "Estudo autoral · CRM B2B",
       badge: "Estudo autoral",
       problem:
-        "Vendedores B2B começavam o dia sem saber quem precisava de retorno. Propostas esfriavam e ninguém registrava o motivo da perda.",
+        "Vendedores B2B começam o dia sem saber quem precisa de retorno. Propostas esfriam e ninguém registra o motivo da perda.",
       role: "Product Designer: funil, painel do cliente, rotina de retornos, design system e protótipo em React.",
       deliverables: ["Funil", "Kanban", "Design System", "Protótipo"],
       outcomeLabel: "Meta",
@@ -147,7 +147,7 @@ export const CASE_CARDS: Record<string, CaseCardEntry> = {
       category: "Independent study · B2B CRM",
       badge: "Independent study",
       problem:
-        "B2B reps started the day without knowing who needed a follow-up. Proposals went cold and nobody recorded why deals were lost.",
+        "B2B reps start the day without knowing who needs a follow-up. Proposals go cold and nobody records why deals are lost.",
       role: "Product Designer: pipeline, client panel, follow-up routine, design system and React prototype.",
       deliverables: ["Pipeline", "Kanban", "Design System", "Prototype"],
       outcomeLabel: "Target",

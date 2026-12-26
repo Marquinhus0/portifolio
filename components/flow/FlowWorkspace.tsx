@@ -49,7 +49,7 @@ const UI = {
   pt: {
     app: "Flow",
     views: { hoje: "Hoje", funil: "Funil" } as Record<View, string>,
-    date: "Quinta, 12 de junho",
+    date: "Quarta, 12 de junho",
     searchPh: "Buscar empresa ou contato",
     newDeal: "Negócio",
     reset: "Recomeçar",
@@ -128,7 +128,7 @@ const UI = {
   en: {
     app: "Flow",
     views: { hoje: "Today", funil: "Pipeline" } as Record<View, string>,
-    date: "Thursday, June 12",
+    date: "Wednesday, June 12",
     searchPh: "Search company or contact",
     newDeal: "Deal",
     reset: "Start over",

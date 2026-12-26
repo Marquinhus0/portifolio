@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Marcus Ritta | Product Designer (Discovery, UX/UI, ERP & SaaS B2B)",
+    default: "Marcus Ritta | Product Designer (Discovery, UX/UI, ERP e SaaS B2B)",
     template: "%s | Marcus Ritta",
   },
   description:
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Marcus Ritta" }],
   creator: "Marcus Ritta",
   openGraph: {
-    title: "Marcus Ritta | Product Designer (Discovery, UX/UI, ERP & SaaS B2B)",
+    title: "Marcus Ritta | Product Designer (Discovery, UX/UI, ERP e SaaS B2B)",
     description:
       "Product Designer focado em ERP, SaaS B2B e sistemas corporativos, do discovery no campo ao QA com engenharia.",
     url: SITE_URL,
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
         url: "/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: "Marcus Ritta | Product Designer (ERP & SaaS B2B)",
+        alt: "Marcus Ritta | Product Designer (ERP e SaaS B2B)",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marcus Ritta | Product Designer (Discovery, UX/UI, ERP & SaaS B2B)",
+    title: "Marcus Ritta | Product Designer (Discovery, UX/UI, ERP e SaaS B2B)",
     description:
       "Product Designer focado em ERP, SaaS B2B e sistemas corporativos, do discovery no campo ao QA com engenharia.",
     images: ["/og-cover.jpg"],
