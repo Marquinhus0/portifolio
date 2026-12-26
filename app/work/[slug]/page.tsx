@@ -22,7 +22,7 @@ export async function generateMetadata({
   const caseStudy = casesData.find((c) => c.slug === params.slug);
   if (!caseStudy) {
     return {
-      title: "Case Not Found | Marcus Ritta",
+      title: "Case não encontrado",
     };
   }
 

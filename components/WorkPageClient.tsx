@@ -8,15 +8,7 @@ import { casesData } from "@/data/cases";
 import { useLanguage } from "@/context/LanguageContext";
 import { WORK_PAGE_TRANSLATIONS } from "@/data/translations";
 
-type FilterKey = "all" | "b2b" | "consumer" | "live";
-
-const INTERACTIVE_SLUGS = new Set([
-  "peca-certa-mobile-b2b",
-  "supplyhub-procurement-b2b",
-  "flow-crm-b2b",
-  "frame-interactive-video",
-  "erp-enterprise-redesign",
-]);
+type FilterKey = "all" | "b2b" | "explorations";
 
 const B2B_SLUGS = new Set([
   "peca-certa-mobile-b2b",
@@ -33,8 +25,7 @@ export default function WorkPageClient() {
 
   const filteredCases = casesData.filter((cs) => {
     if (selectedFilter === "b2b") return B2B_SLUGS.has(cs.slug);
-    if (selectedFilter === "consumer") return !B2B_SLUGS.has(cs.slug);
-    if (selectedFilter === "live") return INTERACTIVE_SLUGS.has(cs.slug);
+    if (selectedFilter === "explorations") return !B2B_SLUGS.has(cs.slug);
     return true;
   });
 
@@ -46,14 +37,9 @@ export default function WorkPageClient() {
       count: casesData.filter((c) => B2B_SLUGS.has(c.slug)).length,
     },
     {
-      key: "consumer",
-      label: t.filters.consumer,
+      key: "explorations",
+      label: t.filters.explorations,
       count: casesData.filter((c) => !B2B_SLUGS.has(c.slug)).length,
-    },
-    {
-      key: "live",
-      label: t.filters.live,
-      count: casesData.filter((c) => INTERACTIVE_SLUGS.has(c.slug)).length,
     },
   ];
 
@@ -102,6 +88,7 @@ export default function WorkPageClient() {
 
         {featureCases.length > 0 && (
           <div className="space-y-8">
+            <h2 className="sr-only">{isEn ? "B2B and ERP" : "B2B e ERP"}</h2>
             {featureCases.map((cs, i) => (
               <CaseCard key={cs.id} caseStudy={cs} variant="feature" reverse={i % 2 === 1} />
             ))}
@@ -110,11 +97,15 @@ export default function WorkPageClient() {
 
         {otherCases.length > 0 && (
           <div className="space-y-6">
-            {featureCases.length > 0 && (
-              <h2 className="border-t border-[#24302B] pt-10 text-2xl font-semibold tracking-tight">
-                {isEn ? "Explorations" : "Explorações"}
-              </h2>
-            )}
+            <h2
+              className={
+                featureCases.length > 0
+                  ? "border-t border-[#24302B] pt-10 text-2xl font-semibold tracking-tight"
+                  : "sr-only"
+              }
+            >
+              {isEn ? "Explorations" : "Explorações"}
+            </h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {otherCases.map((cs) => (
                 <CaseCard key={cs.id} caseStudy={cs} variant="compact" />

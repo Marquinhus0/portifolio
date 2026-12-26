@@ -146,7 +146,7 @@ function AppHeader({ title, onBack, right }: { title: string; onBack?: () => voi
           <ArrowLeft className="h-5 w-5" />
         </button>
       ) : null}
-      <h4 className="flex-1 truncate text-[17px] font-semibold tracking-tight text-[#1C1917]">{title}</h4>
+      <h3 className="flex-1 truncate text-[17px] font-semibold tracking-tight text-[#1C1917]">{title}</h3>
       {right}
     </div>
   );
@@ -250,7 +250,7 @@ export default function PecaCertaPrototype({
 
         <div className="rounded-2xl bg-[#121A17] p-6 ring-1 ring-[#24302B]" aria-live="polite">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#FB923C]">{labels.whyLabel}</p>
-          <h4 className="mt-2 text-lg font-semibold tracking-tight text-[#F2F5F3]">{note.title}</h4>
+          <h3 className="mt-2 text-lg font-semibold tracking-tight text-[#F2F5F3]">{note.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#BCC8C2]">{note.body}</p>
         </div>
 
@@ -309,7 +309,7 @@ export default function PecaCertaPrototype({
                 <div className="flex flex-col gap-6 px-5 pb-6 pt-2">
                   <div>
                     <p className="text-sm text-[#78716C]">Oficina do Carlos</p>
-                    <h4 className="mt-1 text-[26px] font-bold leading-tight tracking-tight">Qual carro está no elevador?</h4>
+                    <h3 className="mt-1 text-[26px] font-bold leading-tight tracking-tight">Qual carro está no elevador?</h3>
                   </div>
                   <form
                     onSubmit={(e) => {
@@ -618,7 +618,7 @@ export default function PecaCertaPrototype({
                     <WifiOff className="h-7 w-7 text-[#B45309]" />
                   </span>
                   <div className="space-y-2">
-                    <h4 className="text-xl font-bold">Pedido guardado</h4>
+                    <h3 className="text-xl font-bold">Pedido guardado</h3>
                     <p className="text-sm leading-relaxed text-[#57534E]">
                       Você está sem sinal. O pedido ficou salvo neste celular e será enviado sozinho assim que a
                       conexão voltar. Avisamos quando a distribuidora receber.

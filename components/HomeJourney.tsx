@@ -14,15 +14,15 @@ export default function HomeJourney() {
   const toolkit = isEn
     ? [
         { area: "Product", items: ["Discovery", "Problem framing", "Prioritization"] },
-        { area: "UX & Research", items: ["Interviews", "Field observation", "Usability tests", "Flows & IA"] },
+        { area: "UX and research", items: ["Interviews", "Field observation", "Usability tests", "Flows and IA"] },
         { area: "Design", items: ["Figma", "Design Systems", "Prototyping", "Accessibility"] },
-        { area: "Tech & Quality", items: ["React / TypeScript", "HTML / CSS", "Acceptance criteria", "Functional QA"] },
+        { area: "Tech and quality", items: ["React / TypeScript", "HTML / CSS", "Acceptance criteria", "Functional QA"] },
       ]
     : [
         { area: "Produto", items: ["Discovery", "Enquadramento do problema", "Priorização"] },
-        { area: "UX & Pesquisa", items: ["Entrevistas", "Observação em campo", "Testes de usabilidade", "Arquitetura da informação"] },
+        { area: "UX e pesquisa", items: ["Entrevistas", "Observação em campo", "Testes de usabilidade", "Arquitetura da informação"] },
         { area: "Design", items: ["Figma", "Design System", "Prototipação", "Acessibilidade"] },
-        { area: "Tecnologia & Qualidade", items: ["React / TypeScript", "HTML / CSS", "Critérios de aceite", "QA funcional"] },
+        { area: "Tecnologia e qualidade", items: ["React / TypeScript", "HTML / CSS", "Critérios de aceite", "QA funcional"] },
       ];
 
   return (

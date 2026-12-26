@@ -1,185 +1,79 @@
 "use client";
 
-import { ArrowRight, Briefcase, CheckCircle2, Layers } from "lucide-react";
-import { experienceData } from "@/data/experience";
+import { Check } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import { CANONICAL_EXPERIENCE } from "@/data/careerProfile";
 import { useLanguage } from "@/context/LanguageContext";
-import { EXPERIENCE_TRANSLATIONS } from "@/data/translations";
 
 export default function ExperienceTimeline() {
   const { locale } = useLanguage();
   const isEn = locale === "en";
-  const t = EXPERIENCE_TRANSLATIONS[locale];
-  const items = t.itemsEn || experienceData;
 
   return (
-    <section
-      id="experiencia"
-      className="scroll-mt-20 py-20 md:py-28 border-b border-[#24302B] bg-[#0B100E]"
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#24302B]">
-          <div className="space-y-3 max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0E8F73]" />
-              <span>
-                {isEn
-                  ? "Professional Experience"
-                  : "Experiência Profissional"}
-              </span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F2F5F3]">
-              {isEn
-                ? "From ERP Business Analyst to Product Designer"
-                : "De Analista de Negócios ERP a Product Designer"}
-            </h2>
-            <p className="text-sm sm:text-base text-[#BCC8C2] leading-relaxed">
-              {isEn
-                ? "My path at ALFA Software combines hands-on experience from leading 15+ ERP implementations with daily Product Design work."
-                : "Minha trajetória na ALFA Software junta a vivência de mais de 15 implantações de ERP conduzidas com o trabalho diário de Product Design."}
-            </p>
-          </div>
-        </div>
+    <section id="experiencia" className="scroll-mt-20 border-b border-[#24302B] bg-[#121A17] py-20 md:py-28">
+      <div className="mx-auto max-w-7xl space-y-12 px-6 sm:px-8">
+        <SectionHeading
+          index="02"
+          eyebrow={isEn ? "Experience" : "Experiência"}
+          title={isEn ? "From ERP Business Analyst to Product Designer" : "De Analista de Negócios ERP a Product Designer"}
+          description={
+            isEn
+              ? "Both ISBET (6 months) and the start at ALFA Software happened in 2020, so they are listed by year."
+              : "O período no ISBET (6 meses) e o início na ALFA Software aconteceram em 2020, por isso estão registrados por ano."
+          }
+        />
 
-        {/* Career Evolution Banner */}
-        <div className="p-6 sm:p-8 rounded-sm bg-[#121A17] border border-[#24302B] shadow-sm space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#3DDBB0] font-semibold uppercase tracking-wider">
-            <span className="inline-flex items-center gap-2">
-              <Briefcase className="w-4 h-4" />
-              <span>
-                {isEn
-                  ? "Growth at ALFA Software (2020 - Present)"
-                  : "Evolução na ALFA Software (2020 - Atual)"}
-              </span>
-            </span>
-            <span className="text-[#8C9C95]">
-              {isEn
-                ? "15+ ERP Rollouts Led • Auto Parts"
-                : "15+ Implantações Conduzidas • Autopeças"}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
-            <div className="md:col-span-5 p-5 rounded-sm bg-[#0B100E] border border-[#24302B] space-y-2">
-              <span className="text-xs font-mono font-bold text-[#8C9C95] uppercase tracking-wider block">
-                2020 - 2023 • ALFA Software
-              </span>
-              <h3 className="text-lg font-semibold text-[#F2F5F3]">
-                {isEn ? "ERP Business Analyst" : "Analista de Negócios ERP"}
-              </h3>
-              <p className="text-xs text-[#BCC8C2] leading-relaxed">
-                {isEn
-                  ? "Led 15+ ERP implementations (Purchasing, Sales, Inventory, Finance), trained clients, created visual guides and my own customer feedback script."
-                  : "Conduzi mais de 15 implantações de ERP (Compras, Vendas, Estoque e Financeiro), treinei equipes de clientes, criei guias visuais e um roteiro próprio de registro de feedbacks."}
-              </p>
-            </div>
-
-            <div className="md:col-span-1 flex justify-center">
-              <div className="w-10 h-10 rounded-full bg-[#0F2A22] border border-[#2BB894]/30 flex items-center justify-center text-[#3DDBB0]">
-                <ArrowRight className="w-5 h-5" />
-              </div>
-            </div>
-
-            <div className="md:col-span-5 p-5 rounded-sm bg-[#0F2A22]/60 border-2 border-[#2BB894] space-y-2">
-              <span className="text-xs font-mono font-bold text-[#3DDBB0] uppercase tracking-wider block">
-                {isEn ? "2023 - Present • ALFA Software" : "2023 - Atual • ALFA Software"}
-              </span>
-              <h3 className="text-lg font-semibold text-[#F2F5F3]">
-                Product Designer
-              </h3>
-              <p className="text-xs text-[#F2F5F3] leading-relaxed">
-                {isEn
-                  ? "Now applying that business foundation to lead user research, simplify flows, design interfaces and Figma components, and validate features (QA) with developers."
-                  : "Hoje aplico esse conhecimento do negócio para ouvir usuários, simplificar fluxos, desenhar interfaces e componentes no Figma e testar entregas (QA) com os desenvolvedores."}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Timeline Items */}
-        <div className="divide-y divide-[#24302B] bg-[#121A17] border border-[#24302B] rounded-sm px-6 sm:px-8 shadow-sm">
-          {items.map((item) => (
-            <div
+        <ol className="space-y-6">
+          {CANONICAL_EXPERIENCE[locale].map((item) => (
+            <li
               key={`${item.company}-${item.period}`}
-              className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+              className="grid grid-cols-1 gap-8 rounded-3xl bg-[#0B100E] p-6 ring-1 ring-[#24302B] sm:p-8 lg:grid-cols-12 lg:p-10"
             >
-              {/* Period & Domain */}
-              <div className="lg:col-span-3 space-y-1.5">
-                <span className="inline-block px-2.5 py-1 text-xs font-mono font-semibold text-[#3DDBB0] bg-[#0F2A22] rounded-sm uppercase tracking-wider">
-                  {item.period}
-                </span>
-                <span className="text-xs font-mono text-[#8C9C95] block pt-1">
-                  {item.domain}
-                </span>
+              <div className="space-y-4 lg:col-span-5">
+                <p className="text-sm tabular-nums text-[#8C9C95]">{item.period}</p>
+                <div className="space-y-1">
+                  <h3 className="text-2xl font-semibold tracking-tight text-[#F2F5F3]">{item.role}</h3>
+                  <p className="text-sm font-medium text-[#3DDBB0]">{item.company}</p>
+                </div>
+                <p className="text-base leading-relaxed text-[#BCC8C2]">{item.description}</p>
+                <ul className="flex flex-wrap gap-1.5 pt-1">
+                  {item.technologies.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full bg-[#121A17] px-3 py-1 text-xs text-[#BCC8C2] ring-1 ring-inset ring-[#24302B]"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Role & Company */}
-              <div className="lg:col-span-4 space-y-2">
-                <h3 className="text-xl sm:text-2xl font-semibold text-[#F2F5F3] tracking-tight">
-                  {item.role}
-                </h3>
-                <p className="text-sm font-mono font-medium text-[#3DDBB0]">
-                  {item.company}
-                </p>
-                <p className="text-xs sm:text-sm text-[#BCC8C2] leading-relaxed pt-1">
-                  {item.description}
-                </p>
-              </div>
-
-              {/* Responsibilities & Results */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="space-y-2">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#8C9C95] font-semibold block">
-                    {t.respLabel}
-                  </span>
-                  <ul className="space-y-1.5 text-xs text-[#BCC8C2] leading-relaxed">
-                    {item.responsibilities.map((resp, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#3DDBB0] font-bold select-none">—</span>
-                        <span>{resp}</span>
-                      </li>
+              <div className="space-y-6 lg:col-span-7">
+                <div className="space-y-3">
+                  <h4 className="text-sm font-semibold text-[#F2F5F3]">
+                    {isEn ? "Responsibilities" : "Responsabilidades"}
+                  </h4>
+                  <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed text-[#BCC8C2] marker:text-[#3A4A43]">
+                    {item.responsibilities.map((r) => (
+                      <li key={r}>{r}</li>
                     ))}
                   </ul>
                 </div>
-
-                <div className="space-y-1.5 pt-3 border-t border-[#18211D]">
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#3DDBB0] font-semibold block">
-                    {t.impactLabel}
-                  </span>
-                  <ul className="space-y-1.5 text-xs text-[#F2F5F3]">
-                    {item.impacts.map((imp, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#3DDBB0] shrink-0 mt-0.5" />
+                <div className="space-y-3 border-t border-[#24302B] pt-5">
+                  <h4 className="text-sm font-semibold text-[#F2F5F3]">{isEn ? "Deliveries" : "Entregas"}</h4>
+                  <ul className="space-y-2 text-sm leading-relaxed text-[#F2F5F3]">
+                    {item.impacts.map((imp) => (
+                      <li key={imp} className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#3DDBB0]" aria-hidden />
                         <span>{imp}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {item.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-0.5 text-[11px] font-mono text-[#BCC8C2] bg-[#0B100E] border border-[#24302B] rounded-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
-
-        {/* Simple Date Note */}
-        <div className="p-4 rounded-sm bg-[#121A17] border border-[#24302B] text-xs font-mono text-[#8C9C95] flex items-center gap-2.5">
-          <Layers className="w-4 h-4 text-[#3DDBB0] shrink-0" />
-          <span>
-            {isEn
-              ? "Note on 2020 dates: Both ISBET (6 months) and the start at ALFA Software occurred in 2020 and are listed by year."
-              : "Observação sobre 2020: tanto o período no ISBET (6 meses) quanto o início na ALFA Software aconteceram em 2020 e estão registrados por ano."}
-          </span>
-        </div>
+        </ol>
       </div>
     </section>
   );

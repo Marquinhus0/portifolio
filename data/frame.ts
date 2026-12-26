@@ -2,7 +2,7 @@ import type { Locale } from "@/context/LanguageContext";
 
 /**
  * Frame: estudo autoral de um player de vídeo com o layout familiar do
- * YouTube e funções que ele não tem. Sem ligação com o YouTube.
+ * YouTube e o que nele falta ou fica escondido. Sem ligação com o YouTube.
  * O vídeo do protótipo é simulado. Os números em "Como medir" são METAS.
  */
 
@@ -104,7 +104,7 @@ const pt: FrameContent = {
   kicker: "Web · Vídeo",
   title: "Frame",
   subtitle:
-    "O layout que todo mundo já conhece do YouTube, com o que ele não tem: capítulos inteligentes, busca no que foi dito, notas com minuto, resumo e modo foco.",
+    "O layout que todo mundo já conhece do YouTube, com o que nele falta ou fica escondido: capítulos com prévia, busca no que foi dito, notas com minuto, resumo e modo foco.",
   meta: [
     { label: "Papel", value: "Product Designer (end-to-end)" },
     { label: "Plataforma", value: "Web · desktop e mobile" },
@@ -113,7 +113,7 @@ const pt: FrameContent = {
   ],
   badge: "Exploração · Vídeo simulado",
   transparency:
-    "Estudo autoral, sem ligação com o YouTube. O vídeo do protótipo é simulado: imagens, canal, transcrição e comentários foram escritos para a demonstração. Os números em \"Como medir\" são metas de teste, não resultados.",
+    "Estudo autoral, sem ligação com o YouTube. O vídeo do protótipo é simulado: imagens, canal, transcrição e comentários foram escritos para a demonstração. Os números em “Como medir” são metas de teste, não resultados.",
   nav: [
     { id: "resumo", label: "Resumo" },
     { id: "problema", label: "Problema" },
@@ -155,7 +155,7 @@ const pt: FrameContent = {
       { step: "Lembra que o vídeo explicou algo útil" },
       { step: "Arrasta a barra tentando adivinhar o minuto", cost: "Tentativa e erro" },
       { step: "Abre a transcrição escondida na descrição", cost: "3 cliques" },
-      { step: "Procura a palavra com Ctrl+F na página", cost: "Fora do player" },
+      { step: "Procura a palavra e volta para a barra de tempo", cost: "Fora do player" },
       { step: "Anota em outro app, sem o minuto", cost: "Nota sem contexto" },
       { step: "Uma recomendação puxa para outro vídeo", cost: "Distração" },
     ],
@@ -170,10 +170,10 @@ const pt: FrameContent = {
     eyebrow: "YouTube × Frame",
     title: "O que o YouTube já faz bem, e o que falta",
     intro: "Usei o YouTube como referência de base, tarefa por tarefa. O critério: dá para fazer sem sair do player e sem perder o minuto?",
-    cols: { task: "Tarefa", youtube: "No YouTube hoje", frame: "No Frame" },
+    cols: { task: "Tarefa", youtube: "No YouTube (2024)", frame: "No Frame" },
     rows: [
       { task: "Navegar por assunto", youtube: "Capítulos finos na barra; a lista fica na descrição.", frame: "Barra dividida em capítulos com nome e prévia, e uma aba com a lista e o progresso." },
-      { task: "Achar uma fala", youtube: "Transcrição escondida no menu, sem busca no player.", frame: "Busca no que foi dito: destaca a palavra e marca cada ocorrência na barra." },
+      { task: "Achar uma fala", youtube: "Transcrição aberta pela descrição; a busca não aparece na barra de tempo.", frame: "Busca no que foi dito: destaca a palavra e marca cada ocorrência na barra." },
       { task: "Anotar", youtube: "Não existe. A pessoa anota em outro app, sem o minuto.", frame: "Nota com minuto automático, sem pausar, com exportação em .md." },
       { task: "Revisar rápido", youtube: "Assistir de novo ou ler comentários.", frame: "Resumo em tópicos, cada um levando ao minuto do assunto." },
       { task: "Assistir sem distração", youtube: "Recomendações e comentários sempre visíveis.", frame: "Modo foco esconde recomendações e comentários com um clique ou com F." },
@@ -187,7 +187,7 @@ const pt: FrameContent = {
     labels: { moment: "Momento", need: "Precisa", pain: "Trava em" },
     personas: [
       { name: "Felipe, 24", role: "Aprende com tutoriais", moment: "Vídeo de 20 minutos à noite, com o projeto aberto ao lado.", need: "Voltar ao passo exato quando trava.", pain: "Arrastar a barra para achar o trecho certo." },
-      { name: "Marina, 36", role: "Arquiteta, assiste palestras", moment: "Revendo uma palestra para citar num projeto.", need: "Achar a frase exata e o minuto em que foi dita.", pain: "Transcrição escondida e sem busca." },
+      { name: "Marina, 36", role: "Arquiteta, assiste palestras", moment: "Revendo uma palestra para citar num projeto.", need: "Achar a frase exata e o minuto em que foi dita.", pain: "Transcrição escondida e longe da barra de tempo." },
       { name: "Kenzo, 52", role: "Professor", moment: "Preparando a aula da semana a partir de vídeos.", need: "Guardar trechos com o minuto e montar um resumo.", pain: "Copiar minutos à mão e perder o foco com recomendações." },
     ],
   },
@@ -240,7 +240,7 @@ const pt: FrameContent = {
       {
         title: "Painel no lugar das recomendações",
         problem: "A coluna ao lado do vídeo é o espaço mais visto da tela e hoje serve para levar a pessoa embora.",
-        choice: "Painel com Capítulos, Transcrição, Notas e Resumo no topo da coluna. Recomendações descem para \"A seguir\".",
+        choice: "Painel com Capítulos, Transcrição, Notas e Resumo no topo da coluna. Recomendações descem para “A seguir”.",
         discarded: "Painel em gaveta que abre por cima do vídeo.",
         tradeoff: "Recomendações perdem destaque. Num produto real, isso precisa ser equilibrado com a descoberta de vídeos.",
       },
@@ -274,7 +274,7 @@ const pt: FrameContent = {
     tryTitle: "Roteiro rápido",
     tries: [
       "Passe o mouse na barra de tempo e veja a prévia de cada capítulo",
-      "Na aba Transcrição, busque \"luz\" e veja as marcas amarelas na barra",
+      "Na aba Transcrição, busque “luz” e veja as marcas amarelas na barra",
       "Dê play, aperte N, escreva uma nota e tecle Enter sem pausar",
       "Abra o Resumo e clique num ponto para ir ao minuto",
       "Ligue o modo foco e veja o que sai da tela",
@@ -339,7 +339,7 @@ const en: FrameContent = {
   kicker: "Web · Video",
   title: "Frame",
   subtitle:
-    "The layout everyone already knows from YouTube, plus what it lacks: smart chapters, search inside what was said, timestamped notes, a summary and focus mode.",
+    "The layout everyone already knows from YouTube, plus what it lacks or hides: chapters with previews, search inside what was said, timestamped notes, a summary and focus mode.",
   meta: [
     { label: "Role", value: "Product Designer (end-to-end)" },
     { label: "Platform", value: "Web · desktop and mobile" },
@@ -348,7 +348,7 @@ const en: FrameContent = {
   ],
   badge: "Exploration · Simulated video",
   transparency:
-    "Self-initiated study, not affiliated with YouTube. The prototype video is simulated: images, channel, transcript and comments were written for the demo. Numbers under \"How to measure\" are test targets, not results.",
+    "Self-initiated study, not affiliated with YouTube. The prototype video is simulated: images, channel, transcript and comments were written for the demo. Numbers under “How to measure” are test targets, not results.",
   nav: [
     { id: "resumo", label: "Summary" },
     { id: "problema", label: "Problem" },
@@ -390,7 +390,7 @@ const en: FrameContent = {
       { step: "Remembers the video explained something useful" },
       { step: "Scrubs the timeline guessing the minute", cost: "Trial and error" },
       { step: "Opens the transcript hidden in the description", cost: "3 clicks" },
-      { step: "Searches the word with Ctrl+F on the page", cost: "Outside the player" },
+      { step: "Looks for the word, then goes back to the timeline", cost: "Outside the player" },
       { step: "Takes notes in another app, without the minute", cost: "Note without context" },
       { step: "A recommendation pulls them to another video", cost: "Distraction" },
     ],
@@ -405,10 +405,10 @@ const en: FrameContent = {
     eyebrow: "YouTube × Frame",
     title: "What YouTube already does well, and what's missing",
     intro: "I used YouTube as the baseline, task by task. The test: can you do it without leaving the player or losing the minute?",
-    cols: { task: "Task", youtube: "On YouTube today", frame: "On Frame" },
+    cols: { task: "Task", youtube: "On YouTube (2024)", frame: "On Frame" },
     rows: [
       { task: "Navigate by topic", youtube: "Thin chapters on the bar; the list lives in the description.", frame: "Timeline split into named chapters with preview, plus a tab with the list and progress." },
-      { task: "Find a quote", youtube: "Transcript hidden in a menu, no search in the player.", frame: "Search what was said: highlights the word and marks each hit on the timeline." },
+      { task: "Find a quote", youtube: "Transcript opened from the description; search doesn't show on the timeline.", frame: "Search what was said: highlights the word and marks each hit on the timeline." },
       { task: "Take notes", youtube: "Doesn't exist. People use another app, without the minute.", frame: "Note with automatic timestamp, no pausing, exported as .md." },
       { task: "Quick review", youtube: "Rewatch or read the comments.", frame: "Topic summary, each point jumping to its minute." },
       { task: "Watch without distraction", youtube: "Recommendations and comments always visible.", frame: "Focus mode hides recommendations and comments with one click or F." },
@@ -422,7 +422,7 @@ const en: FrameContent = {
     labels: { moment: "Moment", need: "Needs", pain: "Stuck on" },
     personas: [
       { name: "Felipe, 24", role: "Learns from tutorials", moment: "A 20-minute video at night, with the project open beside it.", need: "Go back to the exact step when stuck.", pain: "Scrubbing the bar to find the right passage." },
-      { name: "Marina, 36", role: "Architect, watches talks", moment: "Reviewing a talk to quote in a project.", need: "Find the exact sentence and the minute it was said.", pain: "Transcript hidden and not searchable." },
+      { name: "Marina, 36", role: "Architect, watches talks", moment: "Reviewing a talk to quote in a project.", need: "Find the exact sentence and the minute it was said.", pain: "Transcript hidden and far from the timeline." },
       { name: "Kenzo, 52", role: "Teacher", moment: "Preparing the week's class from videos.", need: "Save passages with the minute and build a summary.", pain: "Copying minutes by hand and losing focus to recommendations." },
     ],
   },
@@ -475,7 +475,7 @@ const en: FrameContent = {
       {
         title: "Panel instead of recommendations",
         problem: "The column next to the video is the most viewed space on screen and today it's used to send people away.",
-        choice: "A panel with Chapters, Transcript, Notes and Summary at the top of the column. Recommendations move down to \"Up next\".",
+        choice: "A panel with Chapters, Transcript, Notes and Summary at the top of the column. Recommendations move down to “Up next”.",
         discarded: "A drawer panel opening over the video.",
         tradeoff: "Recommendations lose prominence. In a real product this must be balanced with video discovery.",
       },
@@ -509,7 +509,7 @@ const en: FrameContent = {
     tryTitle: "Quick script",
     tries: [
       "Hover the timeline and see each chapter's preview",
-      "In the Transcript tab, search \"light\" and see the yellow marks on the bar",
+      "In the Transcript tab, search “light” and see the yellow marks on the bar",
       "Press play, hit N, write a note and press Enter without pausing",
       "Open the Summary and click a point to jump to its minute",
       "Turn on focus mode and see what leaves the screen",

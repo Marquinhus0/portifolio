@@ -187,7 +187,7 @@ const pt: PecaCertaContent = {
     intro:
       "Uma oficina pequena não tem estoque. Quando o carro entra no elevador, o mecânico descobre a peça que precisa e pede para a distribuidora mais próxima. O caminho costuma ser este:",
     steps: [
-      { actor: "Mecânico", action: "Tira foto da peça gasta e manda áudio: \"pastilha do Onix 2019, tem aí?\"", friction: "Informação vaga" },
+      { actor: "Mecânico", action: "Tira foto da peça gasta e manda áudio: “pastilha do Onix 2019, tem aí?”", friction: "Informação vaga" },
       { actor: "Vendedor", action: "Ouve o áudio entre um cliente e outro no balcão e procura no ERP pela descrição.", friction: "Fila no balcão" },
       { actor: "Vendedor", action: "Pergunta motor, versão ou chassi, porque existem 3 pastilhas diferentes para o mesmo modelo.", friction: "Vai e volta" },
       { actor: "Mecânico", action: "Responde quando sai debaixo do carro. Recebe preço e confirma com o dono do veículo.", friction: "Espera" },
@@ -195,7 +195,7 @@ const pt: PecaCertaContent = {
       { actor: "Mecânico", action: "Se a peça não serve, devolve e começa tudo de novo, com o carro ocupando o elevador.", friction: "Retrabalho" },
     ],
     cost: [
-      { value: "6", label: "trocas de mensagem num pedido simples" },
+      { value: "6", label: "etapas até a peça chegar" },
       { value: "2", label: "pessoas fazendo a mesma busca" },
       { value: "1", label: "elevador parado esperando a peça" },
     ],
@@ -210,14 +210,14 @@ const pt: PecaCertaContent = {
       {
         name: "Seu Carlos",
         role: "Dono de oficina pequena · 2 elevadores · usa o celular para tudo",
-        quote: "\"Eu não quero catálogo. Quero saber se tem a peça que serve nesse carro e quando chega.\"",
+        quote: "“Eu não quero catálogo. Quero saber se tem a peça que serve nesse carro e quando chega.”",
         needs: ["Achar a peça certa sem decorar código", "Saber preço e prazo antes de ligar para o cliente", "Pedir com uma mão, rápido"],
         pains: ["Peça errada = carro parado mais um dia", "Repetir a mesma informação em toda mensagem", "Não saber se o motoboy já saiu"],
       },
       {
         name: "Juliana",
         role: "Vendedora de balcão e televendas na distribuidora",
-        quote: "\"Eu atendo o balcão, o telefone e o WhatsApp ao mesmo tempo.\"",
+        quote: "“Eu atendo o balcão, o telefone e o WhatsApp ao mesmo tempo.”",
         needs: ["Receber pedidos já completos e com o veículo identificado", "Menos interrupção no balcão", "Ver o histórico da oficina"],
         pains: ["Áudios longos e fotos sem contexto", "Pedido que volta por aplicação errada", "Confirmar a mesma coisa várias vezes"],
       },
@@ -252,7 +252,7 @@ const pt: PecaCertaContent = {
     hypotheses: [
       { hypothesis: "Começar pela placa reduz o vai e volta sobre versão e motor.", test: "Teste moderado com 5 mecânicos: pedir 3 peças reais, contando quantas vezes a pessoa precisa confirmar o veículo." },
       { hypothesis: "Mostrar prazo em minutos muda a escolha entre marcas.", test: "Comparar a escolha com e sem o prazo visível no card (teste A/B no protótipo)." },
-      { hypothesis: "O mecânico confia mais num \"serve no seu carro\" com a ressalva explícita do que num selo genérico.", test: "Entrevista após a tarefa: o que você conferiria antes de confirmar?" },
+      { hypothesis: "O mecânico confia mais num “serve no seu carro” com a ressalva explícita do que num selo genérico.", test: "Entrevista após a tarefa: o que você conferiria antes de confirmar?" },
     ],
   },
   plate: {
@@ -381,7 +381,7 @@ const pt: PecaCertaContent = {
   },
   journey: {
     eyebrow: "Nova jornada",
-    title: "De 6 trocas de mensagem para 4 toques",
+    title: "De 6 passos para 4",
     intro: "A jornada nova tira a tradução do balcão do caminho crítico. O vendedor só entra quando há uma exceção.",
     beforeLabel: "Hoje",
     afterLabel: "Com o Peça Certa",
@@ -415,15 +415,15 @@ const pt: PecaCertaContent = {
       },
       {
         title: "Compatibilidade com ressalva visível",
-        problem: "Um selo \"compatível\" genérico não ajuda quando a peça muda no meio do ano-modelo.",
-        choice: "Cada peça mostra \"Serve no seu Onix 1.0 2019\" e, quando existe, a ressalva em destaque: \"confira: chassi a partir de ...\".",
+        problem: "Um selo “compatível” genérico não ajuda quando a peça muda no meio do ano-modelo.",
+        choice: "Cada peça mostra “Serve no seu Onix 1.0 2019” e, quando existe, a ressalva em destaque: “confira: chassi a partir de ...”.",
         discarded: "Esconder a ressalva no detalhe da peça. Pareceria mais limpo, mas transfere o erro para a entrega.",
         tradeoff: "O card fica um pouco mais alto. Aceitei, porque é exatamente o ponto em que a devolução nasce.",
       },
       {
         title: "Prazo de chegada ao lado do preço",
         problem: "Com o carro no elevador, chegar em 40 minutos pode valer mais do que economizar alguns reais.",
-        choice: "Card mostra preço, estoque na filial e \"chega em ~40 min\" no mesmo peso visual. A ordenação padrão é por prazo.",
+        choice: "Card mostra preço, estoque na filial e “chega em ~40 min” no mesmo peso visual. A ordenação padrão é por prazo.",
         discarded: "Ordenar por menor preço, que é o padrão de e-commerce, mas não o critério de quem está com o carro aberto.",
         tradeoff: "Exige que a distribuidora calcule o prazo por filial e rota. Para o MVP, uma estimativa por faixa de distância.",
       },
@@ -432,7 +432,7 @@ const pt: PecaCertaContent = {
         problem: "O mecânico escolhe a marca conforme o cliente: original para um, linha econômica para outro.",
         choice: "Até 3 opções na mesma tela (original, intermediária, econômica), com preço, garantia e prazo comparáveis.",
         discarded: "Uma página por marca, que obriga a abrir, voltar e lembrar valores.",
-        tradeoff: "Limita a lista visível a 3. As demais ficam em \"ver mais marcas\".",
+        tradeoff: "Limita a lista visível a 3. As demais ficam em “ver mais marcas”.",
       },
       {
         title: "Pedido preso à placa do carro",
@@ -520,7 +520,7 @@ const pt: PecaCertaContent = {
     note: "Linha de base viria dos pedidos via WhatsApp no mês anterior ao piloto.",
     items: [
       { metric: "Tempo até o pedido", target: "< 2 min", how: "Da abertura do app até a confirmação, medido no piloto." },
-      { metric: "Devolução por aplicação errada", target: "−50%", how: "Devoluções com motivo \"não serve\" comparadas à linha de base." },
+      { metric: "Devolução por aplicação errada", target: "−50%", how: "Devoluções com motivo “não serve” comparadas à linha de base." },
       { metric: "Pedidos que viram ligação", target: "< 15%", how: "Pedidos do app em que o balcão precisou ligar para a oficina." },
       { metric: "Adoção", target: "60% dos pedidos", how: "Parte dos pedidos das oficinas do piloto feita pelo app depois de 8 semanas." },
     ],
@@ -593,7 +593,7 @@ const en: PecaCertaContent = {
     intro:
       "A small repair shop keeps no stock. When a car goes up on the lift, the mechanic finds the part needed and orders it from the nearest distributor. The path usually looks like this:",
     steps: [
-      { actor: "Mechanic", action: "Takes a photo of the worn part and sends a voice note: \"brake pads for a 2019 Onix, got any?\"", friction: "Vague info" },
+      { actor: "Mechanic", action: "Takes a photo of the worn part and sends a voice note: “brake pads for a 2019 Onix, got any?”", friction: "Vague info" },
       { actor: "Rep", action: "Listens between counter customers and searches the ERP by description.", friction: "Counter queue" },
       { actor: "Rep", action: "Asks for engine, trim or chassis, because the same model has 3 different pads.", friction: "Back and forth" },
       { actor: "Mechanic", action: "Replies once out from under the car. Gets a price and checks with the car owner.", friction: "Waiting" },
@@ -601,7 +601,7 @@ const en: PecaCertaContent = {
       { actor: "Mechanic", action: "If the part doesn't fit, returns it and starts over, with the car still on the lift.", friction: "Rework" },
     ],
     cost: [
-      { value: "6", label: "message exchanges in a simple order" },
+      { value: "6", label: "steps until the part arrives" },
       { value: "2", label: "people doing the same search" },
       { value: "1", label: "lift blocked waiting for the part" },
     ],
@@ -615,14 +615,14 @@ const en: PecaCertaContent = {
       {
         name: "Carlos",
         role: "Owns a small shop · 2 lifts · runs everything from his phone",
-        quote: "\"I don't want a catalog. I want to know if you have the part that fits this car and when it gets here.\"",
+        quote: "“I don't want a catalog. I want to know if you have the part that fits this car and when it gets here.”",
         needs: ["Find the right part without memorizing codes", "Know price and ETA before calling the customer", "Order quickly, one-handed"],
         pains: ["Wrong part = car stuck one more day", "Repeating the same info in every message", "Not knowing if the courier has left"],
       },
       {
         name: "Juliana",
         role: "Counter and phone sales rep at the distributor",
-        quote: "\"I handle the counter, the phone and WhatsApp at the same time.\"",
+        quote: "“I handle the counter, the phone and WhatsApp at the same time.”",
         needs: ["Receive complete orders with the vehicle already identified", "Fewer interruptions at the counter", "See the shop's history"],
         pains: ["Long voice notes and photos with no context", "Orders coming back for wrong fitment", "Confirming the same thing several times"],
       },
@@ -653,7 +653,7 @@ const en: PecaCertaContent = {
     hypotheses: [
       { hypothesis: "Starting from the plate cuts the back and forth about trim and engine.", test: "Moderated test with 5 mechanics ordering 3 real parts, counting how often they need to confirm the vehicle." },
       { hypothesis: "Showing delivery time in minutes changes the brand choice.", test: "Compare choices with and without ETA on the card (A/B in the prototype)." },
-      { hypothesis: "Mechanics trust \"fits your car\" with an explicit caveat more than a generic badge.", test: "Post-task interview: what would you check before confirming?" },
+      { hypothesis: "Mechanics trust “fits your car” with an explicit caveat more than a generic badge.", test: "Post-task interview: what would you check before confirming?" },
     ],
   },
   plate: {
@@ -782,7 +782,7 @@ const en: PecaCertaContent = {
   },
   journey: {
     eyebrow: "New journey",
-    title: "From 6 message exchanges to 4 taps",
+    title: "From 6 steps to 4",
     intro: "The new journey takes the counter's translation off the critical path. The rep only steps in on exceptions.",
     beforeLabel: "Today",
     afterLabel: "With Peça Certa",
@@ -804,15 +804,15 @@ const en: PecaCertaContent = {
       },
       {
         title: "Fitment with a visible caveat",
-        problem: "A generic \"compatible\" badge doesn't help when the part changes mid model-year.",
-        choice: "Each part shows \"Fits your 2019 Onix 1.0\" and, when there is one, a highlighted caveat: \"check: chassis from ...\".",
+        problem: "A generic “compatible” badge doesn't help when the part changes mid model-year.",
+        choice: "Each part shows “Fits your 2019 Onix 1.0” and, when there is one, a highlighted caveat: “check: chassis from ...”.",
         discarded: "Hiding the caveat in the part detail. It would look cleaner but pushes the error to delivery.",
         tradeoff: "The card gets a bit taller. I accepted it because that's exactly where returns start.",
       },
       {
         title: "Arrival time next to price",
         problem: "With the car on the lift, arriving in 40 minutes can be worth more than saving a few reais.",
-        choice: "Cards show price, branch stock and \"arrives in ~40 min\" with the same visual weight. Default sort is by arrival time.",
+        choice: "Cards show price, branch stock and “arrives in ~40 min” with the same visual weight. Default sort is by arrival time.",
         discarded: "Sorting by lowest price, the e-commerce default, but not the criterion of someone with the car open.",
         tradeoff: "Requires the distributor to compute ETA by branch and route. For the MVP, an estimate by distance band.",
       },
@@ -821,7 +821,7 @@ const en: PecaCertaContent = {
         problem: "Mechanics pick the brand per customer: original for one, budget line for another.",
         choice: "Up to 3 options on the same screen (original, mid, budget), with comparable price, warranty and ETA.",
         discarded: "One page per brand, forcing users to open, go back and remember values.",
-        tradeoff: "Limits the visible list to 3. Others live under \"more brands\".",
+        tradeoff: "Limits the visible list to 3. Others live under “more brands”.",
       },
       {
         title: "Orders tied to the license plate",
@@ -908,7 +908,7 @@ const en: PecaCertaContent = {
     note: "Baseline would come from WhatsApp orders in the month before the pilot.",
     items: [
       { metric: "Time to order", target: "< 2 min", how: "From opening the app to confirmation, measured in the pilot." },
-      { metric: "Returns for wrong fitment", target: "−50%", how: "Returns tagged \"doesn't fit\" against the baseline." },
+      { metric: "Returns for wrong fitment", target: "−50%", how: "Returns tagged “doesn't fit” against the baseline." },
       { metric: "Orders that become a call", target: "< 15%", how: "App orders where the counter had to call the shop." },
       { metric: "Adoption", target: "60% of orders", how: "Share of pilot shops' orders placed in the app after 8 weeks." },
     ],

@@ -371,7 +371,7 @@ const pt: ErpContent = {
       { area: "Avisos do fechamento", body: "Ajustados até cada aviso aparecer no passo da regra, com a ação para resolver." },
     ],
     iterationsNote: "Não publico as versões intermediárias. O estado final é o que aparece no comparador.",
-    methodsTitle: "Métodos",
+    methodsTitle: "Método",
     methods: [
       {
         title: "Observação em treinamentos e implantações",
@@ -476,7 +476,7 @@ const pt: ErpContent = {
     eyebrow: "05 · Decisões de design",
     title: "Sete decisões, com o que deixamos de lado.",
     intro:
-      "Cada decisão foi discutida com produto e engenharia. Marco a base de cada uma: achado de teste ou análise de tela.",
+      "Cada decisão foi discutida com produto e engenharia. Marco a base de cada uma: observação com usuários ou análise de tela.",
     labels: { why: "Por quê", alternatives: "Alternativas consideradas", tradeoff: "Trade-off", basis: "Base" },
     items: [
       {
@@ -935,7 +935,7 @@ const en: ErpContent = {
     personaNote: "Composite profiles from rollouts and field observation, with no data from real clients.",
   },
   research: {
-    eyebrow: "03 · Usability testing & insights",
+    eyebrow: "03 · Usability testing and insights",
     title: "What we tested, what we saw and what changed.",
     intro:
       "I tested the redesign of the three routines before development. Below I separate what was confirmed with users from what came from my analysis of the screens, because each weighed differently in the decisions.",
@@ -962,7 +962,7 @@ const en: ErpContent = {
       { area: "Checkout warnings", body: "Adjusted until each warning showed up in the step of its rule, with the action to fix it." },
     ],
     iterationsNote: "I don't publish the intermediate versions. The final state is what the comparator shows.",
-    methodsTitle: "Methods",
+    methodsTitle: "Method",
     methods: [
       {
         title: "Observation during training and rollouts",
@@ -1067,7 +1067,7 @@ const en: ErpContent = {
     eyebrow: "05 · Design decisions",
     title: "Seven decisions, and what we left out.",
     intro:
-      "Every decision was discussed with product and engineering. I mark the basis of each: test finding or screen analysis.",
+      "Every decision was discussed with product and engineering. I mark the basis of each: user observation or screen analysis.",
     labels: { why: "Why", alternatives: "Alternatives considered", tradeoff: "Trade-off", basis: "Basis" },
     items: [
       {
@@ -1279,7 +1279,7 @@ const en: ErpContent = {
     ],
   },
   results: {
-    eyebrow: "08 · Results & learnings",
+    eyebrow: "08 · Results and learnings",
     title: "What shipped, what was measured and what is still a goal.",
     intro:
       "I separate what shipped, what was measured, what I observed, what is still a hypothesis and what is a goal, so a target never reads as a result.",

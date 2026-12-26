@@ -519,7 +519,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       ],
     },
     relatedCaseSlug: "erp-enterprise-redesign",
-    relatedCaseLabel: "Open Real ERP Case [01] (NDA-Safe)",
+    relatedCaseLabel: "Open the ALFA ERP case",
   },
 
   // =========================================================================
@@ -994,7 +994,7 @@ export const SCENARIOS_EN: RawDecisionScenarioConfig[] = [
       ],
     },
     relatedCaseSlug: "erp-enterprise-redesign",
-    relatedCaseLabel: "Open Real ERP Case [01] (NDA-Safe)",
+    relatedCaseLabel: "Open the ALFA ERP case",
   },
 
   // =========================================================================

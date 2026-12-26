@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface CaseCardVisualProps {
@@ -59,8 +58,8 @@ export default function CaseCardVisual({
       ? `Anonymized structural reconstruction of ${title}`
       : `Reconstrução estrutural anonimizada de ${title}`
     : locale === "en"
-    ? `Visual preview of authorial study ${title}`
-    : `Preview visual do estudo autoral ${title}`;
+    ? `Preview of the independent study ${title}`
+    : `Prévia do estudo autoral ${title}`;
 
   return (
     <div className="relative w-full aspect-[16/10] bg-[#0a0a0c] overflow-hidden group select-none">
@@ -74,14 +73,6 @@ export default function CaseCardVisual({
       />
 
       <div className="absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none" />
-
-      <div className="absolute bottom-3 right-3 pointer-events-none z-10 opacity-0 group-hover:opacity-100 transition-all duration-200 translate-y-1 group-hover:translate-y-0 motion-reduce:translate-y-0">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#080808]/95 border border-white/20 text-white font-mono text-[10px] font-semibold tracking-wider uppercase rounded-sm shadow-xl">
-          <span>{locale === "en" ? "Explore Study" : "Explorar Case"}</span>
-          <ArrowUpRight className="w-3 h-3 text-[#13E1BC]" />
-        </span>
-      </div>
     </div>
   );
 }

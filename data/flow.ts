@@ -111,7 +111,7 @@ const pt: FlowContent = {
   ],
   badge: "Estudo autoral · Dados fictícios",
   transparency:
-    "Estudo autoral. Empresas, contatos e valores do protótipo são fictícios. Os números em \"Como medir\" são metas para um teste com equipes comerciais, não resultados.",
+    "Estudo autoral. Empresas, contatos e valores do protótipo são fictícios. Os números em “Como medir” são metas para um teste com equipes comerciais, não resultados.",
   nav: [
     { id: "resumo", label: "Resumo" },
     { id: "problema", label: "Problema" },
@@ -147,7 +147,7 @@ const pt: FlowContent = {
     eyebrow: "Problema",
     title: "O negócio não morre. Ele esfria sem ninguém ver.",
     intro:
-      "Acompanhei como pequenas equipes comerciais B2B organizam o dia: planilha compartilhada, WhatsApp no celular e a memória do vendedor. O problema não aparece num dia; aparece no fim do mês.",
+      "Parti de um cenário comum em equipes comerciais B2B pequenas: planilha compartilhada, WhatsApp no celular e a memória do vendedor. O problema não aparece num dia; aparece no fim do mês.",
     journeyTitle: "Uma proposta, do envio ao esquecimento",
     journey: [
       { step: "Reunião boa, cliente pede proposta" },
@@ -161,7 +161,7 @@ const pt: FlowContent = {
     insights: [
       {
         title: "Falta o próximo passo, não a informação",
-        body: "A planilha tinha valor, contato e etapa. O que não tinha era o que fazer a seguir e quando. Sem isso, o negócio fica parado esperando alguém lembrar.",
+        body: "A planilha tem valor, contato e etapa. O que falta é o que fazer a seguir e quando. Sem isso, o negócio fica parado esperando alguém lembrar.",
       },
       {
         title: "A conversa acontece fora do CRM",
@@ -169,7 +169,7 @@ const pt: FlowContent = {
       },
       {
         title: "Perda sem motivo é dado jogado fora",
-        body: "O gestor sabia quanto perdeu, mas não por quê. Preço, prazo e concorrente pedem respostas completamente diferentes.",
+        body: "O gestor sabe quanto perdeu, mas não por quê. Preço, prazo e concorrente pedem respostas completamente diferentes.",
       },
     ],
   },
@@ -435,7 +435,7 @@ const en: FlowContent = {
   ],
   badge: "Independent study · Fictional data",
   transparency:
-    "Independent study. Companies, contacts and amounts in the prototype are fictional. The numbers in \"How to measure\" are targets for a test with sales teams, not results.",
+    "Independent study. Companies, contacts and amounts in the prototype are fictional. The numbers in “How to measure” are targets for a test with sales teams, not results.",
   nav: [
     { id: "resumo", label: "Summary" },
     { id: "problema", label: "Problem" },
@@ -471,7 +471,7 @@ const en: FlowContent = {
     eyebrow: "Problem",
     title: "Deals don't die. They go cold while nobody's looking.",
     intro:
-      "I looked at how small B2B sales teams organize their day: a shared spreadsheet, WhatsApp on the phone and the rep's memory. The problem doesn't show up in a day; it shows up at the end of the month.",
+      "I started from a common setup in small B2B sales teams: a shared spreadsheet, WhatsApp on the phone and the rep's memory. The problem doesn't show up in a day; it shows up at the end of the month.",
     journeyTitle: "A proposal, from sent to forgotten",
     journey: [
       { step: "Good meeting, client asks for a proposal" },
@@ -485,7 +485,7 @@ const en: FlowContent = {
     insights: [
       {
         title: "Missing the next step, not the data",
-        body: "The spreadsheet had value, contact and stage. What it lacked was what to do next and when. Without it, the deal waits for someone to remember.",
+        body: "The spreadsheet has value, contact and stage. What it lacks is what to do next and when. Without it, the deal waits for someone to remember.",
       },
       {
         title: "The conversation happens outside the CRM",
@@ -493,7 +493,7 @@ const en: FlowContent = {
       },
       {
         title: "A loss without a reason is wasted data",
-        body: "The manager knew how much was lost, but not why. Price, timing and competitors call for completely different responses.",
+        body: "The manager knows how much was lost, but not why. Price, timing and competitors call for completely different responses.",
       },
     ],
   },

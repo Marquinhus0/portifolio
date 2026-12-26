@@ -29,7 +29,7 @@ const pt: SupplyContent = {
   ],
   badge: "Estudo autoral · Dados fictícios",
   transparency:
-    "Estudo autoral. Fornecedores, itens e valores do protótipo são fictícios. Os números em \"Como medir\" são metas para um teste com compradores, não resultados.",
+    "Estudo autoral. Fornecedores, itens e valores do protótipo são fictícios. Os números em “Como medir” são metas para um teste com compradores, não resultados.",
   nav: [
     { id: "resumo", label: "Resumo" },
     { id: "problema", label: "Problema" },
@@ -65,7 +65,7 @@ const pt: SupplyContent = {
     eyebrow: "Problema",
     title: "O preço mais baixo nem sempre é a compra mais barata.",
     intro:
-      "Mapeei como compradores de indústrias e distribuidoras fecham uma compra recorrente. O trabalho de verdade não é negociar: é juntar, converter e explicar números que chegam espalhados.",
+      "Parti de como uma compra recorrente costuma ser fechada em indústrias e distribuidoras. O trabalho de verdade não é negociar: é juntar, converter e explicar números que chegam espalhados.",
     journeyTitle: "Uma cotação, do pedido à ordem de compra",
     journey: [
       { step: "Setor pede reposição por e-mail" },
@@ -364,7 +364,7 @@ const en: SupplyContent = {
   ],
   badge: "Independent study · Fictional data",
   transparency:
-    "Independent study. Suppliers, items and amounts in the prototype are fictional. The numbers in \"How to measure\" are targets for a test with buyers, not results.",
+    "Independent study. Suppliers, items and amounts in the prototype are fictional. The numbers in “How to measure” are targets for a test with buyers, not results.",
   nav: [
     { id: "resumo", label: "Summary" },
     { id: "problema", label: "Problem" },
@@ -400,7 +400,7 @@ const en: SupplyContent = {
     eyebrow: "Problem",
     title: "The lowest price isn't always the cheapest purchase.",
     intro:
-      "I mapped how buyers at manufacturers and distributors close a recurring purchase. The real work isn't negotiating: it's gathering, converting and explaining numbers that arrive scattered.",
+      "I started from how a recurring purchase is usually closed at manufacturers and distributors. The real work isn't negotiating: it's gathering, converting and explaining numbers that arrive scattered.",
     journeyTitle: "One quote, from request to purchase order",
     journey: [
       { step: "A department asks for restock by email" },

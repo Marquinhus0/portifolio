@@ -110,7 +110,7 @@ const pt: PulseContent = {
   ],
   badge: "Exploração · Dados fictícios",
   transparency:
-    "Estudo autoral. Pessoas, comunidades e posts do protótipo são fictícios, escritos para a demonstração. Os números em \"Como medir\" são metas de teste, não resultados.",
+    "Estudo autoral. Pessoas, comunidades e posts do protótipo são fictícios, escritos para a demonstração. Os números em “Como medir” são metas de teste, não resultados.",
   nav: [
     { id: "resumo", label: "Resumo" },
     { id: "problema", label: "Problema" },
@@ -256,21 +256,21 @@ const pt: PulseContent = {
       {
         title: "Útil no lugar de curtir",
         problem: "Contadores de curtidas premiam frases de efeito e escondem boas respostas.",
-        choice: "Uma reação só, \"Útil\", que ordena as respostas. O autor pode marcar a melhor resposta.",
+        choice: "Uma reação só, “Útil”, que ordena as respostas. O autor pode marcar a melhor resposta.",
         discarded: "Curtidas públicas e votos positivos e negativos.",
         tradeoff: "Menos expressividade. Posts engraçados recebem menos destaque, de propósito.",
       },
       {
         title: "Um feed que termina",
         problem: "Rolagem infinita prende, mas cansa e afasta quem quer só se atualizar.",
-        choice: "Quando os posts novos dos seus assuntos acabam, o feed avisa: \"Você está em dia\", e sugere explorar outro assunto.",
+        choice: "Quando os posts novos dos seus assuntos acabam, o feed avisa: “Você está em dia”, e sugere explorar outro assunto.",
         discarded: "Completar o feed com posts populares de qualquer tema.",
         tradeoff: "Menos tempo de tela por sessão. A aposta é em mais retorno ao longo da semana.",
       },
       {
         title: "Explicar por que um post aparece",
         problem: "Algoritmos opacos geram desconfiança e a sensação de feed fora de controle.",
-        choice: "Botão \"Por que vejo isso?\" em cada post, com o assunto e a comunidade de origem.",
+        choice: "Botão “Por que vejo isso?” em cada post, com o assunto e a comunidade de origem.",
         discarded: "Uma página de configurações de algoritmo separada.",
         tradeoff: "Mais um ícone no card. Ficou discreto, junto do salvar.",
       },
@@ -296,7 +296,7 @@ const pt: PulseContent = {
     cols: { state: "Estado", when: "Quando acontece", response: "Resposta do app" },
     items: [
       { state: "Assunto sem conversas", when: "O assunto escolhido ainda não tem posts.", response: "Diz que ainda não tem conversa e convida a começar uma, já na comunidade certa." },
-      { state: "Fim do feed", when: "Os posts novos dos seus assuntos acabaram.", response: "\"Você está em dia\" e um convite para explorar outro assunto." },
+      { state: "Fim do feed", when: "Os posts novos dos seus assuntos acabaram.", response: "“Você está em dia” e um convite para explorar outro assunto." },
       { state: "Sem conexão", when: "Internet cai durante o uso.", response: "Faixa avisa, o conteúdo carregado continua legível e posts ficam na fila para publicar depois." },
       { state: "Post sem respostas", when: "Ninguém respondeu ainda.", response: "Convida a ser a primeira resposta, com o campo já aberto." },
       { state: "Publicação incompleta", when: "Sem comunidade ou sem título.", response: "Botão desativado com o motivo logo abaixo." },
@@ -346,7 +346,7 @@ const en: PulseContent = {
   ],
   badge: "Exploration · Fictional data",
   transparency:
-    "Self-initiated study. People, communities and posts in the prototype are fictional, written for the demo. Numbers under \"How to measure\" are test targets, not results.",
+    "Self-initiated study. People, communities and posts in the prototype are fictional, written for the demo. Numbers under “How to measure” are test targets, not results.",
   nav: [
     { id: "resumo", label: "Summary" },
     { id: "problema", label: "Problem" },
@@ -492,21 +492,21 @@ const en: PulseContent = {
       {
         title: "Useful instead of like",
         problem: "Like counters reward hot takes and bury good answers.",
-        choice: "A single reaction, \"Useful\", that sorts replies. The author can mark the best answer.",
+        choice: "A single reaction, “Useful”, that sorts replies. The author can mark the best answer.",
         discarded: "Public likes and up/down votes.",
         tradeoff: "Less expressiveness. Funny posts get less prominence, on purpose.",
       },
       {
         title: "A feed that ends",
         problem: "Infinite scroll hooks people but tires them and pushes away those who just want to catch up.",
-        choice: "When new posts in your topics run out, the feed says \"You're all caught up\" and suggests exploring another topic.",
+        choice: "When new posts in your topics run out, the feed says “You're all caught up” and suggests exploring another topic.",
         discarded: "Filling the feed with popular posts from any topic.",
         tradeoff: "Less screen time per session. The bet is on more returns during the week.",
       },
       {
         title: "Explain why a post appears",
         problem: "Opaque algorithms breed distrust and a feeling the feed is out of control.",
-        choice: "A \"Why am I seeing this?\" button on each post, with the source topic and community.",
+        choice: "A “Why am I seeing this?” button on each post, with the source topic and community.",
         discarded: "A separate algorithm settings page.",
         tradeoff: "One more icon on the card. Kept subtle, next to save.",
       },
@@ -532,7 +532,7 @@ const en: PulseContent = {
     cols: { state: "State", when: "When it happens", response: "App's response" },
     items: [
       { state: "Topic with no conversations", when: "The chosen topic has no posts yet.", response: "Says there's nothing yet and invites starting one, already in the right community." },
-      { state: "End of feed", when: "New posts in your topics ran out.", response: "\"You're all caught up\" and an invitation to explore another topic." },
+      { state: "End of feed", when: "New posts in your topics ran out.", response: "“You're all caught up” and an invitation to explore another topic." },
       { state: "Offline", when: "Connection drops while using the app.", response: "A banner warns, loaded content stays readable and posts are queued to publish later." },
       { state: "Post with no replies", when: "Nobody replied yet.", response: "Invites being the first reply, with the field already open." },
       { state: "Incomplete post", when: "No community or no title.", response: "Button disabled with the reason right below it." },

@@ -97,15 +97,15 @@ export const SIMULATOR_STEPS: Record<Locale, StepDefinition[]> = {
     {
       id: "tradeoffs",
       number: "06",
-      title: "Fluxo As-Is → To-Be & Trade-offs",
+      title: "Fluxo As-Is → To-Be e Trade-offs",
       shortTitle: "As-Is/To-Be",
       purpose: "Compare fluxo visual, pontos de fricção, mudanças de estado e conflitos de objetivos.",
     },
     {
       id: "acceptance",
       number: "07",
-      title: "Critérios de Aceite & QA",
-      shortTitle: "QA & Aceite",
+      title: "Critérios de Aceite e QA",
+      shortTitle: "QA e Aceite",
       purpose: "Selecione cenários de erro/carregamento alinhados às decisões tomadas.",
     },
     {

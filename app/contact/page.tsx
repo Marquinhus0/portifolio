@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactPageClient from "@/components/ContactPageClient";
 
 export const metadata: Metadata = {
-  title: "Contato & Briefing",
+  title: "Contato",
   description:
     "Envie mensagem direta, gere um briefing rápido ou baixe o currículo de Marcus Ritta, Product Designer B2B e ERP.",
   openGraph: {

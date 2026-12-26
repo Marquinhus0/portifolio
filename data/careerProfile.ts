@@ -1,12 +1,6 @@
 import type { ExperienceItem } from "@/types";
 import type { Locale } from "@/context/LanguageContext";
 
-export interface CareerMetricItem {
-  value: string;
-  label: string;
-  sub: string;
-}
-
 export interface AlfaNarrativeContent {
   eyebrow: string;
   heading: string;
@@ -14,53 +8,6 @@ export interface AlfaNarrativeContent {
   paragraphs: string[];
   quote: string;
 }
-
-export const CAREER_METRICS: Record<Locale, CareerMetricItem[]> = {
-  pt: [
-    {
-      value: "2020 - Atual",
-      label: "Experiência em ERP & B2B",
-      sub: "ALFA Software • Negócio + Produto",
-    },
-    {
-      value: "2023 - Atual",
-      label: "Product Designer",
-      sub: "Pesquisa, Fluxos, Figma & Testes",
-    },
-    {
-      value: "2020 - 2023",
-      label: "Analista de Negócios ERP",
-      sub: "Processos, Clientes & Implantação",
-    },
-    {
-      value: "15+",
-      label: "Implantações Conduzidas",
-      sub: "Compras, Vendas, Financeiro e Estoque",
-    },
-  ],
-  en: [
-    {
-      value: "2020 - Present",
-      label: "ERP & B2B Experience",
-      sub: "ALFA Software • Business + Product",
-    },
-    {
-      value: "2023 - Present",
-      label: "Product Designer",
-      sub: "Research, Flows, Figma & QA",
-    },
-    {
-      value: "2020 - 2023",
-      label: "ERP Business Analyst",
-      sub: "Workflows, Clients & Rollouts",
-    },
-    {
-      value: "15+",
-      label: "ERP Rollouts Led",
-      sub: "Purchasing, Sales, Finance & Inventory",
-    },
-  ],
-};
 
 export const ALFA_NARRATIVE: Record<Locale, AlfaNarrativeContent> = {
   pt: {
@@ -92,14 +39,14 @@ export const ALFA_NARRATIVE: Record<Locale, AlfaNarrativeContent> = {
 };
 
 export const RESUME_SUMMARY: Record<Locale, string> = {
-  pt: "Product Designer na ALFA Software (desde 2023), com experiência anterior como Analista de Negócios ERP (2020 a 2023) tendo conduzido mais de 15 implantações. Atuo na pesquisa com usuários, organização de fluxos, criação de interfaces e Design System no Figma, definição de critérios de aceite e testes funcionais junto ao time de desenvolvimento.",
-  en: "Product Designer at ALFA Software (since 2023), with prior experience as an ERP Business Analyst (2020 to 2023), having led 15+ implementations. Focused on user research, workflow organization, Figma interfaces and Design Systems, acceptance criteria, and functional testing with developers.",
+  pt: "Product Designer na ALFA Software (desde 2023), antes Analista de Negócios ERP na mesma empresa (2020 a 2023), com mais de 15 implantações conduzidas. Atuo na pesquisa com usuários, organização de fluxos, criação de interfaces e Design System no Figma, definição de critérios de aceite e testes funcionais junto ao time de desenvolvimento.",
+  en: "Product Designer at ALFA Software (since 2023), previously ERP Business Analyst at the same company (2020 to 2023), with 15+ implementations led. Focused on user research, workflow organization, Figma interfaces and Design Systems, acceptance criteria, and functional testing with developers.",
 };
 
 export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
   pt: [
     {
-      period: "2023 - Atual",
+      period: "2023 – Atual",
       company: "ALFA Software",
       role: "Product Designer",
       domain: "ERP • SaaS B2B",
@@ -123,15 +70,15 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
         "UX Research",
         "Design Systems",
         "Testes de Usabilidade",
-        "QA & Testes",
+        "QA",
         "ERP B2B",
       ],
     },
     {
-      period: "2020 - 2023",
+      period: "2020 – 2023",
       company: "ALFA Software",
       role: "Analista de Negócios ERP",
-      domain: "ERP • Negócios & Processos",
+      domain: "ERP • Negócios e processos",
       description:
         "Ponte direta entre os clientes e a equipe técnica. Levantava necessidades, configurava processos do ERP e acompanhava implantações do levantamento ao go-live.",
       responsibilities: [
@@ -158,8 +105,8 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
     {
       period: "2020 (6 meses)",
       company: "ISBET (Instituto Brasileiro Pró-Educação)",
-      role: "Auxiliar Administrativo & Suporte",
-      domain: "Rotinas Administrativas & Suporte",
+      role: "Auxiliar Administrativo e Suporte",
+      domain: "Rotinas administrativas e suporte",
       description:
         "Atuação no controle de cadastros no sistema interno, organização de documentos e suporte técnico básico aos computadores e rede local.",
       responsibilities: [
@@ -179,7 +126,7 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
   ],
   en: [
     {
-      period: "2023 - Present",
+      period: "2023 – Present",
       company: "ALFA Software",
       role: "Product Designer",
       domain: "ERP • B2B SaaS",
@@ -203,15 +150,15 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
         "UX Research",
         "Design Systems",
         "Usability Testing",
-        "QA & Testing",
+        "QA",
         "B2B ERP",
       ],
     },
     {
-      period: "2020 - 2023",
+      period: "2020 – 2023",
       company: "ALFA Software",
       role: "ERP Business Analyst",
-      domain: "ERP • Business & Workflows",
+      domain: "ERP • Business and workflows",
       description:
         "Direct bridge between clients and the tech team, mapping daily routines, validating ERP rules, and supporting full implementations.",
       responsibilities: [
@@ -238,8 +185,8 @@ export const CANONICAL_EXPERIENCE: Record<Locale, ExperienceItem[]> = {
     {
       period: "2020 (6 mos)",
       company: "ISBET (Instituto Brasileiro Pró-Educação)",
-      role: "Administrative & Support Assistant",
-      domain: "Admin Operations & Tech Support",
+      role: "Administrative and Support Assistant",
+      domain: "Admin operations and tech support",
       description:
         "Managed records in the internal system, organized documentation, and provided day-to-day computer and network support.",
       responsibilities: [

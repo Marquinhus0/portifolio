@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   Keyboard,
-  Layers,
   SlidersHorizontal,
   ShieldAlert,
   FormInput,
@@ -15,6 +14,7 @@ import {
   CheckCircle2,
   X,
 } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
 import { useLanguage } from "@/context/LanguageContext";
 
 type DensityMode = "compact" | "comfortable";
@@ -23,69 +23,25 @@ type SystemViewState = "ready" | "loading" | "empty" | "error";
 
 interface TokenItem {
   name: string;
-  token: string;
   hex: string;
   rolePt: string;
   roleEn: string;
-  swatchClass: string;
 }
 
 const TOKENS: TokenItem[] = [
-  {
-    name: "bg-canvas",
-    token: "--surface-base",
-    hex: "#080808",
-    rolePt: "Base escura de baixa fadiga visual",
-    roleEn: "Low-glare dark canvas base",
-    swatchClass: "bg-[#080808] border border-neutral-700",
-  },
-  {
-    name: "bg-panel",
-    token: "--surface-elevated",
-    hex: "#111111",
-    rolePt: "Cartões, painéis laterais e cabeçalhos",
-    roleEn: "Cards, drawers, and panel surfaces",
-    swatchClass: "bg-[#111111] border border-neutral-700",
-  },
-  {
-    name: "brand-accent",
-    token: "--accent-primary",
-    hex: "#13E1BC",
-    rolePt: "Ação principal, foco ativo e telemetria",
-    roleEn: "Primary CTA, focus ring, and telemetry",
-    swatchClass: "bg-[#13E1BC]",
-  },
-  {
-    name: "status-ok",
-    token: "--semantic-success",
-    hex: "#10B981",
-    rolePt: "NF-e autorizada e estoque disponível",
-    roleEn: "Authorized invoice and stock OK",
-    swatchClass: "bg-emerald-500",
-  },
-  {
-    name: "status-warn",
-    token: "--semantic-warning",
-    hex: "#F59E0B",
-    rolePt: "Alerta de margem ou divergência NCM",
-    roleEn: "Margin alert or tax code mismatch",
-    swatchClass: "bg-amber-500",
-  },
-  {
-    name: "status-crit",
-    token: "--semantic-danger",
-    hex: "#EF4444",
-    rolePt: "Bloqueio fiscal ou limite de crédito",
-    roleEn: "Fiscal block or credit limit reached",
-    swatchClass: "bg-red-500",
-  },
+  { name: "background", hex: "#0B100E", rolePt: "Fundo da página", roleEn: "Page background" },
+  { name: "surface", hex: "#121A17", rolePt: "Cartões e painéis", roleEn: "Cards and panels" },
+  { name: "border", hex: "#24302B", rolePt: "Bordas e divisórias", roleEn: "Borders and dividers" },
+  { name: "action", hex: "#0E8F73", rolePt: "Botão principal", roleEn: "Primary button" },
+  { name: "accent", hex: "#3DDBB0", rolePt: "Links, foco e destaque", roleEn: "Links, focus and highlights" },
+  { name: "text", hex: "#F2F5F3", rolePt: "Texto principal", roleEn: "Main text" },
 ];
 
 const SAMPLE_ROWS = [
   {
     sku: "HZ-4420-D",
-    descPt: "Kit Embreagem Reforçada Heavy-Duty",
-    descEn: "Heavy-Duty Reinforced Clutch Kit",
+    descPt: "Kit de embreagem reforçada",
+    descEn: "Reinforced clutch kit",
     qty: "12 un",
     status: "ok" as const,
     statusPt: "Faturado",
@@ -93,29 +49,29 @@ const SAMPLE_ROWS = [
   },
   {
     sku: "HZ-8812-K",
-    descPt: "Conjunto Óptico LED Bifocal",
-    descEn: "LED Bifocal Headlamp Assembly",
+    descPt: "Farol de LED",
+    descEn: "LED headlamp",
     qty: "04 un",
     status: "warn" as const,
     statusPt: "Revisar NCM",
-    statusEn: "Check Tax Code",
+    statusEn: "Check tax code",
   },
   {
     sku: "HZ-2190-F",
-    descPt: "Jogo de Pastilhas Cerâmicas",
-    descEn: "Ceramic Brake Pad Set",
+    descPt: "Jogo de pastilhas cerâmicas",
+    descEn: "Ceramic brake pad set",
     qty: "02 un",
     status: "crit" as const,
-    statusPt: "Alçada Gerencial",
-    statusEn: "Manager Approval",
+    statusPt: "Aprovação do gerente",
+    statusEn: "Manager approval",
   },
 ];
 
 const SHORTCUTS = [
-  { key: "F2", pt: "Buscar SKU / Cliente", en: "Search SKU / Account" },
-  { key: "F4", pt: "Alternar Densidade", en: "Toggle Grid Density" },
-  { key: "Ctrl + Enter", pt: "Avançar Fechamento", en: "Submit Checkout" },
-  { key: "Esc", pt: "Cancelar Modal / Voltar", en: "Dismiss Drawer / Back" },
+  { key: "F2", pt: "Buscar peça ou cliente", en: "Search part or client" },
+  { key: "F4", pt: "Alternar densidade", en: "Toggle density" },
+  { key: "Ctrl + Enter", pt: "Avançar fechamento", en: "Next checkout step" },
+  { key: "Esc", pt: "Fechar ou voltar", en: "Close or go back" },
 ];
 
 export default function DesignSystemShowcase() {
@@ -165,42 +121,28 @@ export default function DesignSystemShowcase() {
   return (
     <section
       id="design-system"
-      className="scroll-mt-20 py-20 border-b border-surface-borderSubtle bg-background"
+      className="scroll-mt-20 py-20 md:py-28 border-b border-[#24302B] bg-[#0B100E]"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-surface-borderSubtle">
-          <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#13E1BC] flex items-center gap-2">
-              <Layers className="w-3.5 h-3.5" />
-              <span>
-                {isEn
-                  ? "[Design System Playground & Tokens]"
-                  : "[Design System Playground & Tokens B2B]"}
-              </span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-medium text-white tracking-tight">
-              {isEn
-                ? "Design System Playground: Colors, Shortcuts & States"
-                : "Design System na Prática: Cores, Atalhos e Estados"}
-            </h2>
-          </div>
-          <p className="text-xs font-mono text-neutral-400 max-w-md leading-relaxed">
-            {isEn
-              ? "Interactive preview of colors, keyboard shortcuts, tables, input validation, and empty/loading/error states."
-              : "Teste na prática os padrões visuais, atalhos de teclado, tabelas, validações de formulário e telas de carregamento, vazio e erro."}
-          </p>
-        </div>
+        <SectionHeading
+          index="05"
+          eyebrow="Design System"
+          title={isEn ? "Colors, shortcuts and states in practice" : "Cores, atalhos e estados na prática"}
+          description={
+            isEn
+              ? "This portfolio's colors, plus an ERP-style demo with fictional data: table density, input validation and empty, loading and error states."
+              : "As cores deste portfólio e uma demonstração no estilo ERP com dados fictícios: densidade de tabela, validação de campos e estados de carregamento, vazio e erro."
+          }
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Click-to-copy Tokens & Keyboard Contract */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="border border-surface-border bg-neutral-950 p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-300">
-                  {isEn ? "Core Tokens (Click to copy hex)" : "Tokens Base (Clique para copiar)"}
+            <div className="rounded-2xl border border-[#24302B] bg-[#121A17] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#24302B] pb-3">
+                <span className="text-xs   text-[#BCC8C2]">
+                  {isEn ? "Site colors (click to copy)" : "Cores do site (clique para copiar)"}
                 </span>
-                <span className="text-[10px] font-mono text-neutral-500">FIGMA ↔ CSS</span>
               </div>
 
               <div className="space-y-2.5">
@@ -211,29 +153,29 @@ export default function DesignSystemShowcase() {
                       key={t.name}
                       type="button"
                       onClick={() => copyToken(t.hex)}
-                      className="w-full text-left p-2.5 border border-neutral-900 hover:border-[#13E1BC]/40 bg-neutral-900/40 hover:bg-neutral-900 transition-colors flex items-center justify-between gap-3 rounded-sm group"
+                      className="w-full text-left p-2.5 border border-[#24302B] hover:border-[#3DDBB0]/40 bg-[#0B100E] hover:bg-[#0B100E] transition-colors flex items-center justify-between gap-3 rounded-lg group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className={`w-6 h-6 rounded-sm shrink-0 ${t.swatchClass}`} />
+                        <span
+                          className="h-7 w-7 shrink-0 rounded-lg ring-1 ring-inset ring-white/15"
+                          style={{ backgroundColor: t.hex }}
+                        />
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono text-white font-medium">
+                            <span className="text-xs  text-white font-medium">
                               {t.name}
                             </span>
-                            <span className="text-[10px] font-mono text-neutral-500 truncate">
-                              {t.token}
-                            </span>
                           </div>
-                          <p className="text-[11px] text-neutral-400 truncate">
+                          <p className="text-xs text-[#8C9C95] truncate">
                             {isEn ? t.roleEn : t.rolePt}
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] font-mono text-neutral-400 group-hover:text-[#13E1BC] flex items-center gap-1 shrink-0">
+                      <span className="text-xs  text-[#8C9C95] group-hover:text-[#3DDBB0] flex items-center gap-1 shrink-0">
                         {isCopied ? (
                           <>
-                            <Check className="w-3 h-3 text-[#13E1BC]" />
-                            <span className="text-[#13E1BC]">{isEn ? "Copied" : "Copiado"}</span>
+                            <Check className="w-3 h-3 text-[#3DDBB0]" />
+                            <span className="text-[#3DDBB0]">{isEn ? "Copied" : "Copiado"}</span>
                           </>
                         ) : (
                           <>
@@ -248,22 +190,21 @@ export default function DesignSystemShowcase() {
               </div>
             </div>
 
-            <div className="border border-surface-border bg-neutral-950 p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-neutral-800 pb-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-300 flex items-center gap-2">
-                  <Keyboard className="w-3.5 h-3.5 text-[#13E1BC]" />
-                  <span>{isEn ? "Keyboard-First ERP Contract" : "Contrato Orientado a Teclado (ERP)"}</span>
+            <div className="rounded-2xl border border-[#24302B] bg-[#121A17] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#24302B] pb-3">
+                <span className="text-xs   text-[#BCC8C2] flex items-center gap-2">
+                  <Keyboard className="w-3.5 h-3.5 text-[#3DDBB0]" />
+                  <span>{isEn ? "Keyboard shortcuts" : "Atalhos de teclado"}</span>
                 </span>
-                <span className="text-[10px] font-mono text-neutral-500">WCAG AA FOCUS</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {SHORTCUTS.map((s) => (
                   <div
                     key={s.key}
-                    className="flex items-center justify-between gap-2 p-2.5 bg-neutral-900/50 border border-neutral-800 rounded-sm text-xs"
+                    className="flex items-center justify-between gap-2 p-2.5 bg-[#0B100E] border border-[#24302B] rounded-lg text-xs"
                   >
-                    <span className="text-neutral-300 text-[11px]">{isEn ? s.en : s.pt}</span>
-                    <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-neutral-950 border border-neutral-700 text-[#13E1BC] rounded-sm shrink-0">
+                    <span className="text-[#BCC8C2] text-xs">{isEn ? s.en : s.pt}</span>
+                    <kbd className="px-1.5 py-0.5 text-xs  bg-[#0B100E] border border-[#2C3833] text-[#3DDBB0] rounded-lg shrink-0">
                       {s.key}
                     </kbd>
                   </div>
@@ -273,67 +214,67 @@ export default function DesignSystemShowcase() {
           </div>
 
           {/* Right: Multi-Specimen Interactive Playground */}
-          <div className="lg:col-span-7 border border-surface-border bg-neutral-950 overflow-hidden">
+          <div className="lg:col-span-7 rounded-2xl border border-[#24302B] bg-[#121A17] overflow-hidden">
             {/* Top Specimen Navigation Tabs */}
-            <div className="px-4 sm:px-5 py-3 border-b border-neutral-800 bg-neutral-900/60 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 sm:px-5 py-3 border-b border-[#24302B] bg-[#0B100E] flex flex-wrap items-center justify-between gap-3">
               <div
-                className="flex flex-wrap gap-1.5 font-mono text-[11px]"
+                className="flex flex-wrap gap-1.5  text-xs"
                 role="tablist"
-                aria-label={isEn ? "Design System specimens" : "Experimentos do Design System"}
+                aria-label={isEn ? "Design System specimens" : "Exemplos do Design System"}
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "table"}
                   onClick={() => setActiveTab("table")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-colors ${
                     activeTab === "table"
-                      ? "bg-[#13E1BC] text-[#080808] border-[#13E1BC] font-semibold"
-                      : "border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white"
+                      ? "bg-[#3DDBB0] text-[#0B100E] border-[#3DDBB0] font-semibold"
+                      : "border-[#24302B] bg-[#0B100E] text-[#8C9C95] hover:text-white"
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
-                  <span>{isEn ? "01. Table" : "01. Tabela"}</span>
+                  <span>{isEn ? "Table" : "Tabela"}</span>
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "inputs"}
                   onClick={() => setActiveTab("inputs")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-colors ${
                     activeTab === "inputs"
-                      ? "bg-[#13E1BC] text-[#080808] border-[#13E1BC] font-semibold"
-                      : "border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white"
+                      ? "bg-[#3DDBB0] text-[#0B100E] border-[#3DDBB0] font-semibold"
+                      : "border-[#24302B] bg-[#0B100E] text-[#8C9C95] hover:text-white"
                   }`}
                 >
                   <FormInput className="w-3.5 h-3.5" />
-                  <span>{isEn ? "02. Inputs & Validation" : "02. Inputs & Validação"}</span>
+                  <span>{isEn ? "Validation" : "Validação"}</span>
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "states"}
                   onClick={() => setActiveTab("states")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-colors ${
                     activeTab === "states"
-                      ? "bg-[#13E1BC] text-[#080808] border-[#13E1BC] font-semibold"
-                      : "border-neutral-800 bg-neutral-950 text-neutral-400 hover:text-white"
+                      ? "bg-[#3DDBB0] text-[#0B100E] border-[#3DDBB0] font-semibold"
+                      : "border-[#24302B] bg-[#0B100E] text-[#8C9C95] hover:text-white"
                   }`}
                 >
                   <ShieldAlert className="w-3.5 h-3.5" />
-                  <span>{isEn ? "03. Modals & States" : "03. Modal & Estados"}</span>
+                  <span>{isEn ? "States" : "Estados"}</span>
                 </button>
               </div>
 
               {activeTab === "table" && (
-                <div className="inline-flex border border-neutral-800 bg-neutral-950 p-0.5 rounded-sm font-mono text-[11px]">
+                <div className="inline-flex border border-[#24302B] bg-[#0B100E] p-0.5 rounded-lg  text-xs">
                   <button
                     type="button"
                     onClick={() => setDensity("compact")}
-                    className={`px-2.5 py-1 rounded-sm transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg transition-colors ${
                       density === "compact"
-                        ? "bg-[#13E1BC] text-[#080808] font-semibold"
-                        : "text-neutral-400 hover:text-white"
+                        ? "bg-[#3DDBB0] text-[#0B100E] font-semibold"
+                        : "text-[#8C9C95] hover:text-white"
                     }`}
                   >
                     {isEn ? "Compact (36px)" : "Compacto (36px)"}
@@ -341,10 +282,10 @@ export default function DesignSystemShowcase() {
                   <button
                     type="button"
                     onClick={() => setDensity("comfortable")}
-                    className={`px-2.5 py-1 rounded-sm transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg transition-colors ${
                       density === "comfortable"
-                        ? "bg-[#13E1BC] text-[#080808] font-semibold"
-                        : "text-neutral-400 hover:text-white"
+                        ? "bg-[#3DDBB0] text-[#0B100E] font-semibold"
+                        : "text-[#8C9C95] hover:text-white"
                     }`}
                   >
                     {isEn ? "Comfortable (52px)" : "Confortável (52px)"}
@@ -356,17 +297,17 @@ export default function DesignSystemShowcase() {
             {/* SPECIMEN 01: TABLE & DENSITY */}
             {activeTab === "table" && (
               <div className="p-5 space-y-5">
-                <div className="overflow-x-auto border border-neutral-800 rounded-sm">
-                  <table className="w-full text-left border-collapse font-mono text-xs">
+                <div className="overflow-x-auto border border-[#24302B] rounded-lg">
+                  <table className="w-full text-left border-collapse  text-xs">
                     <thead>
-                      <tr className="bg-neutral-900 text-neutral-400 border-b border-neutral-800 text-[10px] uppercase tracking-wider">
-                        <th className="px-3.5 py-2.5">SKU</th>
-                        <th className="px-3.5 py-2.5">{isEn ? "Item" : "Descrição"}</th>
-                        <th className="px-3.5 py-2.5">{isEn ? "Qty" : "Qtd"}</th>
-                        <th className="px-3.5 py-2.5">Status</th>
+                      <tr className="bg-[#0B100E] text-[#8C9C95] border-b border-[#24302B] text-xs ">
+                        <th className="px-3 sm:px-3.5 py-2.5">SKU</th>
+                        <th className="px-3 sm:px-3.5 py-2.5">{isEn ? "Item" : "Descrição"}</th>
+                        <th className="hidden px-3.5 py-2.5 sm:table-cell">{isEn ? "Qty" : "Qtd"}</th>
+                        <th className="px-3 sm:px-3.5 py-2.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-900">
+                    <tbody className="divide-y divide-[#24302B]">
                       {SAMPLE_ROWS.map((row) => {
                         const isSelected = selectedRow === row.sku;
                         const padClass = density === "compact" ? "py-2" : "py-4";
@@ -381,21 +322,21 @@ export default function DesignSystemShowcase() {
                             key={row.sku}
                             onClick={() => setSelectedRow(row.sku)}
                             className={`cursor-pointer transition-colors ${
-                              isSelected ? "bg-[#13E1BC]/10" : "hover:bg-neutral-900/50"
+                              isSelected ? "bg-[#3DDBB0]/10" : "hover:bg-[#0B100E]"
                             }`}
                           >
-                            <td className={`px-3.5 ${padClass} text-[#13E1BC] font-semibold whitespace-nowrap`}>
+                            <td className={`px-3 sm:px-3.5 ${padClass} text-[#3DDBB0] font-semibold whitespace-nowrap`}>
                               {row.sku}
                             </td>
-                            <td className={`px-3.5 ${padClass} text-neutral-200 font-sans`}>
+                            <td className={`px-3 sm:px-3.5 ${padClass} text-[#F2F5F3] font-sans`}>
                               {isEn ? row.descEn : row.descPt}
                             </td>
-                            <td className={`px-3.5 ${padClass} text-neutral-400 whitespace-nowrap`}>
+                            <td className={`hidden px-3.5 sm:table-cell ${padClass} text-[#8C9C95] whitespace-nowrap`}>
                               {row.qty}
                             </td>
-                            <td className={`px-3.5 ${padClass} whitespace-nowrap`}>
+                            <td className={`px-3 sm:px-3.5 ${padClass} sm:whitespace-nowrap`}>
                               <span
-                                className={`inline-block px-2 py-0.5 text-[10px] border rounded-sm font-semibold ${badgeStyle}`}
+                                className={`inline-block px-2 py-0.5 text-xs border rounded-lg font-semibold ${badgeStyle}`}
                               >
                                 {isEn ? row.statusEn : row.statusPt}
                               </span>
@@ -407,18 +348,18 @@ export default function DesignSystemShowcase() {
                   </table>
                 </div>
 
-                <div className="p-4 border border-neutral-800 bg-neutral-900/40 flex items-start gap-3 text-xs text-neutral-400 leading-relaxed">
-                  <ShieldAlert className="w-4 h-4 text-[#13E1BC] shrink-0 mt-0.5" />
+                <div className="p-4 border border-[#24302B] bg-[#0B100E] rounded-xl flex items-start gap-3 text-xs text-[#8C9C95] leading-relaxed">
+                  <ShieldAlert className="w-4 h-4 text-[#3DDBB0] shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-mono text-white block text-[11px] uppercase tracking-wider pb-1">
+                    <span className=" text-white block text-xs  pb-1">
                       {isEn
-                        ? `Active Row Focus: ${selectedRow} • Mode: ${density}`
-                        : `Linha Focada: ${selectedRow} • Densidade: ${density === "compact" ? "Compacta" : "Confortável"}`}
+                        ? `Selected row: ${selectedRow} · ${density}`
+                        : `Linha selecionada: ${selectedRow} · densidade ${density === "compact" ? "compacta" : "confortável"}`}
                     </span>
                     <span>
                       {isEn
-                        ? "Compact rows preserve high viewport density for power operators at counters, while Comfortable mode boosts touch targets and scan breathing room during review."
-                        : "O modo Compacto maximiza itens visíveis na tela para operadores de balcão e compradores; o modo Confortável amplia alvos de clique em conferências e telas touch."}
+                        ? "Compact shows more items at once for counter staff and buyers; Comfortable enlarges click targets for checking and touch screens."
+                        : "O modo compacto mostra mais itens para balcão e compras; o confortável aumenta os alvos de clique para conferência e telas de toque."}
                     </span>
                   </div>
                 </div>
@@ -428,31 +369,31 @@ export default function DesignSystemShowcase() {
             {/* SPECIMEN 02: INPUTS & BUSINESS RULE VALIDATION */}
             {activeTab === "inputs" && (
               <div className="p-5 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-850">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
-                    {isEn ? "Quick Rule Presets:" : "Testar Estados de Validação:"}
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#24302B]">
+                  <span className="text-xs   text-[#8C9C95]">
+                    {isEn ? "Try validation" : "Testar validação"}
                   </span>
-                  <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <div className="flex flex-wrap gap-1.5  text-xs">
                     <button
                       type="button"
                       onClick={() => applyFormPreset("valid")}
-                      className="px-2.5 py-1 border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 rounded-sm"
+                      className="px-2.5 py-1 border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 rounded-lg"
                     >
                       {isEn ? "Valid" : "Válido"}
                     </button>
                     <button
                       type="button"
                       onClick={() => applyFormPreset("warning")}
-                      className="px-2.5 py-1 border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 rounded-sm"
+                      className="px-2.5 py-1 border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 rounded-lg"
                     >
-                      {isEn ? "Approval Tier" : "Alçada (Aviso)"}
+                      {isEn ? "Warning" : "Aviso"}
                     </button>
                     <button
                       type="button"
                       onClick={() => applyFormPreset("error")}
-                      className="px-2.5 py-1 border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20 rounded-sm"
+                      className="px-2.5 py-1 border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20 rounded-lg"
                     >
-                      {isEn ? "Fiscal Block" : "Bloqueio (Erro)"}
+                      {isEn ? "Error" : "Erro"}
                     </button>
                   </div>
                 </div>
@@ -462,11 +403,11 @@ export default function DesignSystemShowcase() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="ds-ncm-input"
-                      className="text-xs font-mono text-neutral-300 flex items-center justify-between"
+                      className="text-xs  text-[#BCC8C2] flex items-center justify-between"
                     >
                       <span>{isEn ? "Fiscal Tax Code (NCM 8 digits)" : "Código Fiscal (NCM 8 dígitos)"}</span>
                       <span className={isNcmValid ? "text-emerald-400" : "text-red-400"}>
-                        {isNcmValid ? "OK" : "ERR_NCM"}
+                        {isNcmValid ? "OK" : (isEn ? "Invalid" : "Inválido")}
                       </span>
                     </label>
                     <input
@@ -474,24 +415,24 @@ export default function DesignSystemShowcase() {
                       type="text"
                       value={ncmInput}
                       onChange={(e) => setNcmInput(e.target.value)}
-                      className={`w-full px-3.5 py-2.5 bg-[#080808] border font-mono text-sm text-white focus:outline-none rounded-sm ${
+                      className={`w-full px-3 sm:px-3.5 py-2.5 bg-[#0B100E] border  text-sm text-white focus:outline-none rounded-lg ${
                         isNcmValid
-                          ? "border-neutral-700 focus:border-[#13E1BC]"
+                          ? "border-[#2C3833] focus:border-[#3DDBB0]"
                           : "border-red-500 focus:border-red-400"
                       }`}
                     />
                     <p
-                      className={`text-[11px] font-mono ${
-                        isNcmValid ? "text-neutral-500" : "text-red-300"
+                      className={`text-xs  ${
+                        isNcmValid ? "text-[#8C9C95]" : "text-red-300"
                       }`}
                     >
                       {isNcmValid
                         ? isEn
                           ? "Valid 8-digit structure ready for invoice check."
-                          : "Estrutura de 8 dígitos pronta para pré-checagem fiscal."
+                          : "Código com 8 dígitos."
                         : isEn
                         ? "Required: NCM must contain 8 numeric digits before transmission."
-                        : "Obrigatório: informe 8 dígitos numéricos antes de transmitir NF-e."}
+                        : "Informe os 8 dígitos do NCM para emitir a nota."}
                     </p>
                   </div>
 
@@ -499,7 +440,7 @@ export default function DesignSystemShowcase() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="ds-discount-input"
-                      className="text-xs font-mono text-neutral-300 flex items-center justify-between"
+                      className="text-xs  text-[#BCC8C2] flex items-center justify-between"
                     >
                       <span>{isEn ? "Order Discount (%)" : "Desconto Comercial (%)"}</span>
                       <span
@@ -512,10 +453,10 @@ export default function DesignSystemShowcase() {
                         }
                       >
                         {isMarginBlocked
-                          ? "BLOCKED >20%"
+                          ? (isEn ? "Blocked, over 20%" : "Bloqueado, acima de 20%")
                           : needsApproval
-                          ? "TIER_WARN >10%"
-                          : "AUTO_OK"}
+                          ? (isEn ? "Approval, over 10%" : "Aprovação, acima de 10%")
+                          : "OK"}
                       </span>
                     </label>
                     <input
@@ -525,46 +466,46 @@ export default function DesignSystemShowcase() {
                       max={40}
                       value={discountInput}
                       onChange={(e) => setDiscountInput(e.target.value)}
-                      className={`w-full px-3.5 py-2.5 bg-[#080808] border font-mono text-sm text-white focus:outline-none rounded-sm ${
+                      className={`w-full px-3 sm:px-3.5 py-2.5 bg-[#0B100E] border  text-sm text-white focus:outline-none rounded-lg ${
                         isMarginBlocked
                           ? "border-red-500"
                           : needsApproval
                           ? "border-amber-500"
-                          : "border-neutral-700 focus:border-[#13E1BC]"
+                          : "border-[#2C3833] focus:border-[#3DDBB0]"
                       }`}
                     />
                     <p
-                      className={`text-[11px] font-mono ${
+                      className={`text-xs  ${
                         isMarginBlocked
                           ? "text-red-300"
                           : needsApproval
                           ? "text-amber-300"
-                          : "text-neutral-500"
+                          : "text-[#8C9C95]"
                       }`}
                     >
                       {isMarginBlocked
                         ? isEn
                           ? "Exceeds max 20% commercial policy margin."
-                          : "Ultrapassa o teto máximo de 20% permitido na política."
+                          : "Acima do limite máximo de 20%."
                         : needsApproval
                         ? isEn
                           ? "Between 10% and 20%: routes order to supervisor approval."
-                          : "Entre 10% e 20%: requer justificativa e alçada gerencial."
+                          : "Entre 10% e 20%: precisa de motivo e aprovação do gerente."
                         : isEn
                         ? "Within autonomous commercial margin limit."
-                        : "Dentro da autonomia direta do vendedor."}
+                        : "Dentro do limite do vendedor."}
                     </p>
                   </div>
                 </div>
 
                 {/* Live Button Hierarchy Reaction */}
-                <div className="p-4 border border-neutral-800 bg-[#080808] flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[11px] font-mono text-neutral-400">
+                <div className="p-4 border border-[#24302B] bg-[#0B100E] rounded-xl flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs  text-[#8C9C95]">
                     {isEn
-                      ? "Button state adapts dynamically to business rules:"
-                      : "Hierarquia do botão reage diretamente às regras:"}
+                      ? "The button follows the rules:"
+                      : "O botão muda conforme as regras:"}
                   </span>
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  <div className="flex flex-wrap items-center gap-2  text-xs">
                     <button
                       type="button"
                       disabled={!isNcmValid || isMarginBlocked}
@@ -572,25 +513,25 @@ export default function DesignSystemShowcase() {
                         setActiveTab("states");
                         setIsApprovalModalOpen(needsApproval);
                       }}
-                      className={`px-4 py-2 font-semibold uppercase tracking-wider transition-colors rounded-sm ${
+                      className={`px-4 py-2 font-semibold  transition-colors rounded-lg ${
                         !isNcmValid || isMarginBlocked
-                          ? "bg-neutral-800 text-neutral-500 cursor-not-allowed"
+                          ? "bg-[#1E2925] text-[#8C9C95] cursor-not-allowed"
                           : needsApproval
-                          ? "bg-amber-400 text-[#080808] hover:bg-amber-300"
-                          : "bg-[#13E1BC] text-[#080808] hover:bg-[#121A17]"
+                          ? "bg-amber-400 text-[#0B100E] hover:bg-amber-300"
+                          : "bg-[#3DDBB0] text-[#0B100E] hover:bg-[#6EE7C5]"
                       }`}
                     >
                       {!isNcmValid || isMarginBlocked
                         ? isEn
-                          ? "Submit Blocked"
-                          : "Emissão Bloqueada"
+                          ? "Submit blocked"
+                          : "Emissão bloqueada"
                         : needsApproval
                         ? isEn
-                          ? "Request Manager Approval"
-                          : "Solicitar Alçada"
+                          ? "Request approval"
+                          : "Pedir aprovação"
                         : isEn
-                        ? "Authorize Order"
-                        : "Autorizar Pedido"}
+                        ? "Issue order"
+                        : "Emitir pedido"}
                     </button>
                   </div>
                 </div>
@@ -600,41 +541,41 @@ export default function DesignSystemShowcase() {
             {/* SPECIMEN 03: BUTTONS, MODAL & RESILIENT EDGE STATES */}
             {activeTab === "states" && (
               <div className="p-5 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-850">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
-                    {isEn ? "System View State:" : "Estado do Painel:"}
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#24302B]">
+                  <span className="text-xs   text-[#8C9C95]">
+                    {isEn ? "Screen state" : "Estado da tela"}
                   </span>
-                  <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <div className="flex flex-wrap gap-1.5  text-xs">
                     {(["ready", "loading", "empty", "error"] as SystemViewState[]).map((st) => (
                       <button
                         key={st}
                         type="button"
                         onClick={() => setViewState(st)}
-                        className={`px-2.5 py-1 border rounded-sm uppercase ${
+                        className={`px-2.5 py-1 border rounded-lg  ${
                           viewState === st
-                            ? "border-[#13E1BC] bg-[#13E1BC]/15 text-[#13E1BC]"
-                            : "border-neutral-800 bg-[#080808] text-neutral-400 hover:text-white"
+                            ? "border-[#3DDBB0] bg-[#3DDBB0]/15 text-[#3DDBB0]"
+                            : "border-[#24302B] bg-[#0B100E] text-[#8C9C95] hover:text-white"
                         }`}
                       >
-                        {st}
+                        {isEn ? st : { ready: "pronto", loading: "carregando", empty: "vazio", error: "erro" }[st]}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 {/* State Canvas */}
-                <div className="border border-neutral-800 bg-[#080808] p-6 min-h-[190px] flex flex-col justify-center">
+                <div className="rounded-xl border border-[#24302B] bg-[#0B100E] p-6 min-h-[190px] flex flex-col justify-center">
                   {viewState === "ready" && (
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <span className="text-[11px] font-mono text-[#13E1BC] uppercase block">
-                            {isEn ? "Ready • Corporate Action Bar" : "Ready • Barra de Ações & Modal"}
+                          <span className="text-xs  text-[#3DDBB0]  block">
+                            {isEn ? "Ready" : "Pronto"}
                           </span>
-                          <p className="text-sm text-neutral-200 mt-1">
+                          <p className="text-sm text-[#F2F5F3] mt-1">
                             {isEn
-                              ? "Explicit primary, secondary, and gated approval flows."
-                              : "Hierarquia clara entre ação principal, secundária e fluxo de alçada."}
+                              ? "Clear primary action, with approval when the rule asks for it."
+                              : "Ação principal clara, com aprovação quando a regra pede."}
                           </p>
                         </div>
                         <button
@@ -643,29 +584,29 @@ export default function DesignSystemShowcase() {
                             setApprovalConfirmed(false);
                             setIsApprovalModalOpen(true);
                           }}
-                          className="px-4 py-2 bg-[#13E1BC] text-[#080808] font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#121A17] transition-colors rounded-sm"
+                          className="px-4 py-2 bg-[#3DDBB0] text-[#0B100E]  text-xs font-semibold  hover:bg-[#6EE7C5] transition-colors rounded-lg"
                         >
-                          {isEn ? "Open Approval Modal" : "Abrir Modal de Alçada"}
+                          {isEn ? "Request approval" : "Pedir aprovação"}
                         </button>
                       </div>
 
                       {isApprovalModalOpen && (
                         <div
                           role="region"
-                          aria-label={isEn ? "Manager approval preview" : "Preview de modal de alçada"}
-                          className="p-4 border border-[#13E1BC]/50 bg-neutral-950 space-y-3"
+                          aria-label={isEn ? "Approval request" : "Pedido de aprovação"}
+                          className="rounded-xl p-4 border border-[#3DDBB0]/50 bg-[#0B100E] space-y-3"
                         >
-                          <div className="flex items-center justify-between border-b border-neutral-800 pb-2">
-                            <span className="text-xs font-mono text-white font-semibold">
+                          <div className="flex items-center justify-between border-b border-[#24302B] pb-2">
+                            <span className="text-xs  text-white font-semibold">
                               {isEn
-                                ? "EXCEPTION // Margin Approval Required"
-                                : "EXCEÇÃO // Justificativa Obrigatória para Alçada"}
+                                ? "Approval required: discount over the limit"
+                                : "Aprovação necessária: desconto acima do limite"}
                             </span>
                             <button
                               type="button"
-                              aria-label={isEn ? "Close modal preview" : "Fechar preview do modal"}
+                              aria-label={isEn ? "Close" : "Fechar"}
                               onClick={() => setIsApprovalModalOpen(false)}
-                              className="text-neutral-400 hover:text-white p-1"
+                              className="text-[#8C9C95] hover:text-white p-1"
                             >
                               <X className="w-4 h-4" />
                             </button>
@@ -676,30 +617,30 @@ export default function DesignSystemShowcase() {
                             onChange={(e) => setApprovalReason(e.target.value)}
                             placeholder={
                               isEn
-                                ? "Reason code (e.g., Volume contract match)..."
-                                : "Motivo auditável (ex: Cobertura de contrato anual)..."
+                                ? "Reason, e.g. annual contract"
+                                : "Motivo, ex.: contrato anual"
                             }
-                            aria-label={isEn ? "Audit reason" : "Motivo auditável"}
-                            className="w-full px-3 py-2 bg-[#080808] border border-neutral-700 text-xs font-mono text-white focus:border-[#13E1BC] focus:outline-none rounded-sm"
+                            aria-label={isEn ? "Reason" : "Motivo"}
+                            className="w-full px-3 py-2 bg-[#0B100E] border border-[#2C3833] text-xs  text-white focus:border-[#3DDBB0] focus:outline-none rounded-lg"
                           />
                           <div className="flex items-center justify-between gap-2">
                             {approvalConfirmed ? (
-                              <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+                              <span className="text-xs  text-emerald-400 flex items-center gap-1.5">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
-                                {isEn ? "Logged & sent to supervisor." : "Registrado e enviado à alçada."}
+                                {isEn ? "Sent to the manager." : "Enviado ao gerente."}
                               </span>
                             ) : (
-                              <span className="text-[11px] font-mono text-neutral-500">
-                                {isEn ? "Audit trail enforced" : "Trilha de auditoria obrigatória"}
+                              <span className="text-xs  text-[#8C9C95]">
+                                {isEn ? "The reason is saved with the order" : "O motivo fica salvo no pedido"}
                               </span>
                             )}
                             <button
                               type="button"
                               disabled={!approvalReason.trim()}
                               onClick={() => setApprovalConfirmed(true)}
-                              className="px-3 py-1.5 bg-[#13E1BC] text-[#080808] font-mono text-xs font-bold uppercase disabled:opacity-40 disabled:pointer-events-none rounded-sm"
+                              className="px-3 py-1.5 bg-[#3DDBB0] text-[#0B100E]  text-xs font-bold  disabled:opacity-40 disabled:pointer-events-none rounded-lg"
                             >
-                              {isEn ? "Confirm Audit" : "Confirmar Envio"}
+                              {isEn ? "Send" : "Enviar"}
                             </button>
                           </div>
                         </div>
@@ -709,33 +650,33 @@ export default function DesignSystemShowcase() {
 
                   {viewState === "loading" && (
                     <div className="space-y-3" aria-busy="true">
-                      <div className="flex items-center gap-2 text-xs font-mono text-[#13E1BC]">
+                      <div className="flex items-center gap-2 text-xs  text-[#3DDBB0]">
                         <Loader2 className="w-4 h-4 animate-spin" />
                         <span>
                           {isEn
-                            ? "Validating tax rules & warehouse balance..."
-                            : "Validando matriz tributária e saldo de estoque..."}
+                            ? "Checking tax rules and stock"
+                            : "Validando regras fiscais e estoque"}
                         </span>
                       </div>
                       <div className="space-y-2 animate-pulse">
-                        <div className="h-4 bg-neutral-900 rounded-sm w-3/4" />
-                        <div className="h-4 bg-neutral-900 rounded-sm w-1/2" />
+                        <div className="h-4 bg-[#0B100E] rounded-lg w-3/4" />
+                        <div className="h-4 bg-[#0B100E] rounded-lg w-1/2" />
                       </div>
                     </div>
                   )}
 
                   {viewState === "empty" && (
                     <div className="text-center space-y-2 py-2">
-                      <Inbox className="w-6 h-6 text-neutral-500 mx-auto" />
+                      <Inbox className="w-6 h-6 text-[#8C9C95] mx-auto" />
                       <div className="text-sm font-medium text-white">
                         {isEn
-                          ? "No pending approval exceptions"
-                          : "Nenhuma exceção aguardando alçada"}
+                          ? "No orders waiting for approval"
+                          : "Nenhum pedido aguardando aprovação"}
                       </div>
-                      <p className="text-xs text-neutral-400 max-w-sm mx-auto">
+                      <p className="text-xs text-[#8C9C95] max-w-sm mx-auto">
                         {isEn
-                          ? "Orders within configured commercial policy auto-release without blocking queue."
-                          : "Pedidos dentro da política padrão seguem automaticamente para faturamento."}
+                          ? "Orders within the discount limit go straight to billing."
+                          : "Pedidos dentro do limite de desconto seguem direto para o faturamento."}
                       </p>
                     </div>
                   )}
@@ -745,22 +686,22 @@ export default function DesignSystemShowcase() {
                       <div className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
                         <div className="space-y-1">
-                          <span className="text-xs font-mono text-red-300 font-semibold block">
+                          <span className="text-xs  text-red-300 font-semibold block">
                             {isEn
-                              ? "ERR_SEFAZ_TIMEOUT • Safe Recovery Available"
-                              : "ERR_SEFAZ_TIMEOUT • Recuperação Segura Ativa"}
+                              ? "The tax service didn't respond"
+                              : "A SEFAZ não respondeu"}
                           </span>
-                          <p className="text-xs text-neutral-300 leading-relaxed">
+                          <p className="text-xs text-[#BCC8C2] leading-relaxed">
                             {isEn
-                              ? "Authorizer timed out after 4s. Order draft stayed preserved with idempotent queue fallback."
-                              : "Autorizador fiscal excedeu 4s. Rascunho preservado localmente com opção de reenvio ou contingência."}
+                              ? "Your order is saved. Try again, or issue it later."
+                              : "O pedido está salvo. Tente de novo ou emita mais tarde."}
                           </p>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => setViewState("ready")}
-                        className="px-3 py-1.5 border border-neutral-700 text-xs font-mono text-white hover:border-[#13E1BC] shrink-0"
+                        className="px-3 py-1.5 border border-[#2C3833] text-xs  text-white hover:border-[#3DDBB0] shrink-0"
                       >
                         {isEn ? "Retry" : "Tentar novamente"}
                       </button>
